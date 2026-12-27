@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MLConf, by Gustavo Azevedo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Package checking by barcode, with Java, Spring Boot and Angular. Free to run on your own computer.">
+<meta property="og:title" content="MLConf, by Gustavo Azevedo">
+<meta property="og:description" content="Package checking by barcode, with Java, Spring Boot and Angular. Free to run on your own computer.">
+<link rel="canonical" href="https://gustaazevedo.github.io/mlconf/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23111113'/><path d='M11 6.2A3.4 3.4 0 1 0 11.4 9H8.4' fill='none' stroke='white' stroke-width='1.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="pt-BR">Ir para o conteúdo</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="carton" viewBox="0 0 220 180">
+    <path fill="var(--color-mlconf-box)" d="M0 0h220v180H0z"/><path fill="var(--color-mlconf-box-side)" d="M166 0h54v180h-78z"/><path fill="var(--color-mlconf-box-top)" d="M0 0h220v8H0z"/><path fill="var(--color-mlconf-tape)" d="M96 0h28v70H96z"/>
+    <rect x="50" y="82" width="120" height="80" rx="5" fill="#fff"/>
+    <path fill="var(--color-mlconf-ink)" d="M62 92h3.5v34H62zM69 92h1.7v34H69zM74 92h4.6v34H74zM82 92h1.7v34H82zM87 92h2.3v34H87zM93 92h5.8v34H93zM102 92h1.7v34H102zM107 92h3.5v34H107zM114 92h2.3v34H114zM120 92h4.6v34H120zM128 92h1.7v34H128zM133 92h3.5v34H133zM140 92h2.3v34H140zM146 92h1.7v34H146zM151 92h4.6v34H151z"/>
+  </symbol>
+</svg>
+
+<header>
+  <a href="/" id="top">Gustavo Azevedo</a>
+  <nav aria-label="Main">
+    <a href="/#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="/#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
+    <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
+    <button type="button" id="lang">Português</button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="opening ml">
+  <div class="stack">
+    <h1 lang="en">The paper checklist became a scan.</h1>
+    <h1 lang="pt-BR">A lista de papel virou uma leitura.</h1>
+    <p class="lead" lang="en">MLConf compares each package with the expected list and shows what matches, what is missing and what doesn’t belong.</p>
+    <p class="lead" lang="pt-BR">O MLConf compara cada pacote com a lista esperada e mostra o que confere, o que falta e o que não deveria estar ali.</p>
+    <div class="actions">
+      <a class="btn" href="#run" data-event="rodar_clicado" data-where="botao"><span lang="en">Run it on your computer</span><span lang="pt-BR">Rodar no meu computador</span></a>
+      <a class="btn inverse" href="https://github.com/GustaAzevedo/MLConf-Back"><span lang="en">Read the code</span><span lang="pt-BR">Ver o código</span></a>
+    </div>
+  </div>
+  <p class="tap"><span lang="en">Click a box to scan it</span><span lang="pt-BR">Toque em uma caixa para bipar</span></p>
+  <div class="boxes" id="boxes">
+    <button type="button" class="box" data-id="1001" aria-pressed="true"></button>
+    <button type="button" class="box" data-id="1099" aria-pressed="true" data-extra style="--k:1.14"></button>
+    <button type="button" class="box" data-id="1002" aria-pressed="false" style="--k:.92"></button>
+    <button type="button" class="box" data-id="1003" aria-pressed="false" style="--k:1.22"></button>
+  </div>
+  <div class="belt"></div>
+</section>
+
+<section aria-label="MLConf">
+  <div class="two">
+    <figure><img src="screen.jpg" width="1074" height="618" loading="lazy" alt="MLConf scanner screen with sample data: 2 matched, 2 missing and 1 extra package"></figure>
+    <div class="stack">
+      <div class="item"><h3 lang="en">Built to be trusted at the counter</h3>
+    <h3 lang="pt-BR">Feito para quem confere no balcão</h3>
+      <p lang="en">Fast scans are saved in order, reloading brings the check back, and the business rules are tested without a server or a database.</p>
+    <p lang="pt-BR">Leituras rápidas são salvas em ordem, a conferência volta ao recarregar a página e as regras são testadas sem servidor nem banco.</p></div>
+      <p class="quiet">Java 17, Spring Boot, PostgreSQL, Angular, Docker</p>
+    </div>
+  </div>
+</section>
+
+<section class="run" id="run">
+  <h2 lang="en">Run it on your computer.</h2>
+    <h2 lang="pt-BR">Rode no seu computador.</h2>
+  <ol class="steps">
+    <li class="item"><h3><span lang="en">1. Install Docker Desktop</span><span lang="pt-BR">1. Instale o Docker Desktop</span></h3>
+      <p lang="en">It runs the system in its own space, apart from your other programs. <a href="https://www.docker.com/products/docker-desktop/">Get Docker Desktop</a></p>
+    <p lang="pt-BR">Ele roda o sistema em um espaço próprio, separado dos outros programas. <a href="https://www.docker.com/products/docker-desktop/">Baixar o Docker Desktop</a></p></li>
+    <li class="item"><h3><span lang="en">2. Download the project</span><span lang="pt-BR">2. Baixe o projeto</span></h3>
+      <p lang="en">Get the <a href="https://github.com/GustaAzevedo/MLConf-Back/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">ZIP file</a> and extract it to a folder.</p>
+    <p lang="pt-BR">Pegue o <a href="https://github.com/GustaAzevedo/MLConf-Back/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">arquivo ZIP</a> e extraia em uma pasta.</p></li>
+    <li class="item"><h3><span lang="en">3. Open start.bat</span><span lang="pt-BR">3. Abra o start.bat</span></h3>
+      <p lang="en">The system opens in your browser. On Mac or Linux, run start.sh.</p>
+    <p lang="pt-BR">O sistema abre no navegador. No Mac ou Linux, rode o start.sh.</p></li>
+  </ol>
+  <details>
+    <summary><span lang="en">Prefer the terminal?</span><span lang="pt-BR">Prefere o terminal?</span></summary>
+    <div class="cmd"><code tabindex="0">git clone https://github.com/GustaAzevedo/MLConf-Back.git</code><button type="button" class="btn copy second"></button></div>
+    <div class="cmd"><code tabindex="0">cd MLConf-Back</code><button type="button" class="btn copy second"></button></div>
+    <div class="cmd"><code tabindex="0">sh start.sh</code><button type="button" class="btn copy second"></button></div>
+    <p class="quiet" lang="en">In the Windows terminal, the last command is .\start.bat. The <a href="https://github.com/GustaAzevedo/ml-conferencia">frontend</a> comes along by itself.</p>
+    <p class="quiet" lang="pt-BR">No terminal do Windows, o último comando é .\start.bat. O <a href="https://github.com/GustaAzevedo/ml-conferencia">frontend</a> vem junto, sozinho.</p>
+  </details>
+</section>
+
+<section class="next">
+  <h2 lang="en">Next: Na Régua</h2>
+    <h2 lang="pt-BR">A seguir: Na Régua</h2>
+  <a class="btn" href="/na-regua/"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
+</section>
+</main>
+
+<footer id="contact"><div class="stack">
+  <h2 lang="en">Find me on LinkedIn and GitHub.</h2><h2 lang="pt-BR">Estou no LinkedIn e no GitHub.</h2>
+  <div class="actions">
+    <a class="btn" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a>
+    <a class="btn inverse" href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a>
+  </div>
+  <button type="button" class="plain" id="privacy" hidden><span lang="en">Recording choice</span><span lang="pt-BR">Escolha sobre registro</span></button>
+</div></footer>
+
+<div class="ask" id="ask" role="region" aria-label="Recording / Registro" hidden>
+  <p lang="en">Can this page record clicks and scrolling? It shows me what is confusing here. It uses Microsoft Clarity and cookies.</p>
+  <p lang="pt-BR">Esta página pode registrar cliques e rolagem? Isso me mostra o que está confuso. Usa o Microsoft Clarity e cookies.</p>
+  <div class="actions">
+    <button type="button" class="btn second" data-answer="yes"><span lang="en">Allow</span><span lang="pt-BR">Permitir</span></button>
+    <button type="button" class="btn second" data-answer="no"><span lang="en">No, thanks</span><span lang="pt-BR">Não, obrigado</span></button>
+  </div>
+</div>
+
+<script src="/site.js"></script>
+</body>
+</html>

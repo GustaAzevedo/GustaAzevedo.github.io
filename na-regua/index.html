@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Na Régua, by Gustavo Azevedo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Barbershop booking with Java, Spring Boot, PostgreSQL and Angular. Free to run on your own computer.">
+<meta property="og:title" content="Na Régua, by Gustavo Azevedo">
+<meta property="og:description" content="Barbershop booking with Java, Spring Boot, PostgreSQL and Angular. Free to run on your own computer.">
+<link rel="canonical" href="https://gustaazevedo.github.io/na-regua/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23111113'/><path d='M11 6.2A3.4 3.4 0 1 0 11.4 9H8.4' fill='none' stroke='white' stroke-width='1.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="pt-BR">Ir para o conteúdo</span></a>
+
+<header>
+  <a href="/" id="top">Gustavo Azevedo</a>
+  <nav aria-label="Main">
+    <a href="/#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="/#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
+    <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
+    <button type="button" id="lang">Português</button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="opening nr">
+  <div class="stack">
+    <h1 lang="en">No two customers at the same time.</h1>
+    <h1 lang="pt-BR">Nunca dois clientes no mesmo horário.</h1>
+    <p class="lead" lang="en">Na Régua books barbershop appointments. The customer needs no account, and the owner runs the day from one agenda. The screens are in Portuguese.</p>
+    <p class="lead" lang="pt-BR">O Na Régua agenda horários em barbearias. O cliente não precisa de conta, e o dono cuida do dia em uma só agenda.</p>
+    <div class="actions">
+      <a class="btn" href="#run" data-event="rodar_clicado" data-where="botao"><span lang="en">Run it on your computer</span><span lang="pt-BR">Rodar no meu computador</span></a>
+      <a class="btn inverse" href="https://github.com/GustaAzevedo/na-regua"><span lang="en">Read the code</span><span lang="pt-BR">Ver o código</span></a>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Na Régua">
+  <div class="shots">
+    <figure class="phone"><img src="book.jpg" width="780" height="1688" loading="lazy" alt="Booking on the phone: service, day and free times, with the day drawn as a ruler"></figure>
+    <figure><img src="agenda.jpg" width="1440" height="1010" loading="lazy" alt="Owner agenda with sample customers along a vertical ruler and the next customer highlighted"></figure>
+  </div>
+  <div class="points">
+    <div class="item"><h3 lang="en">The database has the last word</h3>
+    <h3 lang="pt-BR">O banco dá a palavra final</h3>
+    <p lang="en">PostgreSQL refuses any overlap. In the tests, 12 customers race for the same time and only one gets it.</p>
+    <p lang="pt-BR">O PostgreSQL recusa qualquer sobreposição. Nos testes, 12 clientes disputam o mesmo horário e só um consegue.</p></div>
+    <div class="item"><h3 lang="en">Borders the build protects</h3>
+    <h3 lang="pt-BR">Fronteiras que o build protege</h3>
+    <p lang="en">Accounts, shops and bookings are separate domains. The build fails when one reaches into another.</p>
+    <p lang="pt-BR">Contas, barbearias e agendamentos são domínios separados. O build falha quando um invade o outro.</p></div>
+    <div class="item"><h3 lang="en">A rewrite, not a patch</h3>
+    <h3 lang="pt-BR">Reescrito, não remendado</h3>
+    <p lang="en">The 2022 version listed every user to anyone. Now every route starts private.</p>
+    <p lang="pt-BR">A versão de 2022 mostrava todos os usuários a qualquer pessoa. Agora toda rota nasce privada.</p></div>
+  </div>
+</section>
+
+<section class="run" id="run">
+  <h2 lang="en">Run it on your computer.</h2>
+    <h2 lang="pt-BR">Rode no seu computador.</h2>
+  <ol class="steps">
+    <li class="item"><h3><span lang="en">1. Install Docker Desktop</span><span lang="pt-BR">1. Instale o Docker Desktop</span></h3>
+      <p lang="en">It runs the system in its own space, apart from your other programs. <a href="https://www.docker.com/products/docker-desktop/">Get Docker Desktop</a></p>
+    <p lang="pt-BR">Ele roda o sistema em um espaço próprio, separado dos outros programas. <a href="https://www.docker.com/products/docker-desktop/">Baixar o Docker Desktop</a></p></li>
+    <li class="item"><h3><span lang="en">2. Download the project</span><span lang="pt-BR">2. Baixe o projeto</span></h3>
+      <p lang="en">Get the <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">ZIP file</a> and extract it to a folder.</p>
+    <p lang="pt-BR">Pegue o <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">arquivo ZIP</a> e extraia em uma pasta.</p></li>
+    <li class="item"><h3><span lang="en">3. Open start.bat</span><span lang="pt-BR">3. Abra o start.bat</span></h3>
+      <p lang="en">The system opens in your browser with a sample shop. On Mac or Linux, run start.sh.</p>
+    <p lang="pt-BR">O sistema abre no navegador com uma barbearia de exemplo. No Mac ou Linux, rode o start.sh.</p></li>
+  </ol>
+  <details>
+    <summary><span lang="en">Prefer the terminal?</span><span lang="pt-BR">Prefere o terminal?</span></summary>
+    <div class="cmd"><code tabindex="0">git clone https://github.com/GustaAzevedo/na-regua.git</code><button type="button" class="btn copy second"></button></div>
+    <div class="cmd"><code tabindex="0">cd na-regua</code><button type="button" class="btn copy second"></button></div>
+    <div class="cmd"><code tabindex="0">sh start.sh</code><button type="button" class="btn copy second"></button></div>
+    <p class="quiet" lang="en">In the Windows terminal, the last command is .\start.bat.</p>
+    <p class="quiet" lang="pt-BR">No terminal do Windows, o último comando é .\start.bat.</p>
+  </details>
+</section>
+
+<section class="next">
+  <h2 lang="en">Next: MLConf</h2>
+    <h2 lang="pt-BR">A seguir: MLConf</h2>
+  <a class="btn" href="/mlconf/"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
+</section>
+</main>
+
+<footer id="contact"><div class="stack">
+  <h2 lang="en">Find me on LinkedIn and GitHub.</h2><h2 lang="pt-BR">Estou no LinkedIn e no GitHub.</h2>
+  <div class="actions">
+    <a class="btn" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a>
+    <a class="btn inverse" href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a>
+  </div>
+  <button type="button" class="plain" id="privacy" hidden><span lang="en">Recording choice</span><span lang="pt-BR">Escolha sobre registro</span></button>
+</div></footer>
+
+<div class="ask" id="ask" role="region" aria-label="Recording / Registro" hidden>
+  <p lang="en">Can this page record clicks and scrolling? It shows me what is confusing here. It uses Microsoft Clarity and cookies.</p>
+  <p lang="pt-BR">Esta página pode registrar cliques e rolagem? Isso me mostra o que está confuso. Usa o Microsoft Clarity e cookies.</p>
+  <div class="actions">
+    <button type="button" class="btn second" data-answer="yes"><span lang="en">Allow</span><span lang="pt-BR">Permitir</span></button>
+    <button type="button" class="btn second" data-answer="no"><span lang="en">No, thanks</span><span lang="pt-BR">Não, obrigado</span></button>
+  </div>
+</div>
+
+<script src="/site.js"></script>
+</body>
+</html>
