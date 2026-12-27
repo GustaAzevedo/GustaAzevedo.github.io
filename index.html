@@ -4,307 +4,364 @@
 <meta charset="utf-8">
 <title>Gustavo Azevedo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Senior Software Engineer working with Java, Spring Boot and Angular. Open projects you can run on your own computer.">
+<meta name="description" content="Senior Software Engineer. I modernize complex Java systems. Open projects you can run on your own computer.">
 <meta property="og:title" content="Gustavo Azevedo, Senior Software Engineer">
-<meta property="og:description" content="Open projects you can run on your own computer.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffcf33'/><path d='M3 4h1v8H3zM5 4h2v8H5zM8 4h1v8H8zM10 4h1v8h-1zM12 4h1v8h-1z' fill='%231c1a16'/></svg>">
+<meta property="og:description" content="I modernize complex Java systems. Open projects you can run on your own computer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23111113'/><path d='M11 6.2A3.4 3.4 0 1 0 11.4 9H8.4' fill='none' stroke='white' stroke-width='1.5'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#19181c);--ink:light-dark(#1c1a16,#f1efe9);--soft:light-dark(#5a564d,#b9b4a8);--line:light-dark(#dcd8ce,#3a3840);
---sun:#ffcf33;--on-sun:#1c1a16;--red:light-dark(#d3122a,#ff7482);--panel:light-dark(#f4f2ec,#242329);--code:#1c1a16}
+/* Same names as the variables in the Figma file. */
+:root{
+  --color-bg-default:#fff;--color-bg-soft:#f4f4f2;--color-text-primary:#111113;--color-text-secondary:#62626a;--color-border-default:#dededc;
+  --color-mlconf-bg:#ffcf33;--color-mlconf-ink:#1c1a16;--color-mlconf-belt:#3b3832;--color-mlconf-box:#d29a5f;--color-mlconf-box-side:#bd8348;--color-mlconf-box-top:#e6b780;--color-mlconf-tape:#ecd2a6;--color-mlconf-match:#17713a;--color-mlconf-extra:#c01028;
+  --color-stores-bg:#123b3a;--color-stores-ink:#f3f5ef;--color-stores-soft:#b4c9c2;--color-stores-a:#f2785c;--color-stores-b:#f4c95d;--color-stores-c:#8cc7b5;
+  --space-xs:8px;--space-sm:16px;--space-md:24px;--space-lg:40px;--space-xl:64px;--radius-md:12px;--radius-full:999px;
+  --edge:clamp(24px,4.45vw,64px);--gutter:max(var(--edge),calc((100vw - 1312px)/2));--section:clamp(72px,8.4vw,120px);--stack-xl:clamp(40px,4.45vw,64px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:25px}
-p{margin:0;max-width:66ch}
+html{scroll-behavior:smooth;color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg-default);color:var(--color-text-primary);font:400 clamp(16px,1.25vw,18px)/1.55 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h1{text-wrap:wrap;font-size:clamp(50px,7.25vw,104px);line-height:1;letter-spacing:-.04em;max-width:10.4em}
+h2{font-size:clamp(36px,4.75vw,68px);line-height:1.04;letter-spacing:-.03em;max-width:13.2em}
+h3{font-size:clamp(23px,2.1vw,30px);line-height:1.2;letter-spacing:-.015em}
+.lead{font-size:clamp(19px,1.68vw,24px);line-height:1.42;letter-spacing:-.005em;max-width:29em}
+.quiet{color:var(--color-text-secondary)}
 a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-html[lang=en] [lang=pt-BR],html[lang=pt-BR] body [lang=en]{display:none}
-.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:auto}
-.sun{background:var(--sun);color:var(--on-sun)}.sun :focus-visible{outline-color:#1c1a16}
+:focus-visible{outline:3px solid var(--color-mlconf-extra);outline-offset:3px;border-radius:4px}
+html[lang=en] [lang=pt-BR],html[lang=pt-BR] body [lang=en]{display:none!important}
+section,header,footer{padding-inline:var(--gutter)}
+section{padding-block:var(--section)}
+.stack{display:grid;gap:var(--space-md);justify-items:start}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:12px;z-index:3}
+[hidden]{display:none!important}
 
-header{padding-block:0 0!important}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:14px}
-nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
-nav button{margin-left:auto}
-button{font:600 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(20px,3vw,44px) clamp(28px,4vw,56px)}
-.hero p{font-size:20px;margin-top:16px}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;border:2px solid #1c1a16;font-weight:600;text-decoration:none}
-.go a:first-child{background:#1c1a16;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:51px;padding:0 26px;border:0;border-radius:var(--radius-full);background:var(--color-text-primary);color:#fff;font:500 16px/1.3 "Host Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .1s ease-out}
+.btn:hover{background:#3c3c3e}.btn:focus-visible{border-radius:var(--radius-full)}
+.btn.second{background:var(--color-bg-soft);color:var(--color-text-primary)}.btn.inverse{background:#fff;color:var(--color-text-primary)}
+.btn.second:hover,.btn.inverse:hover{background:var(--color-border-default)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
 
-.belt{background:#fff;color:#1c1a16;border-radius:10px;overflow:hidden;box-shadow:0 10px 0 #d9a90f}
-.belt svg{display:block;width:100%;height:auto}
-.belt .box{cursor:pointer}.belt .box:focus-visible{outline:none}.belt .box:focus-visible .cut{stroke:#1c1a16;stroke-width:4}
-.tally{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #1c1a16}
-.tally div{padding:10px 14px}.tally div+div{border-left:2px solid #1c1a16}
-.tally b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
-.say{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 14px;border-top:2px solid #1c1a16;font-size:15px;line-height:1.35;min-height:62px}
-.say button{border-width:1.5px;flex:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;font-weight:500;font-size:16px}
+header nav{display:flex;align-items:center;gap:clamp(20px,2.8vw,40px)}
+header a,header button,footer .plain{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer;white-space:nowrap}
+nav a:hover,nav button:hover,.plain:hover{text-decoration:underline;text-underline-offset:4px}
 
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
-.lead{font-size:19px;margin-top:14px}
-figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
-figcaption{font-size:14px;color:var(--soft);margin-top:8px}
-ul{padding-left:20px;margin:0}li+li{margin-top:9px}
-.stack{color:var(--soft);margin-top:20px}
-.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-weight:600}.links a{padding:8px 0}
+.hero{min-height:clamp(480px,calc(100svh - 190px),676px);display:grid;align-content:center;justify-items:start;gap:clamp(24px,2.8vw,40px);padding-block:40px}
+.hero .lead{max-width:26em}
 
-.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:36px;padding:22px;background:var(--panel);border-radius:10px}
-.path div{text-align:center;line-height:1.35}.path strong{display:block;font-size:18px}.path span{font-size:15px;color:var(--soft)}
-.path i{font-style:normal;font-size:26px;color:var(--red)}
-.path p{grid-column:1/-1;font-size:15px;color:var(--soft);max-width:none;text-align:center}
+.ml{background:var(--color-mlconf-bg);color:var(--color-mlconf-ink);padding-bottom:0;overflow:clip}
+.tap{font-weight:500;font-size:16px;margin-top:var(--stack-xl)}
+.boxes{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px}
+.box{--k:1;position:relative;flex:none;width:calc(min(246px,17.1vw)*var(--k));padding:56px 0 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.box>svg{display:block;width:100%;height:auto}
+.box:focus-visible{outline-color:var(--color-mlconf-ink);outline-offset:-3px}
+.chip{position:absolute;left:50%;top:0;transform:translate(-50%,8px);opacity:0;padding:8px 16px;border-radius:var(--radius-full);background:var(--color-mlconf-match);color:#fff;font-weight:500;font-size:16px;line-height:1.3;white-space:nowrap;transition:opacity .25s ease-out,transform .25s ease-out}
+.box[data-extra] .chip{background:var(--color-mlconf-extra)}
+.laser{fill:var(--color-mlconf-extra);transform:scaleX(0);transform-origin:38px 0;transition:transform .25s ease-out}
+.box[aria-pressed=true] .chip{opacity:1;transform:translate(-50%,0)}
+.box[aria-pressed=true] .laser{transform:none}
+.belt{margin-inline:calc(var(--gutter)*-1);height:clamp(48px,5.8vw,84px);
+  background:linear-gradient(var(--color-mlconf-belt) 0 0) top/100% clamp(14px,1.55vw,22px) no-repeat,
+  radial-gradient(circle closest-side,var(--color-mlconf-belt) 97%,transparent) center bottom 25%/clamp(42px,5vw,72px) clamp(20px,2.36vw,34px) repeat-x}
 
-.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.steps li{margin:0;padding:22px;background:#fff;color:#1c1a16;border-radius:10px}
-.steps p{margin-top:8px}.steps a{font-weight:600}
-.dev{margin-top:34px}.dev h3{margin-bottom:12px}
-.cmd{display:flex;gap:10px;align-items:center;background:var(--code);color:#fff;border-radius:8px;padding:8px 8px 8px 18px;margin-top:10px}
-.cmd pre{flex:1;margin:0;overflow-x:auto;font:15px/1.6 ui-monospace,Consolas,monospace;padding-block:6px}
-.cmd button{border-width:1.5px;flex:none}.sun .cmd :focus-visible{outline-color:#ffcf33}
-.dev>p{margin-top:14px}.sun a{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,760fr) minmax(0,488fr);gap:var(--space-xl);align-items:center}
+figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid var(--color-border-default);border-radius:var(--radius-md)}
+.two .stack{gap:clamp(24px,2.8vw,40px)}
+.item{display:grid;gap:var(--space-xs);align-content:start}.item p{color:var(--color-text-secondary);max-width:44em}.item a,.quiet a{color:var(--color-text-primary)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg);margin-top:var(--stack-xl);scroll-margin-top:40px}
+details{margin-top:var(--space-lg)}summary{display:inline-flex;align-items:center;min-height:48px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+summary::-webkit-details-marker{display:none}
+.cmd{display:flex;align-items:center;gap:16px;max-width:760px;margin-top:12px;padding:8px 8px 8px 24px;background:var(--color-bg-soft);border-radius:var(--radius-md)}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;font:inherit;padding-block:12px}
+.cmd .btn{flex:none;min-width:104px}
+details p{margin-top:16px;max-width:44em}
 
-.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
-.ways p{margin-top:8px}
-.priv{border-top:1px solid var(--line);margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px)}
-footer{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
-footer .links{margin:0}
+.st{background:var(--color-stores-bg);color:var(--color-stores-ink);padding-bottom:0}
+.st .lead{color:var(--color-stores-soft)}
+.shops{display:flex;justify-content:space-between;margin-top:var(--stack-xl)}
+.shops svg{display:block;width:29.3%;height:auto;overflow:visible}
 
-@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.ways{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:1fr}.path i{transform:rotate(90deg);justify-self:center}.say{flex-wrap:wrap}nav{column-gap:16px}.hide{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.work{display:grid;grid-template-columns:minmax(0,480fr) minmax(0,768fr);gap:var(--space-xl)}
+.ways{display:grid;gap:var(--space-lg)}
+footer{background:var(--color-bg-soft);padding-block:var(--section)}
+footer .stack{gap:var(--space-lg)}
+
+.ask{position:fixed;z-index:2;right:16px;bottom:16px;width:min(460px,calc(100vw - 32px));padding:24px;display:grid;gap:16px;background:#fff;border:1px solid var(--color-border-default);border-radius:var(--radius-md);font-size:16px;line-height:1.52}
+
+@media(max-width:860px){.two,.work,.steps{grid-template-columns:minmax(0,1fr)}.two,.work{gap:var(--space-lg)}.hide{display:none!important}}
+@media(max-width:640px){
+  h1{font-size:clamp(42px,12.8vw,50px)}
+  .stack{gap:var(--space-sm)}
+  .hero{min-height:clamp(440px,calc(100svh - 170px),600px)}
+  .boxes{justify-content:flex-start;gap:20px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .box{width:calc(130px*var(--k));padding-top:48px}
+  .chip{font-size:14px;padding:6px 12px}
+}
+/* Entrances: once, short, and only when the visitor accepts motion. */
+@media(prefers-reduced-motion:no-preference){
+  .js .boxes .box{transition:transform .4s ease-out}
+  .js .soon .box{transform:translateX(-140px)}
+  .awning{transform-origin:0 40px;transition:transform .4s ease-out}
+  .js .soon .awning{transform:scaleY(0)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band sun"><div class="wrap">
+<a class="skip" href="#work"><span lang="en">Skip to the work</span><span lang="pt-BR">Ir para os projetos</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="carton" viewBox="0 0 220 180">
+    <path fill="var(--color-mlconf-box)" d="M0 0h220v180H0z"/><path fill="var(--color-mlconf-box-side)" d="M166 0h54v180h-78z"/><path fill="var(--color-mlconf-box-top)" d="M0 0h220v8H0z"/><path fill="var(--color-mlconf-tape)" d="M96 0h28v70H96z"/>
+    <rect x="50" y="82" width="120" height="80" rx="5" fill="#fff"/>
+    <path fill="var(--color-mlconf-ink)" d="M62 92h3.5v34H62zM69 92h1.7v34H69zM74 92h4.6v34H74zM82 92h1.7v34H82zM87 92h2.3v34H87zM93 92h5.8v34H93zM102 92h1.7v34H102zM107 92h3.5v34H107zM114 92h2.3v34H114zM120 92h4.6v34H120zM128 92h1.7v34H128zM133 92h3.5v34H133zM140 92h2.3v34H140zM146 92h1.7v34H146zM151 92h4.6v34H151z"/>
+  </symbol>
+</svg>
+
+<header>
+  <a href="#top" id="top">Gustavo Azevedo</a>
   <nav aria-label="Main">
-    <a href="#project"><span lang="en">Project</span><span lang="pt-BR">Projeto</span></a>
-    <a href="#run"><span lang="en">Run it</span><span lang="pt-BR">Como rodar</span></a>
-    <a href="#work" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
+    <a href="#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
+    <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
     <button type="button" id="lang">Português</button>
   </nav>
-  <div class="hero">
-    <div>
-      <h1>Gustavo Azevedo</h1>
-      <p lang="en">I'm a Senior Software Engineer. I modernize complex Java systems, using AI to move faster and tests to keep it safe.</p>
-      <p lang="pt-BR">Sou engenheiro de software sênior. Modernizo sistemas Java complexos, com IA para ir mais rápido e testes para manter a segurança.</p>
-      <div class="go">
-        <a href="#run"><span lang="en">Run my project on your computer</span><span lang="pt-BR">Rode meu projeto no seu computador</span></a>
-        <a href="https://github.com/GustaAzevedo">GitHub</a>
-      </div>
-    </div>
-    <div class="belt">
-      <svg id="belt" viewBox="0 0 640 330" role="group" aria-label="Packages on a conveyor belt / Pacotes em uma esteira"></svg>
-      <div class="tally">
-        <div><b id="ok">0</b><span lang="en">matched</span><span lang="pt-BR">conferidos</span></div>
-        <div><b id="miss">3</b><span lang="en">to find</span><span lang="pt-BR">a encontrar</span></div>
-        <div><b id="extra">0</b><span lang="en">not on the list</span><span lang="pt-BR">fora da lista</span></div>
-      </div>
-      <div class="say"><span id="say" aria-live="polite"></span><button type="button" id="again"><span lang="en">Start over</span><span lang="pt-BR">Recomeçar</span></button></div>
-    </div>
-  </div>
-</div></header>
+</header>
 
 <main>
-<section class="band" id="project"><div class="wrap">
-  <h2 lang="en">MLConf replaces the paper checklist in a package check</h2>
-  <h2 lang="pt-BR">O MLConf substitui a lista de papel na conferência de pacotes</h2>
-  <p class="lead" lang="en">Import the expected list, scan each barcode, and see at once what matched, what is missing and what shouldn't be there. Closing the check saves the final record.</p>
-  <p class="lead" lang="pt-BR">Importe a lista esperada, bipe cada código e veja na hora o que confere, o que falta e o que não deveria estar ali. Ao finalizar, o resultado fica salvo.</p>
+<section class="hero">
+  <h1 lang="en">I modernize complex Java systems.</h1>
+  <h1 lang="pt-BR">Modernizo sistemas Java complexos.</h1>
+  <p class="lead quiet" lang="en">Senior Software Engineer. AI helps me move faster, and tests keep every change safe.</p>
+  <p class="lead quiet" lang="pt-BR">Engenheiro de software sênior. A IA me ajuda a ir mais rápido, e os testes mantêm cada mudança segura.</p>
+  <div class="actions">
+    <a class="btn" href="#work"><span lang="en">See the work</span><span lang="pt-BR">Ver projetos</span></a>
+    <a class="btn second" href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_topo">GitHub</a>
+  </div>
+</section>
+
+<section class="ml" id="work">
+  <div class="stack">
+    <h2 lang="en">The paper checklist became a scan.</h2>
+    <h2 lang="pt-BR">A lista de papel virou uma leitura.</h2>
+    <p class="lead" lang="en">MLConf compares each package with the expected list and shows what matches, what is missing and what doesn’t belong.</p>
+    <p class="lead" lang="pt-BR">O MLConf compara cada pacote com a lista esperada e mostra o que confere, o que falta e o que não deveria estar ali.</p>
+  </div>
+  <p class="tap"><span lang="en">Click a box to scan it</span><span lang="pt-BR">Toque em uma caixa para bipar</span></p>
+  <div class="boxes" id="boxes">
+    <button type="button" class="box" data-id="1001" aria-pressed="true"></button>
+    <button type="button" class="box" data-id="1099" aria-pressed="true" data-extra style="--k:1.14"></button>
+    <button type="button" class="box" data-id="1002" aria-pressed="false" style="--k:.92"></button>
+    <button type="button" class="box" data-id="1003" aria-pressed="false" style="--k:1.22"></button>
+  </div>
+  <div class="belt"></div>
+</section>
+
+<section aria-label="MLConf">
   <div class="two">
-    <figure>
-      <img src="mlconf.jpg" width="1074" height="618" alt="MLConf scanner screen with totals and the scanned packages">
-      <figcaption><span lang="en">The scanner screen, with sample data. The interface is in Portuguese.</span><span lang="pt-BR">A tela do scanner, com dados de exemplo.</span></figcaption>
-    </figure>
-    <div>
-      <ul lang="en">
-        <li>The business rules don't depend on any framework, so they are tested without a server or a database.</li>
-        <li>The same API tests run on an in-memory database and on real PostgreSQL.</li>
-        <li>A scan and a closing request that arrive together can't corrupt the result.</li>
-        <li>Fast scans are saved in order, and the operator is told which code to scan again if one fails.</li>
-        <li>Reloading the page brings the check back.</li>
-      </ul>
-      <ul lang="pt-BR">
-        <li>As regras de negócio não dependem de framework e são testadas sem servidor nem banco.</li>
-        <li>Os mesmos testes da API rodam em um banco em memória e no PostgreSQL real.</li>
-        <li>Uma leitura e uma finalização que chegam juntas não corrompem o resultado.</li>
-        <li>Leituras rápidas são salvas em ordem e, se uma falhar, o operador sabe qual código bipar de novo.</li>
-        <li>Ao recarregar a página, a conferência volta.</li>
-      </ul>
-      <p class="stack">Java 17, Spring Boot, PostgreSQL, Flyway, Angular, TypeScript, RxJS, Signals, Docker</p>
-      <div class="links">
-        <a href="https://github.com/GustaAzevedo/MLConf-Back"><span lang="en">Backend code</span><span lang="pt-BR">Código do backend</span></a>
-        <a href="https://github.com/GustaAzevedo/ml-conferencia"><span lang="en">Frontend code</span><span lang="pt-BR">Código do frontend</span></a>
+    <figure><img src="mlconf.jpg" width="1074" height="618" loading="lazy" alt="MLConf scanner screen with sample data: 2 matched, 2 missing and 1 extra package"></figure>
+    <div class="stack">
+      <div class="item" lang="en"><h3>Built to be trusted at the counter</h3><p>Fast scans are saved in order, reloading brings the check back, and the business rules are tested without a server or a database.</p></div>
+      <div class="item" lang="pt-BR"><h3>Feito para quem confere no balcão</h3><p>Leituras rápidas são salvas em ordem, a conferência volta ao recarregar a página e as regras são testadas sem servidor nem banco.</p></div>
+      <p class="quiet">Java 17, Spring Boot, PostgreSQL, Angular, Docker</p>
+      <div class="actions">
+        <a class="btn" href="#run" data-event="rodar_clicado" data-where="botao"><span lang="en">Run it on your computer</span><span lang="pt-BR">Rodar no meu computador</span></a>
+        <a class="btn second" href="https://github.com/GustaAzevedo/MLConf-Back"><span lang="en">Read the code</span><span lang="pt-BR">Ver o código</span></a>
       </div>
     </div>
   </div>
-  <div class="path">
-    <div><strong><span lang="en">Screen</span><span lang="pt-BR">Tela</span></strong><span>Angular</span></div><i aria-hidden="true">→</i>
-    <div><strong><span lang="en">Rules</span><span lang="pt-BR">Regras</span></strong><span>Spring Boot</span></div><i aria-hidden="true">→</i>
-    <div><strong><span lang="en">Records</span><span lang="pt-BR">Registros</span></strong><span>PostgreSQL</span></div>
-    <p lang="en">Everything runs on your computer. Only the screen can be opened, and only from that computer.</p>
-    <p lang="pt-BR">Tudo roda no seu computador. Só a tela pode ser aberta, e apenas nesse computador.</p>
-  </div>
-</div></section>
-
-<section class="band sun" id="run"><div class="wrap">
-  <h2 lang="en">Run it in three steps, no programming needed</h2>
-  <h2 lang="pt-BR">Rode em três passos, sem saber programar</h2>
-  <ol class="steps">
-    <li>
-      <h3 lang="en">1. Install Docker Desktop</h3><h3 lang="pt-BR">1. Instale o Docker Desktop</h3>
-      <p lang="en">It runs the system in its own space, apart from your other programs. <a href="https://www.docker.com/products/docker-desktop/">Get Docker Desktop</a>, open it and wait until it says it is running.</p>
-      <p lang="pt-BR">Ele roda o sistema em um espaço próprio, separado dos seus outros programas. <a href="https://www.docker.com/products/docker-desktop/">Baixe o Docker Desktop</a>, abra e espere aparecer que está em execução.</p>
-    </li>
-    <li>
-      <h3 lang="en">2. Download the project</h3><h3 lang="pt-BR">2. Baixe o projeto</h3>
-      <p lang="en"><a href="https://github.com/GustaAzevedo/MLConf-Back/archive/refs/heads/main.zip">Download the ZIP file</a> and extract it to a folder. The frontend comes along by itself in the next step.</p>
-      <p lang="pt-BR"><a href="https://github.com/GustaAzevedo/MLConf-Back/archive/refs/heads/main.zip">Baixe o arquivo ZIP</a> e extraia em uma pasta. O frontend vem sozinho no próximo passo.</p>
-    </li>
-    <li>
-      <h3 lang="en">3. Open start.bat</h3><h3 lang="pt-BR">3. Abra o start.bat</h3>
-      <p lang="en">Double-click it on Windows. On Mac or Linux, run <code>sh start.sh</code>. The first time takes a few minutes, then the system opens in your browser.</p>
-      <p lang="pt-BR">Dê dois cliques no Windows. No Mac ou Linux, rode <code>sh start.sh</code>. A primeira vez leva alguns minutos, e o sistema abre no navegador.</p>
-    </li>
+  <ol class="steps" id="run">
+    <li class="item"><h3><span lang="en">1. Install Docker Desktop</span><span lang="pt-BR">1. Instale o Docker Desktop</span></h3>
+      <p lang="en">It runs the system in its own space, apart from your other programs. <a href="https://www.docker.com/products/docker-desktop/">Get Docker Desktop</a></p>
+      <p lang="pt-BR">Ele roda o sistema em um espaço próprio, separado dos outros programas. <a href="https://www.docker.com/products/docker-desktop/">Baixar o Docker Desktop</a></p></li>
+    <li class="item"><h3><span lang="en">2. Download the project</span><span lang="pt-BR">2. Baixe o projeto</span></h3>
+      <p lang="en">Get the <a href="https://github.com/GustaAzevedo/MLConf-Back/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">ZIP file</a> and extract it to a folder.</p>
+      <p lang="pt-BR">Pegue o <a href="https://github.com/GustaAzevedo/MLConf-Back/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">arquivo ZIP</a> e extraia em uma pasta.</p></li>
+    <li class="item"><h3><span lang="en">3. Open start.bat</span><span lang="pt-BR">3. Abra o start.bat</span></h3>
+      <p lang="en">The system opens in your browser. On Mac or Linux, run start.sh.</p>
+      <p lang="pt-BR">O sistema abre no navegador. No Mac ou Linux, rode o start.sh.</p></li>
   </ol>
-  <div class="dev">
-    <h3 lang="en">Prefer the terminal?</h3><h3 lang="pt-BR">Prefere o terminal?</h3>
-    <div class="cmd"><pre tabindex="0">git clone https://github.com/GustaAzevedo/MLConf-Back.git</pre><button type="button" class="copy"></button></div>
-    <div class="cmd"><pre tabindex="0">cd MLConf-Back</pre><button type="button" class="copy"></button></div>
-    <div class="cmd"><pre tabindex="0">sh start.sh</pre><button type="button" class="copy"></button></div>
-    <p lang="en">In the Windows terminal, the last command is <code>.\start.bat</code>. To stop, use <code>stop.bat</code> or <code>stop.sh</code>; your data stays saved.</p>
-    <p lang="pt-BR">No terminal do Windows, o último comando é <code>.\start.bat</code>. Para parar, use <code>stop.bat</code> ou <code>stop.sh</code>; seus dados continuam salvos.</p>
-  </div>
-</div></section>
+  <details>
+    <summary><span lang="en">Prefer the terminal?</span><span lang="pt-BR">Prefere o terminal?</span></summary>
+    <div class="cmd"><code tabindex="0">git clone https://github.com/GustaAzevedo/MLConf-Back.git</code><button type="button" class="btn inverse copy"></button></div>
+    <div class="cmd"><code tabindex="0">cd MLConf-Back</code><button type="button" class="btn inverse copy"></button></div>
+    <div class="cmd"><code tabindex="0">sh start.sh</code><button type="button" class="btn inverse copy"></button></div>
+    <p class="quiet" lang="en">In the Windows terminal, the last command is .\start.bat. The <a href="https://github.com/GustaAzevedo/ml-conferencia">frontend</a> comes along by itself.</p>
+    <p class="quiet" lang="pt-BR">No terminal do Windows, o último comando é .\start.bat. O <a href="https://github.com/GustaAzevedo/ml-conferencia">frontend</a> vem junto, sozinho.</p>
+  </details>
+</section>
 
-<section class="band" id="work"><div class="wrap">
-  <h2 lang="en">How I work</h2><h2 lang="pt-BR">Como trabalho</h2>
+<section class="st">
+  <div class="stack">
+    <h2 lang="en">One codebase, many independent stores.</h2>
+    <h2 lang="pt-BR">Um só código, várias lojas independentes.</h2>
+    <p class="lead" lang="en">A multi-tenant e-commerce platform. The build fails if any data access forgets which store it belongs to. The code is private.</p>
+    <p class="lead" lang="pt-BR">Uma plataforma de e-commerce multi-tenant. O build falha se algum acesso a dados esquecer a qual loja pertence. O código é privado.</p>
+  </div>
+  <div class="shops" id="shops" aria-hidden="true"></div>
+</section>
+
+<section class="work" id="how">
+  <h2><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></h2>
   <div class="ways" lang="en">
-    <div><h3>Domain first</h3><p>DDD, hexagonal and clean architecture, SOLID.</p></div>
-    <div><h3>Safe change</h3><p>Automated tests and regression coverage before refactoring or rewriting.</p></div>
-    <div><h3>Step by step</h3><p>From monolith to microservices, with new front ends embedded in existing products.</p></div>
-    <div><h3>AI as leverage</h3><p>Coding agents, MCP and RAG speed up analysis and delivery. The design, the review and the result stay my responsibility.</p></div>
+    <div class="item"><h3>Domain first</h3><p>DDD, hexagonal and clean architecture, SOLID.</p></div>
+    <div class="item"><h3>Safe change</h3><p>Automated tests and regression coverage before refactoring or rewriting.</p></div>
+    <div class="item"><h3>Step by step</h3><p>From monolith to microservices, with new front ends embedded in existing products.</p></div>
+    <div class="item"><h3>AI as leverage</h3><p>Agents, MCP and RAG speed up analysis and delivery. The design and the result stay my responsibility.</p></div>
   </div>
   <div class="ways" lang="pt-BR">
-    <div><h3>Domínio primeiro</h3><p>DDD, arquitetura hexagonal e limpa, SOLID.</p></div>
-    <div><h3>Mudança segura</h3><p>Testes automatizados e de regressão antes de refatorar ou reescrever.</p></div>
-    <div><h3>Passo a passo</h3><p>Do monolito aos microsserviços, com novos front-ends embutidos em produtos existentes.</p></div>
-    <div><h3>IA como apoio</h3><p>Agentes de código, MCP e RAG aceleram a análise e a entrega. O desenho, a revisão e o resultado continuam sob minha responsabilidade.</p></div>
+    <div class="item"><h3>Domínio primeiro</h3><p>DDD, arquitetura hexagonal e limpa, SOLID.</p></div>
+    <div class="item"><h3>Mudança segura</h3><p>Testes automatizados e de regressão antes de refatorar ou reescrever.</p></div>
+    <div class="item"><h3>Passo a passo</h3><p>Do monolito aos microsserviços, com novos front-ends embutidos em produtos existentes.</p></div>
+    <div class="item"><h3>IA como apoio</h3><p>Agentes, MCP e RAG aceleram a análise e a entrega. O desenho e o resultado continuam sob minha responsabilidade.</p></div>
   </div>
-  <div class="priv">
-    <h3 lang="en">Also built: a multi-tenant e-commerce platform</h3><h3 lang="pt-BR">Também construí: uma plataforma de e-commerce multi-tenant</h3>
-    <p class="lead" lang="en">One codebase that can host several independent stores. The build fails if any data access forgets which store it belongs to. The code is private.</p>
-    <p class="lead" lang="pt-BR">Um só código que pode hospedar várias lojas independentes. O build falha se algum acesso a dados esquecer a qual loja pertence. O código é privado.</p>
-    <p class="stack">TypeScript, React, Node.js, PostgreSQL, Docker, Terraform, GitHub Actions</p>
-  </div>
-</div></section>
+</section>
 </main>
 
-<footer class="band sun" style="padding-block:34px">
-  <h2>Gustavo Azevedo</h2>
-  <div class="links"><a href="https://www.linkedin.com/in/gustavo-az-azevedo/">LinkedIn</a><a href="https://github.com/GustaAzevedo">GitHub</a></div>
-</footer>
+<footer id="contact"><div class="stack">
+  <h2 lang="en">Find me on LinkedIn and GitHub.</h2><h2 lang="pt-BR">Estou no LinkedIn e no GitHub.</h2>
+  <div class="actions">
+    <a class="btn" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a>
+    <a class="btn inverse" href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a>
+  </div>
+  <button type="button" class="plain" id="privacy" hidden><span lang="en">Recording choice</span><span lang="pt-BR">Escolha sobre registro</span></button>
+</div></footer>
+
+<div class="ask" id="ask" role="region" aria-label="Recording / Registro" hidden>
+  <p lang="en">Can this page record clicks and scrolling? It shows me what is confusing here. It uses Microsoft Clarity and cookies.</p>
+  <p lang="pt-BR">Esta página pode registrar cliques e rolagem? Isso me mostra o que está confuso. Usa o Microsoft Clarity e cookies.</p>
+  <div class="actions">
+    <button type="button" class="btn second" data-answer="yes"><span lang="en">Allow</span><span lang="pt-BR">Permitir</span></button>
+    <button type="button" class="btn second" data-answer="no"><span lang="en">No, thanks</span><span lang="pt-BR">Não, obrigado</span></button>
+  </div>
+</div>
 
 <script>
 {
+  // Empty means off: nothing is loaded and nobody is asked anything.
+  const METRICS = {
+    umami: { src: '', id: '' }, // both come from the tracking code in Umami
+    clarity: ''                 // project id in Microsoft Clarity
+  };
+
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
   const pt = () => root.lang === 'pt-BR';
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } }
+  };
+  const track = (name, data) => window.umami?.track(name, data);
 
-  // 1099 is not on the expected list, on purpose.
-  const BOXES = [
-    { id: '1001', x: 26, w: 124, h: 96, listed: true },
-    { id: '1099', x: 172, w: 116, h: 128, listed: false },
-    { id: '1002', x: 312, w: 150, h: 104, listed: true },
-    { id: '1003', x: 486, w: 126, h: 142, listed: true }
-  ];
-  let scanned = [];
-  let last = null;
-
-  const bars = (x, y) => [3, 1.5, 4, 1.5, 2, 5, 1.5, 3, 2, 4, 1.5, 3]
-    .reduce(([svg, at], w) => [svg + `<rect x="${at}" y="${y}" width="${w}" height="24"/>`, at + w + 2.4], ['', x])[0];
-
-  function draw(focus) {
-    const floor = 252;
-    $('belt').innerHTML = `
-      <rect width="640" height="330" fill="#fff7dc"/>
-      <path d="M0 60H640M0 128H640" stroke="#f0dfa8" stroke-width="10"/>
-      <path d="M96 0V252M330 0V252M560 0V252" stroke="#f0dfa8" stroke-width="10"/>
-      <rect y="252" width="640" height="26" fill="#3b3832"/><rect y="252" width="640" height="6" fill="#59544a"/>
-      ${Array.from({ length: 11 }, (_, i) => `<circle cx="${30 + i * 58}" cy="290" r="13" fill="#8d8778"/><circle cx="${30 + i * 58}" cy="290" r="5" fill="#3b3832"/>`).join('')}
-      ${BOXES.map((b) => {
-        const y = floor - b.h, done = scanned.includes(b.id), lx = b.x + b.w / 2 - 40;
-        const mark = done ? (b.listed ? '#17713a' : '#d3122a') : '#1c1a16';
-        return `<g class="box" role="button" tabindex="0" data-id="${b.id}" aria-pressed="${done}" aria-label="${pt() ? 'Bipar pacote' : 'Scan package'} ${b.id}">
-          <rect x="${b.x}" y="${y}" width="${b.w}" height="${b.h}" fill="#d29a5f"/>
-          <path d="M${b.x + b.w * .72} ${y}h${b.w * .28}v${b.h}h${-b.w * .4}z" fill="#bd8348"/>
-          <rect x="${b.x}" y="${y}" width="${b.w}" height="5" fill="#e6b780"/>
-          <rect x="${b.x + b.w / 2 - 9}" y="${y}" width="18" height="${b.h - 66}" fill="#ecd2a6"/>
-          <rect class="cut" x="${lx}" y="${floor - 66}" width="80" height="54" rx="3" fill="#fff" stroke="${mark}" stroke-width="${done ? 4 : 0}"/>
-          <g fill="#1c1a16">${bars(lx + 12, floor - 60)}</g>
-          <text x="${lx + 40}" y="${floor - 18}" text-anchor="middle" font-family="Barlow,sans-serif" font-size="17" font-weight="600" fill="#1c1a16">${b.id}</text>
-          ${last === b.id ? `<path d="M${lx - 8} ${floor - 48}h96" stroke="#e5132b" stroke-width="3"/>` : ''}
-        </g>`;
-      }).join('')}`;
-    const ok = BOXES.filter((b) => b.listed && scanned.includes(b.id)).length;
-    $('ok').textContent = ok;
-    $('miss').textContent = BOXES.filter((b) => b.listed).length - ok;
-    $('extra').textContent = scanned.length - ok;
-    const box = BOXES.find((b) => b.id === last);
-    $('say').textContent = !box
-      ? (pt() ? 'A lista espera 1001, 1002 e 1003. Toque em um pacote para bipar.' : 'The list expects 1001, 1002 and 1003. Tap a package to scan it.')
-      : ok === 3
-        ? (pt() ? 'Tudo encontrado. É isso que o MLConf faz, com a sua planilha.' : 'All found. That is what MLConf does, with your own spreadsheet.')
-        : box.listed
-          ? (pt() ? `${box.id} está na lista.` : `${box.id} is on the list.`)
-          : (pt() ? `${box.id} não está na lista. Alguém enviou a mais.` : `${box.id} isn't on the list. Someone sent one too many.`);
-    if (focus) document.querySelector(`[data-id="${focus}"]`).focus();
+  /* Boxes */
+  const boxes = [...document.querySelectorAll('.box')];
+  function nameBoxes() {
+    for (const box of boxes) {
+      const extra = 'extra' in box.dataset;
+      const result = box.getAttribute('aria-pressed') !== 'true' ? ''
+        : pt() ? (extra ? ', fora da lista' : ', na lista') : (extra ? ', not on the list' : ', on the list');
+      box.setAttribute('aria-label', `${pt() ? 'Bipar caixa' : 'Scan box'} ${box.dataset.id}${result}`);
+    }
+  }
+  for (const box of boxes) {
+    const words = 'extra' in box.dataset ? ['Not on the list', 'Fora da lista'] : ['On the list', 'Na lista'];
+    box.innerHTML = `<span class="chip"><span lang="en">${words[0]}</span><span lang="pt-BR">${words[1]}</span></span>
+      <svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="151" text-anchor="middle" font-size="16" font-weight="500" fill="#1c1a16">${box.dataset.id}</text><path class="laser" d="M38 107h144v4H38z"/></svg>`;
+    box.addEventListener('click', () => {
+      const scanned = box.getAttribute('aria-pressed') !== 'true';
+      box.setAttribute('aria-pressed', scanned);
+      nameBoxes();
+      if (scanned) track('caixa_bipada', { codigo: box.dataset.id });
+    });
   }
 
-  function scan(event) {
-    const box = event.target.closest('.box');
-    if (!box || (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ')) return;
-    event.preventDefault();
-    last = box.dataset.id;
-    if (!scanned.includes(last)) scanned.push(last);
-    draw(event.type === 'keydown' ? last : null);
-  }
-  $('belt').addEventListener('click', scan);
-  $('belt').addEventListener('keydown', scan);
-  $('again').addEventListener('click', () => { scanned = []; last = null; draw(); });
+  /* Stores */
+  $('shops').innerHTML = ['a', 'b', 'c'].map((key) => {
+    const color = `var(--color-stores-${key})`;
+    const awning = [0, 1, 2, 3, 4, 5].map((i) => `<path fill="${i % 2 ? '#f3f5ef' : color}" d="M${i * 50} 40h50v56a25 25 0 0 1-50 0z"/>`).join('');
+    return `<svg viewBox="0 40 300 260"><path fill="#f3f5ef" d="M14 60h272v240H14z"/><path fill="#b4c9c2" d="M36 142h132v110H36z"/><path fill="${color}" d="M190 142h74v158h-74z"/><circle cx="204" cy="224" r="4" fill="#123b3a"/><g class="awning"><path fill="#f3f5ef" d="M1 40h298v50H1z"/>${awning}</g></svg>`;
+  }).join('');
 
+  /* Entrances play once. Anything already on screen stays where it is. */
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('soon');
+      if (entry.target === $('boxes')) track('projeto_visto', { projeto: 'mlconf' });
+      seen.unobserve(entry.target);
+    }), { threshold: .25 });
+    for (const el of [$('boxes'), $('shops')]) {
+      if (el.getBoundingClientRect().top > innerHeight) el.classList.add('soon');
+      seen.observe(el);
+    }
+  }
+
+  /* Language and copy */
   function setLang(lang) {
     root.lang = lang;
     $('lang').textContent = pt() ? 'English' : 'Português';
     document.querySelectorAll('.copy').forEach((b) => { b.textContent = pt() ? 'Copiar' : 'Copy'; });
-    draw();
+    nameBoxes();
   }
   $('lang').addEventListener('click', () => {
     const next = pt() ? 'en' : 'pt-BR';
-    try { localStorage.setItem('lang', next); } catch { /* private mode */ }
+    store.set('lang', next);
     setLang(next);
   });
   document.querySelectorAll('.copy').forEach((button) => button.addEventListener('click', async () => {
-    const pre = button.previousElementSibling;
+    const code = button.previousElementSibling;
+    track('rodar_clicado', { onde: 'terminal' });
     try {
-      await navigator.clipboard.writeText(pre.textContent);
+      await navigator.clipboard.writeText(code.textContent);
       button.textContent = pt() ? 'Copiado' : 'Copied';
     } catch {
-      getSelection().selectAllChildren(pre);
+      getSelection().selectAllChildren(code);
       button.textContent = pt() ? 'Selecionado' : 'Selected';
     }
     setTimeout(() => { button.textContent = pt() ? 'Copiar' : 'Copy'; }, 1800);
   }));
+  setLang(store.get('lang') || (navigator.language.startsWith('pt') ? 'pt-BR' : 'en'));
 
-  let saved = null;
-  try { saved = localStorage.getItem('lang'); } catch { /* private mode */ }
-  setLang(saved || (navigator.language.startsWith('pt') ? 'pt-BR' : 'en'));
+  /* Metrics */
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-event]');
+    if (link) track(link.dataset.event, { onde: link.dataset.where });
+  });
+  if (METRICS.umami.src && METRICS.umami.id) {
+    const script = Object.assign(document.createElement('script'), { async: true, src: METRICS.umami.src });
+    script.dataset.websiteId = METRICS.umami.id;
+    script.dataset.domains = 'gustaazevedo.github.io';
+    script.dataset.performance = 'true';
+    document.head.append(script);
+  }
+  function loadClarity() {
+    if (window.clarity) return;
+    window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    document.head.append(Object.assign(document.createElement('script'), { async: true, src: `https://www.clarity.ms/tag/${METRICS.clarity}` }));
+  }
+  // Browsers that already signal "do not share my data" are never asked.
+  if (METRICS.clarity && !navigator.globalPrivacyControl) {
+    const answer = store.get('recording');
+    $('privacy').hidden = false;
+    if (answer === 'yes') loadClarity();
+    if (!answer) $('ask').hidden = false;
+    $('privacy').addEventListener('click', () => { $('ask').hidden = false; $('ask').querySelector('button').focus(); });
+    $('ask').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-answer]');
+      if (!button) return;
+      store.set('recording', button.dataset.answer);
+      $('ask').hidden = true;
+      if (button.dataset.answer === 'yes') loadClarity();
+      else if (window.clarity) {
+        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+        setTimeout(() => location.reload(), 300);
+      }
+    });
+  }
 }
 </script>
 </body>
