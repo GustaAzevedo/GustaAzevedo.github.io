@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="pt-BR">Ir para o conteúdo</span></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="carton" viewBox="0 0 220 180">
@@ -30,7 +30,7 @@
   <nav aria-label="Main" data-pt="Principal">
     <a href="#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
     <a href="#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
-    <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
     <button type="button" id="lang">Português</button>
   </nav>
 </header>
@@ -43,7 +43,7 @@
   <p class="lead quiet" lang="pt-BR">Engenheiro de software sênior. A IA me ajuda a ir mais rápido, e os testes mantêm cada mudança segura.</p>
   <div class="actions">
     <a class="btn" href="#work"><span lang="en">See the work</span><span lang="pt-BR">Ver projetos</span></a>
-    <a class="btn second" href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_topo">GitHub</a>
+    <a class="btn second" href="#contact"><span lang="en">Start a conversation</span><span lang="pt-BR">Iniciar uma conversa</span></a>
   </div>
 </section>
 
@@ -51,8 +51,8 @@
   <div class="stack">
     <h2 lang="en">The paper checklist became a scan.</h2>
     <h2 lang="pt-BR">A lista de papel virou uma leitura.</h2>
-    <p class="lead" lang="en">Each package is checked against the expected list.</p>
-    <p class="lead" lang="pt-BR">Cada pacote é conferido com a lista esperada.</p>
+    <p class="lead" lang="en">MLConf checks each package against the expected list.</p>
+    <p class="lead" lang="pt-BR">O MLConf confere cada pacote com a lista esperada.</p>
     <p class="tech">Java, Spring Boot, Angular</p>
     <a class="btn inverse" href="/mlconf/" data-event="projeto_aberto" data-where="mlconf"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
   </div>
@@ -71,8 +71,8 @@
   <div class="stack">
     <h2 lang="en">No two customers at the same time.</h2>
     <h2 lang="pt-BR">Nunca dois clientes no mesmo horário.</h2>
-    <p class="lead" lang="en">A college project from 2022, rebuilt with clear domain borders.</p>
-    <p class="lead" lang="pt-BR">Um projeto de faculdade de 2022, reconstruído com domínios bem separados.</p>
+    <p class="lead" lang="en">Na Régua books barbershop appointments. A 2022 college project, rebuilt.</p>
+    <p class="lead" lang="pt-BR">O Na Régua agenda horários em barbearias. Um projeto de faculdade de 2022, reconstruído.</p>
     <p class="tech">Java, Spring Security, PostgreSQL, Angular</p>
     <a class="btn inverse" href="/na-regua/" data-event="projeto_aberto" data-where="na-regua"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
   </div>
@@ -93,13 +93,13 @@
 <section class="work" id="how">
   <h2><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></h2>
   <div class="ways" lang="en">
-    <div class="item"><h3>Domain first</h3><p>DDD, hexagonal and clean architecture, SOLID.</p></div>
+    <div class="item"><h3>Domain first</h3><p>I start from the business rules and keep them apart from the technology. DDD, hexagonal architecture, SOLID.</p></div>
     <div class="item"><h3>Safe change</h3><p>Automated tests and regression coverage before refactoring or rewriting.</p></div>
     <div class="item"><h3>Step by step</h3><p>From monolith to microservices, with new front ends embedded in existing products.</p></div>
     <div class="item"><h3>AI as leverage</h3><p>Agents, MCP and RAG speed up analysis and delivery. The design and the result stay my responsibility.</p></div>
   </div>
   <div class="ways" lang="pt-BR">
-    <div class="item"><h3>Domínio primeiro</h3><p>DDD, arquitetura hexagonal e limpa, SOLID.</p></div>
+    <div class="item"><h3>Domínio primeiro</h3><p>Começo pelas regras do negócio e as mantenho separadas da tecnologia. DDD, arquitetura hexagonal, SOLID.</p></div>
     <div class="item"><h3>Mudança segura</h3><p>Testes automatizados e de regressão antes de refatorar ou reescrever.</p></div>
     <div class="item"><h3>Passo a passo</h3><p>Do monolito aos microsserviços, com novos front-ends embutidos em produtos existentes.</p></div>
     <div class="item"><h3>IA como apoio</h3><p>Agentes, MCP e RAG aceleram a análise e a entrega. O desenho e o resultado continuam sob minha responsabilidade.</p></div>
@@ -107,23 +107,41 @@
 </section>
 </main>
 
-<footer id="contact"><div class="stack">
-  <h2 lang="en">Find me on LinkedIn and GitHub.</h2><h2 lang="pt-BR">Estou no LinkedIn e no GitHub.</h2>
-  <div class="actions">
-    <a class="btn" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a>
-    <a class="btn inverse" href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a>
+<footer id="contact" class="contact">
+  <div class="stack">
+    <h2 lang="en">Tell me what you have in mind.</h2><h2 lang="pt-BR">Conte o que você tem em mente.</h2>
+    <p class="lead quiet" lang="en">A project, a quote, an opportunity or a question. A few lines are enough.</p><p class="lead quiet" lang="pt-BR">Um projeto, um orçamento, uma oportunidade ou uma dúvida. Poucas linhas bastam.</p>
   </div>
-  <button type="button" class="plain" id="privacy" hidden><span lang="en">Recording choice</span><span lang="pt-BR">Escolha sobre registro</span></button>
-</div></footer>
-
-<div class="ask" id="ask" role="region" aria-label="Recording / Registro" hidden>
-  <p lang="en">Can this page record clicks and scrolling? It shows me what is confusing here. It uses Microsoft Clarity and cookies.</p>
-  <p lang="pt-BR">Esta página pode registrar cliques e rolagem? Isso me mostra o que está confuso. Usa o Microsoft Clarity e cookies.</p>
-  <div class="actions">
-    <button type="button" class="btn second" data-answer="yes"><span lang="en">Allow</span><span lang="pt-BR">Permitir</span></button>
-    <button type="button" class="btn second" data-answer="no"><span lang="en">No, thanks</span><span lang="pt-BR">Não, obrigado</span></button>
+  <form id="form" novalidate>
+    <fieldset>
+      <legend><span lang="en">What is it about?</span><span lang="pt-BR">Sobre o que é?</span></legend>
+      <div class="options">
+        <label class="option"><input type="radio" name="tipo" value="project" checked><span><span lang="en">Project</span><span lang="pt-BR">Projeto</span></span></label>
+        <label class="option"><input type="radio" name="tipo" value="quote"><span><span lang="en">Quote</span><span lang="pt-BR">Orçamento</span></span></label>
+        <label class="option"><input type="radio" name="tipo" value="opportunity"><span><span lang="en">Opportunity</span><span lang="pt-BR">Oportunidade</span></span></label>
+        <label class="option"><input type="radio" name="tipo" value="other"><span><span lang="en">Something else</span><span lang="pt-BR">Outro assunto</span></span></label>
+      </div>
+    </fieldset>
+    <div class="pair">
+      <div class="field"><label for="f-nome"><span lang="en">Your name</span><span lang="pt-BR">Seu nome</span></label><input id="f-nome" name="nome" autocomplete="name" maxlength="100" required>
+        <p class="error" id="e-nome" hidden><span lang="en">Enter your name.</span><span lang="pt-BR">Digite seu nome.</span></p></div>
+      <div class="field"><label for="f-email"><span lang="en">Your email</span><span lang="pt-BR">Seu e-mail</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        <p class="error" id="e-email" hidden><span lang="en">Check the email. It should look like name@example.com.</span><span lang="pt-BR">Confira o e-mail. O formato é nome@exemplo.com.</span></p></div>
+    </div>
+    <div class="field"><label for="f-mensagem"><span lang="en">Your message</span><span lang="pt-BR">Sua mensagem</span></label><textarea id="f-mensagem" name="mensagem" rows="5" maxlength="4000" required></textarea>
+        <p class="error" id="e-mensagem" hidden><span lang="en">Write a line or two about it.</span><span lang="pt-BR">Escreva uma ou duas linhas sobre o assunto.</span></p></div>
+    <input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="small" lang="en">What you send is saved in my private spreadsheet and used only for this conversation. To have it deleted, ask me on LinkedIn.</p><p class="small" lang="pt-BR">O que você enviar fica em uma planilha privada minha e só serve para esta conversa. Para apagar, peça pelo LinkedIn.</p>
+    <div><button class="btn" id="send"><span lang="en">Send message</span><span lang="pt-BR">Enviar mensagem</span></button></div>
+    <p class="error" id="failed" role="alert" hidden><span lang="en">Your message was not sent, and your text is still here. Try again, or write to me on LinkedIn.</span><span lang="pt-BR">Sua mensagem não foi enviada, e seu texto continua aqui. Tente de novo ou escreva pelo LinkedIn.</span></p>
+  </form>
+  <div class="stack done" id="done" hidden>
+    <h3 tabindex="-1"><span lang="en">Message received.</span><span lang="pt-BR">Mensagem recebida.</span> <span id="thanks"></span></h3>
+    <button type="button" class="btn inverse" id="again"><span lang="en">Send another</span><span lang="pt-BR">Enviar outra</span></button>
   </div>
-</div>
+  <p class="links"><a href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a><a href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a></p>
+  <p class="small" lang="en">This site uses no cookies. It counts clicks per day without identifying anyone.</p><p class="small" lang="pt-BR">Este site não usa cookies. Ele soma os cliques por dia, sem identificar ninguém.</p>
+</footer>
 
 <script src="/site.js"></script>
 </body>

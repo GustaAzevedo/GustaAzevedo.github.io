@@ -1,9 +1,6 @@
 {
-  // Empty means off: nothing is loaded and nobody is asked anything.
-  const METRICS = {
-    umami: { src: '', id: '' }, // both come from the tracking code in Umami
-    clarity: ''                 // project id in Microsoft Clarity
-  };
+  // Address of the Google Apps Script that writes to my spreadsheet. Empty: no form and no counting.
+  const SHEET = '';
 
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
@@ -12,7 +9,10 @@
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } }
   };
-  const track = (name, data) => window.umami?.track(name, data);
+  // Only the name of the action leaves the page. Nothing is stored in the browser and nothing identifies the visitor.
+  const count = (acao, detalhe = '') => {
+    if (SHEET && !navigator.globalPrivacyControl) navigator.sendBeacon?.(SHEET, JSON.stringify({ acao, detalhe }));
+  };
 
   /* Boxes */
   const boxes = [...document.querySelectorAll('button.box')]; // a span is only part of the scenery
@@ -32,7 +32,7 @@
       const scanned = box.getAttribute('aria-pressed') !== 'true';
       box.setAttribute('aria-pressed', scanned);
       nameBoxes();
-      if (scanned) track('caixa_bipada', { codigo: box.dataset.id });
+      if (scanned) count('caixa_bipada');
     });
   }
 
@@ -56,7 +56,7 @@
     const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.remove('soon');
-      track('projeto_visto', { projeto: { boxes: 'mlconf', ruler: 'na-regua', shops: 'lojas' }[entry.target.id] });
+      count('projeto_visto', { boxes: 'mlconf', ruler: 'na-regua', shops: 'lojas' }[entry.target.id]);
       seen.unobserve(entry.target);
     }), { threshold: .25 });
     for (const el of [$('boxes'), $('ruler'), $('shops')].filter(Boolean)) {
@@ -87,7 +87,7 @@
   });
   document.querySelectorAll('.copy').forEach((button) => button.addEventListener('click', async () => {
     const code = button.previousElementSibling;
-    track('rodar_clicado', { onde: 'terminal' });
+    count('rodar_clicado', 'terminal');
     try {
       await navigator.clipboard.writeText(code.textContent);
       button.textContent = pt() ? 'Copiado' : 'Copied';
@@ -99,41 +99,54 @@
   }));
   setLang(store.get('lang') || (navigator.language.startsWith('pt') ? 'pt-BR' : 'en'));
 
-  /* Metrics */
+  /* Counting */
+  count('pagina_vista', document.body.dataset.page);
   document.addEventListener('click', (event) => {
     const link = event.target.closest('[data-event]');
-    if (link) track(link.dataset.event, { onde: link.dataset.where });
+    if (link) count(link.dataset.event, link.dataset.where);
   });
-  if (METRICS.umami.src && METRICS.umami.id) {
-    const script = Object.assign(document.createElement('script'), { async: true, src: METRICS.umami.src });
-    script.dataset.websiteId = METRICS.umami.id;
-    script.dataset.domains = 'gustaazevedo.github.io';
-    script.dataset.performance = 'true';
-    document.head.append(script);
-  }
-  function loadClarity() {
-    if (window.clarity) return;
-    window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
-    document.head.append(Object.assign(document.createElement('script'), { async: true, src: `https://www.clarity.ms/tag/${METRICS.clarity}` }));
-  }
-  // Browsers that already signal "do not share my data" are never asked.
-  if (METRICS.clarity && !navigator.globalPrivacyControl) {
-    const answer = store.get('recording');
-    $('privacy').hidden = false;
-    if (answer === 'yes') loadClarity();
-    if (!answer) $('ask').hidden = false;
-    $('privacy').addEventListener('click', () => { $('ask').hidden = false; $('ask').querySelector('button').focus(); });
-    $('ask').addEventListener('click', (event) => {
-      const button = event.target.closest('[data-answer]');
-      if (!button) return;
-      store.set('recording', button.dataset.answer);
-      $('ask').hidden = true;
-      if (button.dataset.answer === 'yes') loadClarity();
-      else if (window.clarity) {
-        window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-        setTimeout(() => location.reload(), 300);
+
+  /* Contact form */
+  const form = $('form');
+  if (form && !SHEET) form.hidden = true;
+  if (form && SHEET) {
+    const fields = ['nome', 'email', 'mensagem'].map((name) => form.elements[name]);
+    const check = (field) => {
+      const wrong = !field.value.trim() || !field.checkValidity();
+      field.setAttribute('aria-invalid', wrong);
+      field.toggleAttribute('aria-describedby', wrong);
+      if (wrong) field.setAttribute('aria-describedby', `e-${field.name}`);
+      $(`e-${field.name}`).hidden = !wrong;
+      return !wrong;
+    };
+    fields.forEach((field) => field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') check(field); }));
+    form.addEventListener('input', () => count('form_iniciado'), { once: true });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if ($('send').disabled) return;
+      $('failed').hidden = true;
+      const wrong = fields.filter((field) => !check(field));
+      if (wrong.length) return wrong[0].focus();
+      $('send').disabled = true;
+      $('send').setAttribute('aria-busy', 'true');
+      try {
+        // Sent as plain text: Apps Script doesn't answer the extra request that browsers make before sending JSON.
+        const answer = await fetch(SHEET, { method: 'POST', body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), idioma: root.lang }), signal: AbortSignal.timeout(20000) });
+        if ((await answer.json()).code !== 'OK') throw new Error('not saved');
+        const name = form.elements.nome.value.trim().split(/\s+/)[0];
+        $('thanks').innerHTML = '<span lang="en">Thank you, </span><span lang="pt-BR">Agradeço o contato, </span>';
+        $('thanks').append(`${name}.`);
+        form.reset();
+        form.hidden = true;
+        $('done').hidden = false;
+        $('done').querySelector('h3').focus();
+      } catch {
+        $('failed').hidden = false;
+      } finally {
+        $('send').disabled = false;
+        $('send').removeAttribute('aria-busy');
       }
     });
+    $('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; form.elements.nome.focus(); });
   }
 }
