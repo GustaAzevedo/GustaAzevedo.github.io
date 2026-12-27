@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Na Régua, by Gustavo Azevedo</title>
+<title data-pt="Na Régua, por Gustavo Azevedo">Na Régua, by Gustavo Azevedo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Barbershop booking with Java, Spring Boot, PostgreSQL and Angular. Free to run on your own computer.">
 <meta property="og:title" content="Na Régua, by Gustavo Azevedo">
@@ -20,7 +20,7 @@
 
 <header>
   <a href="/" id="top">Gustavo Azevedo</a>
-  <nav aria-label="Main">
+  <nav aria-label="Main" data-pt="Principal">
     <a href="/#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
     <a href="/#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
     <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
@@ -44,20 +44,20 @@
 
 <section aria-label="Na Régua">
   <div class="shots">
-    <figure class="phone"><img src="book.jpg" width="780" height="1688" loading="lazy" alt="Booking on the phone: service, day and free times, with the day drawn as a ruler"></figure>
-    <figure><img src="agenda.jpg" width="1440" height="1010" loading="lazy" alt="Owner agenda with sample customers along a vertical ruler and the next customer highlighted"></figure>
+    <figure class="phone"><img src="book.jpg" width="780" height="1688" loading="lazy" data-pt="Agendamento no celular: serviço, dia e horários livres, com o dia desenhado como uma régua" alt="Booking on the phone: service, day and free times, with the day drawn as a ruler"></figure>
+    <figure><img src="agenda.jpg" width="1440" height="1010" loading="lazy" data-pt="Agenda do dono com clientes de exemplo ao longo de uma régua vertical e um cliente em destaque" alt="Owner agenda with sample customers along a vertical ruler and the next customer highlighted"></figure>
   </div>
   <div class="points">
-    <div class="item"><h3 lang="en">The database has the last word</h3>
-    <h3 lang="pt-BR">O banco dá a palavra final</h3>
+    <div class="item"><h2 lang="en">The database has the last word</h2>
+    <h2 lang="pt-BR">O banco dá a palavra final</h2>
     <p lang="en">PostgreSQL refuses any overlap. In the tests, 12 customers race for the same time and only one gets it.</p>
     <p lang="pt-BR">O PostgreSQL recusa qualquer sobreposição. Nos testes, 12 clientes disputam o mesmo horário e só um consegue.</p></div>
-    <div class="item"><h3 lang="en">Borders the build protects</h3>
-    <h3 lang="pt-BR">Fronteiras que o build protege</h3>
+    <div class="item"><h2 lang="en">Borders the build protects</h2>
+    <h2 lang="pt-BR">Fronteiras que o build protege</h2>
     <p lang="en">Accounts, shops and bookings are separate domains. The build fails when one reaches into another.</p>
     <p lang="pt-BR">Contas, barbearias e agendamentos são domínios separados. O build falha quando um invade o outro.</p></div>
-    <div class="item"><h3 lang="en">A rewrite, not a patch</h3>
-    <h3 lang="pt-BR">Reescrito, não remendado</h3>
+    <div class="item"><h2 lang="en">A rewrite, not a patch</h2>
+    <h2 lang="pt-BR">Reescrito, não remendado</h2>
     <p lang="en">The 2022 version listed every user to anyone. Now every route starts private.</p>
     <p lang="pt-BR">A versão de 2022 mostrava todos os usuários a qualquer pessoa. Agora toda rota nasce privada.</p></div>
   </div>
@@ -79,9 +79,9 @@
   </ol>
   <details>
     <summary><span lang="en">Prefer the terminal?</span><span lang="pt-BR">Prefere o terminal?</span></summary>
-    <div class="cmd"><code tabindex="0">git clone https://github.com/GustaAzevedo/na-regua.git</code><button type="button" class="btn copy second"></button></div>
-    <div class="cmd"><code tabindex="0">cd na-regua</code><button type="button" class="btn copy second"></button></div>
-    <div class="cmd"><code tabindex="0">sh start.sh</code><button type="button" class="btn copy second"></button></div>
+    <div class="cmd"><code tabindex="0">git clone https://github.com/GustaAzevedo/na-regua.git</code><button type="button" class="btn copy second" aria-live="polite"></button></div>
+    <div class="cmd"><code tabindex="0">cd na-regua</code><button type="button" class="btn copy second" aria-live="polite"></button></div>
+    <div class="cmd"><code tabindex="0">sh start.sh</code><button type="button" class="btn copy second" aria-live="polite"></button></div>
     <p class="quiet" lang="en">In the Windows terminal, the last command is .\start.bat.</p>
     <p class="quiet" lang="pt-BR">No terminal do Windows, o último comando é .\start.bat.</p>
   </details>

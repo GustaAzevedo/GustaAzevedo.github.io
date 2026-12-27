@@ -15,7 +15,7 @@
   const track = (name, data) => window.umami?.track(name, data);
 
   /* Boxes */
-  const boxes = [...document.querySelectorAll('.box')];
+  const boxes = [...document.querySelectorAll('button.box')]; // a span is only part of the scenery
   function nameBoxes() {
     for (const box of boxes) {
       const extra = 'extra' in box.dataset;
@@ -24,11 +24,11 @@
       box.setAttribute('aria-label', `${pt() ? 'Bipar caixa' : 'Scan box'} ${box.dataset.id}${result}`);
     }
   }
-  for (const box of boxes) {
+  for (const box of document.querySelectorAll('.box')) {
     const words = 'extra' in box.dataset ? ['Not on the list', 'Fora da lista'] : ['On the list', 'Na lista'];
     box.innerHTML = `<span class="chip"><span lang="en">${words[0]}</span><span lang="pt-BR">${words[1]}</span></span>
       <svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="151" text-anchor="middle" font-size="16" font-weight="500" fill="#1c1a16">${box.dataset.id}</text><path class="laser" d="M38 107h144v4H38z"/></svg>`;
-    box.addEventListener('click', () => {
+    if (boxes.includes(box)) box.addEventListener('click', () => {
       const scanned = box.getAttribute('aria-pressed') !== 'true';
       box.setAttribute('aria-pressed', scanned);
       nameBoxes();
@@ -69,6 +69,14 @@
   function setLang(lang) {
     root.lang = lang;
     $('lang').textContent = pt() ? 'English' : 'Português';
+    // Texts that live in attributes: the Portuguese comes from data-pt and the English is kept in data-en.
+    document.querySelectorAll('[data-pt]').forEach((el) => {
+      const name = { IMG: 'alt', TITLE: 'textContent' }[el.tagName];
+      const read = () => (name ? el[name] : el.getAttribute('aria-label'));
+      el.dataset.en ??= read();
+      const text = pt() ? el.dataset.pt : el.dataset.en;
+      if (name) el[name] = text; else el.setAttribute('aria-label', text);
+    });
     document.querySelectorAll('.copy').forEach((b) => { b.textContent = pt() ? 'Copiar' : 'Copy'; });
     nameBoxes();
   }
