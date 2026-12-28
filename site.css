@@ -406,3 +406,4 @@ html:not(.js) .contact .unwritten { display: block }
   .wire i { display: none }
 }
 @media (forced-colors: active) { .wire { background: Highlight } .old, .new, .belt { border: 1px solid } .ruler { forced-color-adjust: none } }
+@media (max-width: 359px) { .new b { padding-inline: 8px } }
