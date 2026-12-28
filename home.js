@@ -11,28 +11,26 @@
   const said = document.getElementById('ticking');
   const swaps = [...document.querySelectorAll('.swap')];
   const layers = swaps.map((_, i) => watch.querySelector(`.layer[data-part="${i}"]`));
-  const [hour, minute, second] = ['hour', 'minute', 'second'].map((name) => watch.querySelector(`.${name}`));
+  const [hour, minute, second] = ['hour', 'minute', 'second'].map((name) => [...watch.querySelectorAll(`.${name}`)]);
   const tags = watch.querySelector('.tags');
   tags.innerHTML = swaps.map((_, i) => `<b>${i + 1}</b>`).join('');
   let paused = false;
   let ticks = 0;
   let turns = 0; // full turns of the second hand, so it never runs backwards
 
-  /* Time of Brazil on the dial. */
+  /* The dial shows the time where the visitor is. */
   let before = -1;
-  const here = document.getElementById('here');
+  const point = (hand, deg) => hand.forEach((one) => one.style.setProperty('--deg', deg));
   function tick() {
-    const time = new Date().toLocaleTimeString(pt() ? 'pt-BR' : 'en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', minute: '2-digit' });
-    if (here.textContent !== time) here.textContent = time;
     if (paused) return;
-    const now = new Date(Date.now() - 3 * 3600000);
-    const [h, m, s] = [now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds()];
+    const now = new Date();
+    const [h, m, s] = [now.getHours(), now.getMinutes(), now.getSeconds()];
     if (s < before) turns += 1;
     before = s;
-    hour.style.setProperty('--deg', (h % 12) * 30 + m / 2);
-    minute.style.setProperty('--deg', m * 6 + s / 10);
-    second.style.setProperty('--deg', turns * 360 + s * 6);
-    second.hidden = calm();
+    point(hour, (h % 12) * 30 + m / 2);
+    point(minute, m * 6 + s / 10);
+    point(second, turns * 360 + s * 6);
+    second[0].hidden = calm();
     ticks += 1;
   }
   tick();
@@ -48,7 +46,7 @@
     layers.forEach((layer, i) => {
       const spot = layer.querySelector('em').getBoundingClientRect();
       const tag = tags.children[i];
-      tag.style.transform = `translate(${Math.max(4, spot.left - box.left - 44)}px, ${spot.top - box.top - 16}px)`;
+      tag.style.transform = `translate(${Math.max(4, spot.left - box.left - 48)}px, ${spot.top - box.top - 16}px)`;
       tag.toggleAttribute('data-show', open > 0.55);
     });
   }
@@ -60,7 +58,7 @@
     place();
     frame = open === wanted ? 0 : requestAnimationFrame(step);
   }
-  const go = () => { if (!frame) frame = requestAnimationFrame(step); };
+  const go = () => { if (wanted > 0) inside(); if (!frame) frame = requestAnimationFrame(step); };
   function follow() {
     if (chosen) return;
     const wide = innerWidth >= 1024;
@@ -72,24 +70,20 @@
   }
   addEventListener('scroll', follow, { passive: true });
   addEventListener('resize', () => { follow(); go(); });
-  addEventListener('reading', () => { follow(); go(); name(); });
+  addEventListener('reading', () => { if (calm() && paused) { paused = false; watch.classList.remove('paused'); ticks = 0; tick(); report(); } follow(); go(); name(); });
   slider.addEventListener('input', () => { chosen = true; wanted = slider.value / 100; go(); name(); });
 
-  /* Turn it with the mouse. It is only for the pleasure of looking: the handle and the list do everything. */
-  let grab = null;
-  let [turn, lean] = [0, 0];
-  const aim = () => { watch.style.setProperty('--turn', turn.toFixed(1)); watch.style.setProperty('--lean', lean.toFixed(1)); place(); };
-  watch.addEventListener('pointerdown', (event) => { if (event.pointerType === 'touch' || event.button) return; grab = { x: event.clientX, y: event.clientY, turn, lean, moved: false }; });
-  addEventListener('pointermove', (event) => {
-    if (!grab) return;
-    const [dx, dy] = [event.clientX - grab.x, event.clientY - grab.y];
-    if (Math.hypot(dx, dy) > 6) grab.moved = true;
-    turn = grab.turn + dx * 0.3;
-    lean = Math.min(18, Math.max(-24, grab.lean - dy * 0.12));
-    aim();
-  });
-  let dragged = false;
-  addEventListener('pointerup', () => { dragged = Boolean(grab?.moved); grab = null; });
+  /* The inside comes when the watch starts to open. The new parts come after the page is ready or, on a slow network or with data saving on, when one is chosen. */
+  const fetched = new Map();
+  function fetchPart(i, age = '.now') {
+    const key = age + i;
+    if (!fetched.has(key)) fetched.set(key, Promise.all([...layers[i].querySelectorAll(`${age} img[data-src]`)].map((img) => { img.srcset = img.dataset.srcset; img.src = img.dataset.src; return img.decode(); })).then(() => true, () => { fetched.delete(key); return false; }));
+    return fetched.get(key);
+  }
+  const inside = () => [2, 3].forEach((i) => fetchPart(i, '.was'));
+  const net = navigator.connection;
+  const thrifty = net?.saveData || /2g|3g/.test(net?.effectiveType ?? '');
+  if (!thrifty) addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => { inside(); swaps.forEach((_, i) => fetchPart(i)); }));
 
   /* Parts */
   const done = () => swaps.filter((one) => one.getAttribute('aria-pressed') === 'true').length;
@@ -103,7 +97,7 @@
   function swap(i) {
     const now = swaps[i].getAttribute('aria-pressed') !== 'true';
     swaps[i].setAttribute('aria-pressed', now);
-    layers[i].toggleAttribute('data-new', now);
+    fetchPart(i).then((ok) => layers[i].toggleAttribute('data-new', ok && swaps[i].getAttribute('aria-pressed') === 'true')); // without the new photo, the old part stays
     tags.children[i].toggleAttribute('data-new', now);
     if (open < 0.5) { chosen = true; wanted = 1; slider.value = 100; go(); }
     name();
@@ -113,9 +107,10 @@
   swaps.forEach((button, i) => {
     button.disabled = false;
     button.addEventListener('click', () => swap(i));
-    button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') heat(i, true); });
+    button.addEventListener('pointerenter', (event) => { fetchPart(i); if (event.pointerType === 'mouse') heat(i, true); });
     button.addEventListener('pointerleave', () => heat(i, false));
-    layers[i].addEventListener('click', () => { if (!dragged) swap(i); });
+    layers[i].querySelector('.grip').addEventListener('click', () => swap(i));
+    button.addEventListener('focus', () => fetchPart(i));
   });
 
   const ICONS = { pause: '<path d="M9 5v14M15 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>' };
@@ -143,5 +138,5 @@
   follow();
   go();
   /* Out of sight, it rests. */
-  new IntersectionObserver(([{ isIntersecting }]) => watch.classList.toggle('away', !isIntersecting)).observe(watch);
+  new IntersectionObserver(([{ isIntersecting }]) => { watch.classList.toggle('away', !isIntersecting); if (isIntersecting) place(); }).observe(watch);
 }
