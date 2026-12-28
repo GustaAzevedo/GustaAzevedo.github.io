@@ -191,6 +191,7 @@
     ['Work', 'Projetos', '/#work'],
     ['MLConf', 'MLConf', '/mlconf/', 'Java, Angular'],
     ['Na Régua', 'Na Régua', '/na-regua/', 'Java, PostgreSQL'],
+    ['Notes', 'Notas', '/notes/', 'Discovery, spec, build'],
     ['Experience', 'Experiência', '/#experience'],
     ['Contact', 'Contato', '/#contact'],
     ['GitHub', 'GitHub', 'https://github.com/GustaAzevedo'],
