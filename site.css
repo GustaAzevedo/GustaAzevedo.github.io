@@ -96,8 +96,8 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .hero h1 { max-width: 10.5em }
 .hero .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 64px }
 .hero .lead { max-width: 25em; color: var(--quiet) }
-.machine { position: relative; margin: round(clamp(16px, 2.8vw, 40px), 4px) calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) }
-.parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; height: clamp(9.25rem, 15.3vw, 13.75rem) }
+.machine { position: relative; margin: round(clamp(16px, 2.8vw, 40px), 4px) calc(var(--gutter) * -1) 0; padding: 0 var(--gutter); --parts: clamp(9.25rem, 15.3vw, 13.75rem) }
+.parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; height: var(--parts) }
 .part { position: relative; padding: 0; color: inherit; border: 0; background: none; font-size: var(--text-sm); font-weight: 600 }
 .part > span { position: absolute; inset: 0; transition: translate 640ms var(--ease), opacity 480ms, scale 640ms var(--ease) }
 /* The old parts touch each other. Nothing comes out without shaking the rest. */
@@ -119,7 +119,7 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .part:nth-child(3) { --tone: #123b3a; --ink: #f3f5ef }
 .part:nth-child(4) { --tone: #ffd9cc; --ink: #57200f }
 .part:nth-child(5) { --tone: #e4dcfb; --ink: #2f1c66 }
-.wire { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--wire); pointer-events: none; overflow: visible }
+.wire { position: absolute; left: 0; right: 0; top: calc(var(--parts) / 2); height: 4px; margin-top: -2px; background: var(--wire); pointer-events: none; overflow: visible }
 .wire i { position: absolute; top: -6px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--wire); box-shadow: 0 0 0 4px color-mix(in srgb, var(--wire) 24%, transparent); animation: travel 6s linear infinite }
 .wire i:nth-child(2) { animation-delay: -2s }
 .wire i:nth-child(3) { animation-delay: -4s }
@@ -138,12 +138,13 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .stage, .opening { background: var(--tone); color: var(--ink) }
 .say { display: grid; gap: 16px; align-content: start; justify-items: start }
 .say .btn { margin-top: 8px }
+.actions .btn { margin-top: 0 }
 .tech { font-weight: 500 }
 .screen { border-radius: var(--radius); box-shadow: var(--shadow-3) }
 .hint { font-size: var(--text-sm); font-weight: 600; line-height: 1.43 }
 
 /* MLConf: the box you scan decides what the screen shows. */
-.stage.ml { grid-template-columns: minmax(0, 376px) minmax(0, 1fr); gap: 0 56px; padding: 56px 56px 0 }
+.stage.ml { grid-template-columns: minmax(0, 416px) minmax(0, 1fr); gap: 0 56px; padding: 56px 56px 0 }
 .stage.ml .screens { grid-column: 2; grid-row: 1 / 3; align-self: end; display: grid }
 .screens img { grid-area: 1 / 1; transition: opacity var(--base) }
 .screens img[data-off] { opacity: 0; visibility: hidden }
@@ -184,6 +185,7 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 /* Stores: private code, so the drawing tells the story. */
 .stage.st { grid-template-columns: minmax(0, 1fr) minmax(0, 688px); gap: 0 56px; padding: 56px 56px 0 }
 .st .say { padding-bottom: 56px }
+.st .say p { max-width: 46ch }
 .badge { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: var(--radius-full); background: rgb(243 245 239 / .14); font-size: var(--text-sm); font-weight: 600 }
 .badge .icon { width: 16px; height: 16px }
 .street { align-self: end }
@@ -281,7 +283,7 @@ form { display: grid; gap: 20px }
 .steps li::before { content: counter(step); display: grid; place-content: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600 }
 .steps p { color: var(--quiet) }
 .steps a { color: var(--text) }
-.tip { max-width: 70ch; padding: 20px 24px; border-radius: var(--radius-lg); background: var(--sunken) }
+.tip { max-width: 66ch; padding: 20px 24px; border-radius: var(--radius-lg); background: var(--sunken) }
 details { border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1) }
 summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 24px; font-weight: 600; cursor: pointer; list-style: none }
 summary::-webkit-details-marker { display: none }
@@ -314,11 +316,17 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
 @media (max-width: 1199px) {
   .lead { font-size: var(--text-lg); line-height: 1.45 }
   .part b { font-size: var(--text-lg) }
-  .stage.ml { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 0 32px; padding: 40px 40px 0 }
+  .stage.ml { grid-template-columns: minmax(0, 344px) minmax(0, 1fr); gap: 0 32px; padding: 40px 40px 0 }
   .stage.nr { padding: 40px 40px 0 }
   .stage.st { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 40px; padding: 40px 40px 0 }
   .st .say { padding-bottom: 40px }
 }
+/* The screen fills the stage up to its edge. */
+@media (min-width: 1024px) {
+  .stage.ml .screens { align-self: stretch; margin-right: -56px }
+  .stage.ml .screens img { height: 100%; object-fit: cover; object-position: 0 100%; border-radius: var(--radius) 0 0 0 }
+}
+@media (min-width: 1024px) and (max-width: 1199px) { .stage.ml .screens { margin-right: -40px } }
 @media (max-width: 1023px) {
   .top nav { display: none }
   .tools { margin-left: auto }
@@ -343,15 +351,14 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
   .part:nth-child(3) > .old { right: 0 }
   .film { width: min(280px, 100%); margin-inline: auto !important }
   .film video { aspect-ratio: 390 / 844; object-fit: cover }
-  /* Only the part that matters: a whole computer screen would be too small to read. */
-  .view figure:last-child img { aspect-ratio: 3 / 4; object-fit: cover; object-position: var(--look, 100%) 50% }
+  .view figure:last-child img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0 }
   .parts { gap: 12px }
   .part > .old { inset: 0 -6px }
   .part:nth-child(n + 4) { display: none }
   .parts { grid-template-columns: repeat(3, 1fr) }
   .new b { padding: 12px }
   .new svg { left: 12px; top: 12px; width: 24px; height: 24px }
-  .hero .actions, .hero .btn { width: 100% }
+  .hero .actions, .hero .btn, .opening .actions, .opening .actions .btn { width: 100% }
   .work { padding-inline: 0; gap: 16px }
   .stage { border-radius: 0 }
   .stage.ml, .stage.nr, .stage.st { padding: 40px 20px 0 }

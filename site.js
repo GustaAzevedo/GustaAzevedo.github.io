@@ -181,7 +181,7 @@
 
   const menu = document.createElement('dialog');
   menu.className = 'menu';
-  menu.innerHTML = `<div class="find"><input type="text" enterkeyhint="go" autocomplete="off"><button type="button" class="tool close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><ul></ul><p class="none quiet" role="status"></p>`;
+  menu.innerHTML = `<div class="find"><input type="text" enterkeyhint="go" autocomplete="off"><button type="button" class="tool close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><ul></ul><p class="found sr" role="status"></p><p class="none quiet" role="status"></p>`;
   document.body.append(menu);
   const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // [English, Portuguese, address or action, hint]
@@ -194,8 +194,9 @@
     ['GitHub', 'GitHub', 'https://github.com/GustaAzevedo'],
     ['LinkedIn', 'LinkedIn', 'https://www.linkedin.com/in/gustavo-az-azevedo/'],
     [themeName(), themeName(), swapTheme],
-    ['Mudar para português', 'Switch to English', () => chooseLang(pt() ? 'en' : 'pt-BR')]
+    ['Mudar para português', 'Switch to English', swapLang]
   ];
+  const swapLang = () => chooseLang(pt() ? 'en' : 'pt-BR');
   function fillMenu() {
     const wanted = plain(menu.querySelector('input').value.trim());
     const found = places().filter((place) => plain(`${place[0]} ${place[1]} ${place[3] ?? ''}`).includes(wanted));
@@ -204,12 +205,15 @@
       item.textContent = pt() ? br : en;
       if (hint) item.append(Object.assign(document.createElement('small'), { textContent: hint }));
       if (typeof go === 'string') item.href = go; else item.type = 'button';
+      if (go === swapLang) item.lang = pt() ? 'en' : 'pt-BR';
       item.addEventListener('click', () => { menu.close(); if (typeof go !== 'string') go(); });
       const row = document.createElement('li');
       row.append(item);
       return row;
     }));
     menu.querySelector('.none').textContent = found.length ? '' : pt() ? 'Nada encontrado. Tente outra palavra.' : 'Nothing found. Try another word.';
+    const first = found[0]?.[pt() ? 1 : 0];
+    menu.querySelector('.found').textContent = !wanted || !first ? '' : pt() ? `${found.length} ${found.length === 1 ? 'resultado' : 'resultados'}. Enter abre ${first}.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}. Enter opens ${first}.`;
   }
   function openMenu() {
     menu.querySelector('input').value = '';
@@ -268,6 +272,12 @@
       const text = pt() ? el.dataset.pt : el.dataset.en;
       if (name) el[name] = text; else el.setAttribute('aria-label', text);
     });
+    // Every screen of the products has a twin in Portuguese, with "-pt" at the end of the name.
+    const twin = (address) => address.replace(/(-pt)?(\.\w+)$/, pt() ? '-pt$2' : '$2');
+    document.querySelectorAll('img[data-pt], .film video, picture source, .film source').forEach((el) => {
+      for (const name of ['src', 'srcset', 'poster']) if (el.hasAttribute(name)) el.setAttribute(name, twin(el.getAttribute(name)));
+    });
+    if (film && film.currentSrc && twin(film.currentSrc) !== film.currentSrc) { const playing = !film.paused; film.load(); if (playing) film.play().catch(() => {}); }
     document.querySelectorAll('.copy').forEach((b) => { b.textContent = pt() ? 'Copiar' : 'Copy'; });
     nameParts(); nameBoxes(); nameShops(); readRuler(); nameFilm(); nameTheme(); tellTime();
   }
