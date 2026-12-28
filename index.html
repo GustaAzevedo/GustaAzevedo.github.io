@@ -4,14 +4,12 @@
 <meta charset="utf-8">
 <title data-pt="Gustavo Azevedo, engenheiro de software sênior">Gustavo Azevedo, Senior Software Engineer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Senior Software Engineer. I modernize complex Java systems. Open projects you can run on your own computer.">
+<meta name="description" content="Senior full stack engineer, working with Java, Spring Boot and Angular. Open projects you can run on your own computer.">
 <meta property="og:title" content="Gustavo Azevedo, Senior Software Engineer">
-<meta property="og:description" content="Senior Software Engineer. I modernize complex Java systems. Open projects you can run on your own computer.">
+<meta property="og:description" content="Senior full stack engineer, working with Java, Spring Boot and Angular. Open projects you can run on your own computer.">
 <link rel="canonical" href="https://gustaazevedo.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23111113'/><path d='M11 6.2A3.4 3.4 0 1 0 11.4 9H8.4' fill='none' stroke='white' stroke-width='1.5'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23131316'/><path d='M0 8h16' stroke='%23ff5a47' stroke-width='2'/><rect x='5' y='4' width='6' height='8' rx='1.5' fill='white'/></svg>">
+<link rel="preload" href="/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script>{const r=document.documentElement,q=new URLSearchParams(location.search).get('lang');r.classList.add('js');try{if(q)localStorage.setItem('lang',q.startsWith('pt')?'pt-BR':'en');r.lang=localStorage.getItem('lang')||'en';const t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch{}}</script>
 </head>
@@ -19,161 +17,170 @@
 <a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="pt-BR">Ir para o conteúdo</span></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="carton" viewBox="0 0 220 180">
-    <path fill="var(--color-mlconf-box)" d="M0 0h220v180H0z"/><path fill="var(--color-mlconf-box-side)" d="M166 0h54v180h-78z"/><path fill="var(--color-mlconf-box-top)" d="M0 0h220v8H0z"/><path fill="var(--color-mlconf-tape)" d="M96 0h28v70H96z"/>
-    <rect x="50" y="82" width="120" height="80" rx="5" fill="#fff"/>
-    <path fill="var(--color-mlconf-ink)" d="M62 92h3.5v34H62zM69 92h1.7v34H69zM74 92h4.6v34H74zM82 92h1.7v34H82zM87 92h2.3v34H87zM93 92h5.8v34H93zM102 92h1.7v34H102zM107 92h3.5v34H107zM114 92h2.3v34H114zM120 92h4.6v34H120zM128 92h1.7v34H128zM133 92h3.5v34H133zM140 92h2.3v34H140zM146 92h1.7v34H146zM151 92h4.6v34H151z"/>
+    <path fill="#c98f55" d="M0 0h220v180H0z"/><path fill="#b57b42" d="M166 0h54v180h-78z"/><path fill="#e0b07a" d="M0 0h220v8H0z"/><path fill="#ecd2a6" d="M96 0h28v70H96z"/>
+    <rect x="30" y="76" width="160" height="88" rx="6" fill="#fff"/>
+    <path fill="#1c1a16" d="M44 88h4v36h-4zM52 88h2v36h-2zM58 88h6v36h-6zM68 88h2v36h-2zM74 88h3v36h-3zM81 88h7v36h-7zM92 88h2v36h-2zM98 88h4v36h-4zM106 88h3v36h-3zM113 88h6v36h-6zM123 88h2v36h-2zM129 88h4v36h-4zM137 88h3v36h-3zM144 88h2v36h-2zM150 88h6v36h-6zM160 88h2v36h-2zM166 88h4v36h-4zM174 88h2v36h-2z"/>
   </symbol>
 </svg>
-
-<header>
-  <a href="#top" id="top">Gustavo Azevedo</a>
+<header class="top">
+  <a class="name" href="#main">Gustavo Azevedo</a>
   <nav aria-label="Main" data-pt="Principal">
-    <a href="#work" class="hide"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
-    <a href="#experience" class="hide"><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></a>
-    <a href="#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
-    <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
-    <span class="tools" id="tools"></span>
+    <a href="#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="#experience"><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
   </nav>
+  <div class="tools" id="tools"></div>
 </header>
 
 <main id="main">
 <section class="hero">
-  <h1 lang="en">I modernize complex Java systems.</h1>
-  <h1 lang="pt-BR">Modernizo sistemas Java complexos.</h1>
-  <p class="lead quiet" lang="en">Senior Software Engineer. AI helps me move faster, and tests keep every change safe.</p>
-  <p class="lead quiet" lang="pt-BR">Engenheiro de software sênior. A IA me ajuda a ir mais rápido, e os testes mantêm cada mudança segura.</p>
-  <div class="actions">
-    <a class="btn" href="#work"><span lang="en">See the work</span><span lang="pt-BR">Ver projetos</span></a>
-    <a class="btn second" href="#contact"><span lang="en">Start a conversation</span><span lang="pt-BR">Iniciar uma conversa</span></a>
+  <h1 lang="en">I modernize complex Java systems.</h1><h1 lang="pt-BR">Modernizo sistemas Java complexos.</h1>
+  <div class="row">
+    <p class="lead" lang="en">Senior full stack engineer, working with Java, Spring Boot and Angular. AI helps me move faster, and tests help me change things safely.</p><p class="lead" lang="pt-BR">Engenheiro full stack sênior, com Java, Spring Boot e Angular. A IA me ajuda a ir mais rápido, e os testes, a mudar com segurança.</p>
+    <div class="actions">
+      <a class="btn" href="#work"><span lang="en">See the work</span><span lang="pt-BR">Ver projetos</span></a>
+      <a class="btn soft" href="#contact"><span lang="en">Start a conversation</span><span lang="pt-BR">Iniciar uma conversa</span></a>
+    </div>
   </div>
-  <p class="facts"><span lang="en">6 years in enterprise software</span><span lang="pt-BR">6 anos em software corporativo</span><span lang="en">MBA in Software Engineering</span><span lang="pt-BR">MBA em Engenharia de Software</span><span lang="en">Brazil, UTC-3</span><span lang="pt-BR">Brasil, UTC-3</span></p>
-</section>
-
-<section class="panel ml" id="work">
-  <div class="stack">
-    <h2 lang="en">The paper checklist became a scan.</h2>
-    <h2 lang="pt-BR">A lista de papel virou uma leitura.</h2>
-    <p class="lead" lang="en">MLConf checks each package against the expected list.</p>
-    <p class="lead" lang="pt-BR">O MLConf confere cada pacote com a lista esperada.</p>
-    <p class="tech">Java, Spring Boot, Angular</p>
-    <a class="btn inverse" href="/mlconf/" data-event="projeto_aberto" data-where="mlconf"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
-  </div>
-  <div class="art">
-    <p class="tap"><span lang="en">Click a box to scan it</span><span lang="pt-BR">Toque em uma caixa para bipar</span></p>
-  <div class="boxes" id="boxes">
-    <button type="button" class="box" data-id="1001" aria-pressed="true"></button>
-    <button type="button" class="box" data-id="1099" aria-pressed="true" data-extra style="--k:1.14"></button>
-    <button type="button" class="box" data-id="1002" aria-pressed="false" style="--k:.92"></button>
-    <span class="box" data-id="1003" style="--k:1.22" aria-hidden="true"></span>
-  </div>
-  <div class="belt"></div>
+  <div class="machine" id="machine">
+    <div class="parts">
+      <button type="button" class="part" aria-pressed="true"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><b><span lang="en">Orders</span><span lang="pt-BR">Pedidos</span></b></span></button>
+      <button type="button" class="part" aria-pressed="true"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><b><span lang="en">Schedule</span><span lang="pt-BR">Agenda</span></b></span></button>
+      <button type="button" class="part" aria-pressed="false"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-6h14l2 6M4 10v11h16V10M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-6h6v6"/></svg><b><span lang="en">Store</span><span lang="pt-BR">Loja</span></b></span></button>
+      <button type="button" class="part" aria-pressed="false"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/></svg><b><span lang="en">Sign-in</span><span lang="pt-BR">Acesso</span></b></span></button>
+      <button type="button" class="part" aria-pressed="false"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><b><span lang="en">Reports</span><span lang="pt-BR">Relatórios</span></b></span></button>
+    </div>
+    <div class="wire" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="under">
+      <p><span lang="en">Click a part to replace it. The line never stops.</span><span lang="pt-BR">Clique em uma peça para trocá-la. A linha nunca para.</span></p>
+      <div class="count"><p class="quiet num" id="served"></p><button type="button" class="tool" id="still"></button></div>
+    </div>
   </div>
 </section>
 
-<section class="panel nr">
-  <div class="stack">
-    <h2 lang="en">No two customers at the same time.</h2>
-    <h2 lang="pt-BR">Nunca dois clientes no mesmo horário.</h2>
-    <p class="lead" lang="en">Na Régua books barbershop appointments. A 2022 college project, rebuilt.</p>
-    <p class="lead" lang="pt-BR">O Na Régua agenda horários em barbearias. Um projeto de faculdade de 2022, reconstruído.</p>
-    <p class="tech">Java, Spring Security, PostgreSQL, Angular</p>
-    <a class="btn inverse" href="/na-regua/" data-event="projeto_aberto" data-where="na-regua"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
-  </div>
-  <div class="art">
-    <p class="tap"><span lang="en">Drag the red block onto a time that is taken</span><span lang="pt-BR">Arraste o bloco vermelho até um horário ocupado</span></p>
+<section class="work" id="work">
+  <article class="stage ml">
+    <div class="say">
+      <h2 lang="en">The paper checklist became a scan.</h2><h2 lang="pt-BR">A lista de papel virou uma leitura.</h2>
+      <p lang="en">MLConf checks each package against the expected list, and the answer can be read from across the room.</p><p lang="pt-BR">O MLConf confere cada pacote com a lista esperada, e dá para ler a resposta do outro lado da sala.</p>
+      <p class="tech">Java, Spring Boot, Angular</p>
+      <a class="btn" href="/mlconf/" data-event="projeto_aberto" data-where="mlconf"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="screens" id="screens">
+      <img class="screen" src="/mlconf/check.webp" width="2880" height="1800" loading="lazy" decoding="async" data-pt="MLConf mostrando que o pacote 40918978 está na lista" alt="MLConf showing package 40918978 as on the list" data-state="match">
+      <img class="screen" src="/mlconf/repeat.webp" width="2880" height="1800" loading="lazy" decoding="async" data-pt="MLConf mostrando que o pacote 40918978 já foi lido" alt="MLConf showing package 40918978 as already scanned" data-state="repeat" data-off>
+      <img class="screen" src="/mlconf/extra.webp" width="2880" height="1800" loading="lazy" decoding="async" data-pt="MLConf em vermelho, mostrando que o pacote 77120999 não está na lista" alt="MLConf in red, showing that package 77120999 is not on the list" data-state="extra" data-off>
+    </div>
+    <div class="scan">
+      <p class="hint"><span lang="en">Click a box to scan it</span><span lang="pt-BR">Clique em uma caixa para ler o código</span></p>
+      <div class="boxes" id="boxes">
+        <button type="button" class="box" data-id="40918978" data-shows="match" aria-pressed="true"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="152" text-anchor="middle" font-size="22" font-weight="600" fill="#1c1a16">40918978</text><path class="laser" d="M20 104h180v5H20z"/></svg></button>
+        <button type="button" class="box" data-id="40918978" data-shows="repeat" aria-pressed="false"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="152" text-anchor="middle" font-size="22" font-weight="600" fill="#1c1a16">40918978</text><path class="laser" d="M20 104h180v5H20z"/></svg></button>
+        <button type="button" class="box" data-id="77120999" data-shows="extra" aria-pressed="false"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="152" text-anchor="middle" font-size="22" font-weight="600" fill="#1c1a16">77120999</text><path class="laser" d="M20 104h180v5H20z"/></svg></button>
+      </div>
+    </div>
+    <div class="belt"></div>
+  </article>
+
+  <article class="stage nr">
+    <div class="say">
+      <h2 lang="en">Never two customers at the same time.</h2><h2 lang="pt-BR">Nunca dois clientes no mesmo horário.</h2>
+    </div>
+    <div class="say">
+      <p lang="en">Na Régua books barbershop appointments. A 2022 college project, rebuilt from the ground up.</p><p lang="pt-BR">O Na Régua agenda horários em barbearias. Um projeto de faculdade de 2022, reconstruído do zero.</p>
+      <p class="tech">Java, Spring Security, PostgreSQL, Angular</p>
+      <a class="btn" href="/na-regua/" data-event="projeto_aberto" data-where="na-regua"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="pair">
+      <img class="screen wide" src="/na-regua/agenda.webp" width="2880" height="1800" loading="lazy" decoding="async" data-pt="Agenda semanal de uma barbearia, com uma cor para cada serviço e uma linha no horário atual" alt="Weekly agenda of a barbershop, with one color for each service and a line at the current time">
+      <img class="screen phone" src="/na-regua/book.webp" width="780" height="1688" loading="lazy" decoding="async" data-pt="Agendamento no celular: serviço, dia e horários livres" alt="Booking on the phone: service, day and free times">
+    </div>
     <div class="ruler" id="ruler"></div>
-  </div>
+  </article>
+
+  <article class="stage st">
+    <div class="say">
+      <span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span lang="en">Private code</span><span lang="pt-BR">Código privado</span></span>
+      <h2 lang="en">One codebase, many independent stores.</h2><h2 lang="pt-BR">Um só código, várias lojas independentes.</h2>
+      <p lang="en">The build fails if any data access forgets which store it belongs to.</p><p lang="pt-BR">O build falha se algum acesso a dados esquecer a qual loja pertence.</p>
+      <p class="tech">TypeScript, React, Node.js, Terraform</p>
+    </div>
+    <div class="street">
+      <p class="hint"><span lang="en">Close one store. The others stay open.</span><span lang="pt-BR">Feche uma loja. As outras continuam abertas.</span></p>
+      <div class="shops" id="shops"></div>
+    </div>
+  </article>
 </section>
 
-<section class="panel st">
-  <div class="stack">
-    <h2 lang="en">One codebase, many independent stores.</h2>
-    <h2 lang="pt-BR">Um só código, várias lojas independentes.</h2>
-    <p class="lead" lang="en">The build fails if any data access forgets which store it belongs to. The code is private.</p>
-    <p class="lead" lang="pt-BR">O build falha se algum acesso a dados esquecer a qual loja pertence. O código é privado.</p>
-    <p class="tech">TypeScript, React, Node.js, Terraform</p>
+<section class="about" id="experience">
+  <div class="how">
+    <h2 lang="en">Six years keeping important systems running.</h2><h2 lang="pt-BR">Seis anos mantendo sistemas importantes no ar.</h2>
+    <ul>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><strong lang="en">I start with your rules.</strong><strong lang="pt-BR">Começo pelas suas regras.</strong><p class="quiet" lang="en">What the business needs comes before any technology.</p><p class="quiet" lang="pt-BR">O que o negócio precisa vem antes de qualquer tecnologia.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h5v-5h5v-5h5V5"/></svg><strong lang="en">I change one part at a time.</strong><strong lang="pt-BR">Mudo uma parte por vez.</strong><p class="quiet" lang="en">Tests record how things work today, and people keep working.</p><p class="quiet" lang="pt-BR">Os testes registram como tudo funciona hoje, e ninguém para de trabalhar.</p></li>
+      <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><strong lang="en">AI helps. I decide.</strong><strong lang="pt-BR">A IA ajuda. Eu decido.</strong><p class="quiet" lang="en">It speeds up analysis and code. The design and the result are my responsibility.</p><p class="quiet" lang="pt-BR">Ela acelera a análise e o código. O desenho e o resultado são minha responsabilidade.</p></li>
+    </ul>
   </div>
-  <div class="art">
-    <p class="tap"><span lang="en">Close one store. The others stay open.</span><span lang="pt-BR">Feche uma loja. As outras continuam abertas.</span></p>
-    <div class="shops" id="shops"></div>
-  </div>
+  <ol class="jobs">
+    <li><p class="quiet num"><span lang="en">2026 to present</span><span lang="pt-BR">2026 até hoje</span></p>
+      <h3><span lang="en">Senior Software Engineer</span><span lang="pt-BR">Engenheiro de software sênior</span></h3><p>Sólides</p>
+      <ul lang="en"><li>Move complex business domains in Java toward hexagonal architecture, with rules that are easier to test.</li><li>Build full stack features and event-driven integrations designed to recover from failure.</li><li>Apply AI agents, RAG and MCP to development and support, with human review.</li></ul><ul lang="pt-BR"><li>Levo domínios de negócio complexos em Java para a arquitetura hexagonal, com regras mais fáceis de testar.</li><li>Desenvolvo funcionalidades full stack e integrações por eventos feitas para se recuperar de falhas.</li><li>Aplico agentes de IA, RAG e MCP no desenvolvimento e no suporte, com revisão humana.</li></ul>
+      <p class="tags"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>RabbitMQ</span><span>Kubernetes</span><span>AWS</span></p></li>
+    <li><p class="quiet num"><span lang="en">2024 to 2026</span><span lang="pt-BR">2024 a 2026</span></p>
+      <h3><span lang="en">Full Stack Software Engineer</span><span lang="pt-BR">Engenheiro de software full stack</span></h3><p>Senac São Paulo</p>
+      <ul lang="en"><li>Built a digital document management system that reduced physical storage and made retrieval faster.</li><li>Designed a data synchronization service with retries, error tracking and automatic tickets.</li><li>Modernized login and access control in legacy Java applications.</li></ul><ul lang="pt-BR"><li>Desenvolvi um sistema de gestão de documentos digitais que reduziu o arquivo físico e agilizou as buscas.</li><li>Projetei um serviço de sincronização de dados com novas tentativas, registro de erros e chamados automáticos.</li><li>Modernizei o login e o controle de acesso de aplicações Java legadas.</li></ul>
+      <p class="tags"><span>Java</span><span>Spring Boot</span><span>Angular</span><span>TypeScript</span><span>Oracle</span><span>MongoDB</span></p></li>
+    <li><p class="quiet num"><span lang="en">2021 to 2024</span><span lang="pt-BR">2021 a 2024</span></p>
+      <h3><span lang="en">Software Engineer, from intern to junior</span><span lang="pt-BR">Engenheiro de software, de estagiário a júnior</span></h3><p>Senac São Paulo</p>
+      <ul lang="en"><li>Created a reusable Angular template that cut front-end setup time by 15%.</li><li>Migrated a legacy approval system to OpenShift 4, with less manual release work.</li></ul><ul lang="pt-BR"><li>Criei um modelo reutilizável em Angular que reduziu em 15% o tempo de preparação do front-end.</li><li>Migrei um sistema legado de aprovação para o OpenShift 4, com menos trabalho manual nas entregas.</li></ul>
+      <p class="tags"><span>Java</span><span>Spring MVC</span><span>Angular</span><span>OpenShift</span></p></li>
+    <li><p class="quiet num"><span lang="en">2020 to 2021</span><span lang="pt-BR">2020 a 2021</span></p>
+      <h3><span lang="en">Software Engineer</span><span lang="pt-BR">Engenheiro de software</span></h3><p>MIW Soluções</p>
+      <ul lang="en"><li>Developed the web platform of a promotional campaign, which handled peak load without downtime.</li></ul><ul lang="pt-BR"><li>Desenvolvi a plataforma web de uma campanha promocional, que suportou os picos de acesso sem sair do ar.</li></ul>
+      <p class="tags"><span>Angular</span><span>Java</span><span>REST APIs</span></p></li>
+    <li class="study"><h3><span lang="en">Education and languages</span><span lang="pt-BR">Formação e idiomas</span></h3>
+      <p><span lang="en">MBA in Software Engineering, FIAP</span><span lang="pt-BR">MBA em Engenharia de Software, FIAP</span></p>
+      <p><span lang="en">Technology degree in Internet Systems, Centro Universitário Senac</span><span lang="pt-BR">Tecnologia em Sistemas para Internet, Centro Universitário Senac</span></p>
+      <p><span lang="en">Portuguese (native), English (advanced)</span><span lang="pt-BR">Português (nativo), inglês (avançado)</span></p></li>
+  </ol>
 </section>
 
-<section class="work" id="experience">
-  <h2><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></h2>
-  <div class="jobs">
-    <details name="job" open>
-      <summary><span class="when"><span lang="en">2026 – Present</span><span lang="pt-BR">2026 – hoje</span></span><span class="role"><strong><span lang="en">Senior Software Engineer</span><span lang="pt-BR">Engenheiro de software sênior</span></strong><span class="quiet">Sólides</span></span></summary>
-      <div class="did"><ul lang="en"><li>Move complex business domains in Java toward hexagonal architecture, with rules that are easier to test.</li><li>Build full stack features and event-driven integrations designed to recover from failure.</li><li>Apply AI agents, RAG and MCP to development and support, with human review.</li></ul><ul lang="pt-BR"><li>Levo domínios de negócio complexos em Java para a arquitetura hexagonal, com regras mais fáceis de testar.</li><li>Desenvolvo funcionalidades full stack e integrações por eventos feitas para se recuperar de falhas.</li><li>Aplico agentes de IA, RAG e MCP no desenvolvimento e no suporte, com revisão humana.</li></ul><p class="quiet">Java, Spring Boot, PostgreSQL, RabbitMQ, Kubernetes, AWS</p></div>
-    </details>
-    <details name="job">
-      <summary><span class="when">2024 – 2026</span><span class="role"><strong><span lang="en">Full Stack Software Engineer</span><span lang="pt-BR">Engenheiro de software full stack</span></strong><span class="quiet">Senac São Paulo</span></span></summary>
-      <div class="did"><ul lang="en"><li>Built a digital document management system that reduced physical storage and made retrieval faster.</li><li>Designed a data synchronization service with retries, error tracking and automatic tickets.</li><li>Modernized login and access control in legacy Java applications.</li></ul><ul lang="pt-BR"><li>Desenvolvi um sistema de gestão de documentos digitais que reduziu o arquivo físico e agilizou as buscas.</li><li>Projetei um serviço de sincronização de dados com novas tentativas, registro de erros e chamados automáticos.</li><li>Modernizei o login e o controle de acesso de aplicações Java legadas.</li></ul><p class="quiet">Java, Spring Boot, Angular, TypeScript, Oracle, MongoDB</p></div>
-    </details>
-    <details name="job">
-      <summary><span class="when">2021 – 2024</span><span class="role"><strong><span lang="en">Software Engineer, from intern to junior</span><span lang="pt-BR">Engenheiro de software, de estagiário a júnior</span></strong><span class="quiet">Senac São Paulo</span></span></summary>
-      <div class="did"><ul lang="en"><li>Created a reusable Angular template that cut front-end setup time by 15%.</li><li>Migrated a legacy approval system to OpenShift 4, with less manual release work.</li></ul><ul lang="pt-BR"><li>Criei um modelo reutilizável em Angular que reduziu em 15% o tempo de preparação do front-end.</li><li>Migrei um sistema legado de aprovação para o OpenShift 4, com menos trabalho manual nas entregas.</li></ul><p class="quiet">Java, Spring MVC, Angular, OpenShift</p></div>
-    </details>
-    <details name="job">
-      <summary><span class="when">2020 – 2021</span><span class="role"><strong><span lang="en">Software Engineer</span><span lang="pt-BR">Engenheiro de software</span></strong><span class="quiet">MIW Soluções</span></span></summary>
-      <div class="did"><ul lang="en"><li>Developed the web platform of a promotional campaign, which handled peak load without downtime.</li></ul><ul lang="pt-BR"><li>Desenvolvi a plataforma web de uma campanha promocional, que suportou os picos de acesso sem sair do ar.</li></ul><p class="quiet">Angular, Java, REST APIs</p></div>
-    </details>
-    <p class="study"><span lang="en">MBA in Software Engineering, FIAP</span><span lang="pt-BR">MBA em Engenharia de Software, FIAP</span><br><span lang="en">Technology degree in Internet Systems, Centro Universitário Senac</span><span lang="pt-BR">Tecnologia em Sistemas para Internet, Centro Universitário Senac</span><br><span lang="en">Languages: Portuguese (native), English (advanced)</span><span lang="pt-BR">Idiomas: português (nativo), inglês (avançado)</span></p>
+<section id="contact" class="contact">
+  <div class="say">
+    <h2 lang="en">Tell me what you have in mind.</h2><h2 lang="pt-BR">Conte o que você tem em mente.</h2>
+    <p class="lead quiet" lang="en">A project, a question or an idea. A few lines are enough.</p><p class="lead quiet" lang="pt-BR">Um projeto, uma dúvida ou uma ideia. Poucas linhas bastam.</p>
+    <p class="quiet num" id="clock"></p>
   </div>
-</section>
-
-<section class="work" id="how">
-  <h2><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></h2>
-  <div class="ways" lang="en">
-    <div class="item"><h3>Domain first</h3><p>I start from the business rules and keep them apart from the technology. DDD, hexagonal architecture, SOLID.</p></div>
-    <div class="item"><h3>Safe change</h3><p>Automated tests and regression coverage before refactoring or rewriting.</p></div>
-    <div class="item"><h3>Step by step</h3><p>From monolith to microservices, with new front ends embedded in existing products.</p></div>
-    <div class="item"><h3>AI as leverage</h3><p>Agents, MCP and RAG speed up analysis and delivery. The design and the result stay my responsibility.</p></div>
+  <div class="reach">
+    <a id="linkedin" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><strong>LinkedIn</strong><span class="quiet small"><span lang="en">Send me a message</span><span lang="pt-BR">Mande uma mensagem</span></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span><strong>GitHub</strong><span class="quiet small"><span lang="en">Read the code</span><span lang="pt-BR">Veja o código</span></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
-  <div class="ways" lang="pt-BR">
-    <div class="item"><h3>Domínio primeiro</h3><p>Começo pelas regras do negócio e as mantenho separadas da tecnologia. DDD, arquitetura hexagonal, SOLID.</p></div>
-    <div class="item"><h3>Mudança segura</h3><p>Testes automatizados e de regressão antes de refatorar ou reescrever.</p></div>
-    <div class="item"><h3>Passo a passo</h3><p>Do monolito aos microsserviços, com novos front-ends embutidos em produtos existentes.</p></div>
-    <div class="item"><h3>IA como apoio</h3><p>Agentes, MCP e RAG aceleram a análise e a entrega. O desenho e o resultado continuam sob minha responsabilidade.</p></div>
+  <div class="card" id="write">
+    <form id="form" novalidate>
+      <div class="two">
+        <div class="field"><label for="f-nome"><span lang="en">Your name</span><span lang="pt-BR">Seu nome</span></label><input id="f-nome" name="nome" autocomplete="name" maxlength="100" required>
+          <p class="error" id="e-nome" hidden><span lang="en">Enter your name.</span><span lang="pt-BR">Digite seu nome.</span></p></div>
+        <div class="field"><label for="f-email"><span lang="en">Your email</span><span lang="pt-BR">Seu e-mail</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+          <p class="error" id="e-email" hidden><span lang="en">Check the email. It should look like name@example.com.</span><span lang="pt-BR">Confira o e-mail. O formato é nome@exemplo.com.</span></p></div>
+      </div>
+      <div class="field"><label for="f-mensagem"><span lang="en">Your message</span><span lang="pt-BR">Sua mensagem</span></label><textarea id="f-mensagem" name="mensagem" rows="5" maxlength="4000" required></textarea>
+        <p class="error" id="e-mensagem" hidden><span lang="en">Write a line or two about it.</span><span lang="pt-BR">Escreva uma ou duas linhas sobre o assunto.</span></p></div>
+      <input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="tipo" value="other">
+      <p class="error" id="failed" role="alert" hidden><span lang="en">Your message was not sent, and your text is still here. Try again, or write to me on LinkedIn.</span><span lang="pt-BR">Sua mensagem não foi enviada, e seu texto continua aqui. Tente de novo ou escreva pelo LinkedIn.</span></p>
+      <div><button class="btn" id="send"><span lang="en">Send message</span><span lang="pt-BR">Enviar mensagem</span></button></div>
+      <p class="small quiet" lang="en">What you send is saved in my private spreadsheet and used only for this conversation. To have it deleted, ask me on LinkedIn.</p><p class="small quiet" lang="pt-BR">O que você enviar fica em uma planilha privada minha e só serve para esta conversa. Para apagar, peça pelo LinkedIn.</p>
+    </form>
+    <div class="done" id="done" hidden>
+      <h3 tabindex="-1"><span lang="en">Message received.</span><span lang="pt-BR">Mensagem recebida.</span> <span id="thanks"></span></h3>
+      <button type="button" class="btn soft" id="again"><span lang="en">Send another</span><span lang="pt-BR">Enviar outra</span></button>
+    </div>
   </div>
 </section>
 </main>
 
-<footer id="contact" class="contact">
-  <div class="stack">
-    <h2 lang="en">Tell me what you have in mind.</h2><h2 lang="pt-BR">Conte o que você tem em mente.</h2>
-    <p class="lead quiet" lang="en">A project, a quote, an opportunity or a question. A few lines are enough.</p><p class="lead quiet" lang="pt-BR">Um projeto, um orçamento, uma oportunidade ou uma dúvida. Poucas linhas bastam.</p>
-    <p class="quiet" id="clock"></p>
-  </div>
-  <form id="form" novalidate>
-    <fieldset>
-      <legend><span lang="en">What is it about?</span><span lang="pt-BR">Sobre o que é?</span></legend>
-      <div class="options">
-        <label class="option"><input type="radio" name="tipo" value="opportunity" checked><span><span lang="en">Opportunity</span><span lang="pt-BR">Oportunidade</span></span></label>
-        <label class="option"><input type="radio" name="tipo" value="project"><span><span lang="en">Project</span><span lang="pt-BR">Projeto</span></span></label>
-        <label class="option"><input type="radio" name="tipo" value="quote"><span><span lang="en">Quote</span><span lang="pt-BR">Orçamento</span></span></label>
-        <label class="option"><input type="radio" name="tipo" value="other"><span><span lang="en">Something else</span><span lang="pt-BR">Outro assunto</span></span></label>
-      </div>
-    </fieldset>
-    <div class="pair">
-      <div class="field"><label for="f-nome"><span lang="en">Your name</span><span lang="pt-BR">Seu nome</span></label><input id="f-nome" name="nome" autocomplete="name" maxlength="100" required>
-        <p class="error" id="e-nome" hidden><span lang="en">Enter your name.</span><span lang="pt-BR">Digite seu nome.</span></p></div>
-      <div class="field"><label for="f-email"><span lang="en">Your email</span><span lang="pt-BR">Seu e-mail</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
-        <p class="error" id="e-email" hidden><span lang="en">Check the email. It should look like name@example.com.</span><span lang="pt-BR">Confira o e-mail. O formato é nome@exemplo.com.</span></p></div>
-    </div>
-    <div class="field"><label for="f-mensagem"><span lang="en">Your message</span><span lang="pt-BR">Sua mensagem</span></label><textarea id="f-mensagem" name="mensagem" rows="5" maxlength="4000" required></textarea>
-        <p class="error" id="e-mensagem" hidden><span lang="en">Write a line or two about it.</span><span lang="pt-BR">Escreva uma ou duas linhas sobre o assunto.</span></p></div>
-    <input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="small" lang="en">What you send is saved in my private spreadsheet and used only for this conversation. To have it deleted, ask me on LinkedIn.</p><p class="small" lang="pt-BR">O que você enviar fica em uma planilha privada minha e só serve para esta conversa. Para apagar, peça pelo LinkedIn.</p>
-    <div><button class="btn" id="send"><span lang="en">Send message</span><span lang="pt-BR">Enviar mensagem</span></button></div>
-    <p class="error" id="failed" role="alert" hidden><span lang="en">Your message was not sent, and your text is still here. Try again, or write to me on LinkedIn.</span><span lang="pt-BR">Sua mensagem não foi enviada, e seu texto continua aqui. Tente de novo ou escreva pelo LinkedIn.</span></p>
-  </form>
-  <div class="stack done" id="done" hidden>
-    <h3 tabindex="-1"><span lang="en">Message received.</span><span lang="pt-BR">Mensagem recebida.</span> <span id="thanks"></span></h3>
-    <button type="button" class="btn inverse" id="again"><span lang="en">Send another</span><span lang="pt-BR">Enviar outra</span></button>
-  </div>
-  <p class="links"><a id="linkedin" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a><a href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a></p>
-  <p class="small"><span lang="en">This site uses no cookies.</span><span lang="pt-BR">Este site não usa cookies.</span> <span class="counting"><span lang="en">It counts clicks per day without identifying anyone.</span><span lang="pt-BR">Ele soma os cliques por dia, sem identificar ninguém.</span></span></p>
+<footer class="foot small">
+  <p><span lang="en">This site uses no cookies.</span><span lang="pt-BR">Este site não usa cookies.</span> <span class="counting"><span lang="en">It counts clicks per day without identifying anyone.</span><span lang="pt-BR">Ele soma os cliques por dia, sem identificar ninguém.</span></span></p>
 </footer>
 
 <script src="/site.js"></script>

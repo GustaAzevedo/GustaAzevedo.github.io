@@ -13,27 +13,68 @@
     if (SHEET && !navigator.globalPrivacyControl) navigator.sendBeacon?.(SHEET, JSON.stringify({ acao, detalhe }));
   };
 
-  /* Boxes */
-  const boxes = [...document.querySelectorAll('button.box')]; // a span is only part of the scenery
+  const icon = (d) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const PAUSE = icon('<path d="M9 5v14M15 5v14"/>');
+  const PLAY = icon('<path d="M7 4l13 8-13 8z"/>');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Opening: the parts are replaced one by one, and the line through them never stops. */
+  const machine = $('machine');
+  const parts = [...document.querySelectorAll('.part')];
+  const born = Date.now();
+  let resting = 0; // time spent paused doesn't count
+  let since = 0;
+  const swap = (part) => { part.setAttribute('aria-pressed', part.getAttribute('aria-pressed') !== 'true'); nameParts(); };
+  function nameParts() {
+    for (const part of parts) {
+      const name = part.querySelector(`[lang="${root.lang}"]`).textContent;
+      const isNew = part.getAttribute('aria-pressed') === 'true';
+      part.setAttribute('aria-label', pt() ? `${name}: ${isNew ? 'peça nova' : 'peça antiga, trocar'}` : `${name}: ${isNew ? 'new part' : 'old part, replace it'}`);
+    }
+    if (!machine) return;
+    const paused = machine.classList.contains('paused');
+    $('still').innerHTML = paused ? PLAY : PAUSE;
+    $('still').setAttribute('aria-label', paused ? (pt() ? 'Continuar a animação' : 'Play the animation') : (pt() ? 'Pausar a animação' : 'Pause the animation'));
+    $('still').hidden = calm;
+    tellServed();
+  }
+  /** A real count: three signals cross the drawing every six seconds. */
+  function tellServed() {
+    if (!machine || calm) return;
+    const crossed = Math.floor(((since || Date.now()) - born - resting) / 2000);
+    $('served').textContent = pt() ? `${crossed.toLocaleString('pt-BR')} ${crossed === 1 ? 'passou' : 'passaram'}, 0 pararam` : `${crossed.toLocaleString('en')} went through, 0 stopped`;
+  }
+  if (machine) {
+    parts.forEach((part) => part.addEventListener('click', () => { clearInterval(show); swap(part); count('peca_trocada'); }));
+    // The page itself replaces the first old ones, and then leaves the rest to the visitor.
+    let turns = calm ? 0 : 2;
+    const show = setInterval(() => {
+      const next = parts.find((part) => part.getAttribute('aria-pressed') === 'false');
+      if (turns-- <= 0 || !next) return clearInterval(show);
+      if (since) turns++; else swap(next);
+    }, 2600);
+    $('still').addEventListener('click', () => {
+      if (machine.classList.toggle('paused')) since = Date.now(); else { resting += Date.now() - since; since = 0; }
+      nameParts();
+    });
+    setInterval(tellServed, 1000);
+  }
+
+  /* Boxes: scanning one changes what the MLConf screen shows. */
+  const boxes = [...document.querySelectorAll('.box')];
+  const RESULTS = { match: ['on the list', 'na lista'], repeat: ['already scanned', 'já lido'], extra: ['not on the list', 'fora da lista'] };
   function nameBoxes() {
     for (const box of boxes) {
-      const extra = 'extra' in box.dataset;
-      const result = box.getAttribute('aria-pressed') !== 'true' ? ''
-        : pt() ? (extra ? ', fora da lista' : ', na lista') : (extra ? ', not on the list' : ', on the list');
-      box.setAttribute('aria-label', `${pt() ? 'Bipar caixa' : 'Scan box'} ${box.dataset.id}${result}`);
+      const result = box.getAttribute('aria-pressed') === 'true' ? `, ${RESULTS[box.dataset.shows][pt() ? 1 : 0]}` : '';
+      box.setAttribute('aria-label', `${pt() ? 'Ler a caixa' : 'Scan box'} ${box.dataset.id}${result}`);
     }
   }
-  for (const box of document.querySelectorAll('.box')) {
-    const words = 'extra' in box.dataset ? ['Not on the list', 'Fora da lista'] : ['On the list', 'Na lista'];
-    box.innerHTML = `<span class="chip"><span lang="en">${words[0]}</span><span lang="pt-BR">${words[1]}</span></span>
-      <svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="151" text-anchor="middle" font-size="16" font-weight="500" fill="#1c1a16">${box.dataset.id}</text><path class="laser" d="M38 107h144v4H38z"/></svg>`;
-    if (boxes.includes(box)) box.addEventListener('click', () => {
-      const scanned = box.getAttribute('aria-pressed') !== 'true';
-      box.setAttribute('aria-pressed', scanned);
-      nameBoxes();
-      if (scanned) count('caixa_bipada');
-    });
-  }
+  for (const box of boxes) box.addEventListener('click', () => {
+    boxes.forEach((one) => one.setAttribute('aria-pressed', one === box));
+    document.querySelectorAll('#screens img').forEach((screen) => screen.toggleAttribute('data-off', screen.dataset.state !== box.dataset.shows));
+    nameBoxes();
+    count('caixa_bipada');
+  });
 
   /* Stores: closing one never touches the others. */
   const shops = $('shops');
@@ -41,8 +82,7 @@
     shops?.querySelectorAll('button').forEach((shop, i) => shop.setAttribute('aria-label', pt() ? `Loja ${i + 1} aberta` : `Store ${i + 1} open`));
   }
   if (shops) {
-    shops.innerHTML = ['a', 'b', 'c'].map((key) => {
-      const color = `var(--color-stores-${key})`;
+    shops.innerHTML = ['#f2785c', '#f4c95d', '#8cc7b5'].map((color) => {
       const awning = [0, 1, 2, 3, 4, 5].map((i) => `<path fill="${i % 2 ? '#f3f5ef' : color}" d="M${i * 50} 40h50v56a25 25 0 0 1-50 0z"/>`).join('');
       const slats = [120, 150, 180, 210, 240, 270].map((y) => `<path fill="#123b3a" opacity=".25" d="M14 ${y}h272v3H14z"/>`).join('');
       return `<button type="button" aria-pressed="true"><svg viewBox="0 40 300 260" aria-hidden="true"><path fill="#f3f5ef" d="M14 60h272v240H14z"/><path fill="#b4c9c2" d="M36 142h132v110H36z"/><path fill="${color}" d="M190 142h74v158h-74z"/><circle cx="204" cy="224" r="4" fill="#123b3a"/><g class="shutter"><path fill="#b4c9c2" d="M14 90h272v210H14z"/>${slats}</g><g class="awning"><path fill="#f3f5ef" d="M1 40h298v50H1z"/>${awning}</g></svg></button>`;
@@ -53,54 +93,83 @@
     });
   }
 
-  /* Ruler of the day: 9:00 to 13:00, one tick every 15 minutes. The cut takes 45 minutes. */
+  /* Ruler of the day, one tick every 15 minutes. A haircut takes 45. The input lies over the drawing, so touch and arrow keys work too. */
   const ruler = $('ruler');
-  const TAKEN = [[2, 3], [11, 2]]; // start and length, in quarters of an hour
   const CUT = 3;
+  const TAKEN = [[2, 3], [11, 3], [18, 5], [29, 3]]; // start and length, in quarters of an hour
+  const small = matchMedia('(max-width: 767px)');
+  const quarters = () => (small.matches ? 16 : 36);
   const hourOf = (quarter) => `${9 + Math.floor(quarter / 4)}:${String((quarter % 4) * 15).padStart(2, '0')}`;
+  function drawRuler() {
+    if (!ruler) return;
+    const total = quarters();
+    const at = (quarter) => `${(quarter / total) * 100}%`;
+    ruler.innerHTML = `<div class="words"><p class="hint"></p><p class="hint num" aria-hidden="true"></p></div><div class="day" style="--quarters:${total}"><span class="ticks"></span>${
+      Array.from({ length: total / 4 }, (_, i) => `<b class="num" aria-hidden="true" style="left:${at(i * 4)}">${9 + i}</b>`).join('')}${
+      TAKEN.filter(([from]) => from < total).map(([from, length]) => `<i style="left:${at(from)};width:${at(length)}"></i>`).join('')
+      }<i class="pick num" style="width:${at(CUT)}"></i><input type="range" min="0" max="${total - CUT}" value="7"></div>`;
+    ruler.querySelector('input').addEventListener('input', readRuler);
+    ruler.querySelector('input').addEventListener('change', () => count('regua_usada'));
+    readRuler();
+  }
   function readRuler() {
     if (!ruler) return;
     const range = ruler.querySelector('input');
     const start = Number(range.value);
     const busy = TAKEN.some(([from, length]) => start < from + length && from < start + CUT);
-    const time = pt() ? `Das ${hourOf(start)} às ${hourOf(start + CUT)}` : `${hourOf(start)} to ${hourOf(start + CUT)}`;
-    const text = busy ? (pt() ? `${time}: já há cliente. O banco recusa a reserva.` : `${time}: someone is there. The database refuses it.`)
-      : (pt() ? `${time}: livre.` : `${time}: free.`);
+    const time = `${hourOf(start)} ${pt() ? 'às' : 'to'} ${hourOf(start + CUT)}`;
+    const text = busy ? (pt() ? `${time} está ocupado. O banco recusa.` : `${time} is taken. The database refuses it.`) : (pt() ? `${time} está livre` : `${time} is free`);
+    const pick = ruler.querySelector('.pick');
     ruler.classList.toggle('busy', busy);
-    ruler.querySelector('.pick').style.transform = `translateX(${start * 42.5}px)`;
-    ruler.querySelector('p').textContent = text;
-    range.setAttribute('aria-label', pt() ? 'Início do corte de 45 minutos' : 'Start of the 45-minute cut');
+    pick.style.left = `${(start / quarters()) * 100}%`;
+    pick.textContent = hourOf(start);
+    const [say, answer] = ruler.querySelectorAll('.words p');
+    say.textContent = pt() ? 'Arraste o corte até um horário ocupado' : 'Drag the haircut onto a time that is taken';
+    answer.textContent = text;
+    range.setAttribute('aria-label', pt() ? 'Início do corte de 45 minutos' : 'Start of the 45-minute haircut');
     range.setAttribute('aria-valuetext', text);
   }
-  if (ruler) {
-    const step = 42.5;
-    const ticks = Array.from({ length: 16 }, (_, i) => `<path d="M${i * step} 0h3v${i % 4 ? (i % 2 ? 28 : 44) : 64}h-3z"/>${i % 4 ? '' : `<text class="ruler-text" x="${i * step + 10}" y="64">${9 + i / 4}</text>`}`).join('');
-    const mark = (from, quarters, color, extra = '') => `<path ${extra} fill="var(--color-naregua-${color})" d="M${from * step} 114h${quarters * step}v93h-${quarters * step}z"/>`;
-    ruler.innerHTML = `<input type="range" min="0" max="13" value="6"><svg viewBox="0 0 680 210" aria-hidden="true"><path fill="var(--color-naregua-ruler)" d="M0 0h680v210H0z"/>${TAKEN.map(([from, length]) => mark(from, length, 'taken')).join('')}<g fill="var(--color-naregua-ink)">${ticks}</g>${mark(0, CUT, 'chosen', 'class="pick"')}</svg><p aria-hidden="true"></p>`;
-    ruler.querySelector('input').addEventListener('input', readRuler);
-    ruler.querySelector('input').addEventListener('change', () => count('regua_usada'));
-  }
+  drawRuler();
+  small.addEventListener('change', drawRuler);
 
   /* Entrances play once. Anything already on screen stays where it is. */
   if ('IntersectionObserver' in window) {
-    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.remove('soon');
-      count('projeto_visto', { boxes: 'mlconf', ruler: 'na-regua', shops: 'lojas' }[entry.target.id]);
-      seen.unobserve(entry.target);
-    }), { threshold: .25 });
-    for (const el of [$('boxes'), $('ruler'), $('shops')].filter(Boolean)) {
+    const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      target.classList.add('seen');
+      target.classList.remove('soon');
+      const project = ['ml', 'nr', 'st'].find((key) => target.classList.contains(key));
+      if (project) count('projeto_visto', { ml: 'mlconf', nr: 'na-regua', st: 'lojas' }[project]);
+      seen.unobserve(target);
+    }), { threshold: .08 });
+    for (const el of document.querySelectorAll('.stage, .jobs > li, .proof li, .view figure')) {
       if (el.getBoundingClientRect().top > innerHeight) el.classList.add('soon');
       seen.observe(el);
     }
   }
 
+  /* Films start only on screen, and only for who accepts motion. The button always works. */
+  const film = document.querySelector('.film video');
+  const filmButton = document.querySelector('.play');
+  function nameFilm() {
+    if (film) filmButton.innerHTML = film.paused ? `${PLAY}${pt() ? 'Assistir' : 'Play'}` : `${PAUSE}${pt() ? 'Pausar' : 'Pause'}`;
+  }
+  if (film) {
+    let chosen = calm;
+    film.controls = false;
+    film.addEventListener('play', nameFilm);
+    film.addEventListener('pause', nameFilm);
+    filmButton.addEventListener('click', () => { chosen = true; if (film.paused) film.play(); else film.pause(); });
+    new IntersectionObserver(([{ isIntersecting }]) => {
+      if (!isIntersecting) film.pause(); else if (!chosen) film.play().catch(() => { /* the browser blocked it, and the button is there */ });
+    }, { threshold: .4 }).observe(film);
+  }
+
   /* Language, theme and menu. English is the default; the choice is remembered in this browser only. */
-  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const SUN = icon('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>');
   const MOON = icon('<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/>');
-  $('tools').innerHTML = `<select id="lang"><option value="en" lang="en">English</option><option value="pt-BR" lang="pt-BR">Português</option></select>
-    <button type="button" class="tool" id="theme"></button><button type="button" class="tool" id="open-menu" aria-haspopup="dialog">${icon('<path d="M4 8h16M4 16h16"/>')}</button>`;
+  $('tools').innerHTML = `<div class="lang" role="group"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="pt-BR" lang="pt-BR" aria-label="Português">PT</button></div>
+    <button type="button" class="tool theme" id="theme"></button><button type="button" class="tool" id="open-menu" aria-haspopup="dialog">${icon('<path d="M4 8h16M4 16h16"/>')}</button>`;
   const system = matchMedia('(prefers-color-scheme: dark)');
   const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
   const themeName = () => (dark() ? (pt() ? 'Usar tema claro' : 'Use light theme') : (pt() ? 'Usar tema escuro' : 'Use dark theme'));
@@ -120,7 +189,7 @@
 
   const menu = document.createElement('dialog');
   menu.className = 'menu';
-  menu.innerHTML = `<div class="find"><input type="text" enterkeyhint="go" autocomplete="off"><button type="button" class="close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><ul></ul><p class="none quiet" role="status"></p>`;
+  menu.innerHTML = `<div class="find"><input type="text" enterkeyhint="go" autocomplete="off"><button type="button" class="tool close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><ul></ul><p class="none quiet" role="status"></p>`;
   document.body.append(menu);
   const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // [English, Portuguese, address or action, hint]
@@ -129,7 +198,6 @@
     ['MLConf', 'MLConf', '/mlconf/', 'Java, Angular'],
     ['Na Régua', 'Na Régua', '/na-regua/', 'Java, PostgreSQL'],
     ['Experience', 'Experiência', '/#experience'],
-    ['How I work', 'Como trabalho', '/#how'],
     ['Contact', 'Contato', '/#contact'],
     ['GitHub', 'GitHub', 'https://github.com/GustaAzevedo'],
     ['LinkedIn', 'LinkedIn', 'https://www.linkedin.com/in/gustavo-az-azevedo/'],
@@ -192,8 +260,8 @@
 
   function setLang(lang) {
     root.lang = lang;
-    $('lang').value = lang;
-    $('lang').setAttribute('aria-label', pt() ? 'Idioma' : 'Language');
+    document.querySelectorAll('.lang button').forEach((button) => button.setAttribute('aria-pressed', button.dataset.lang === lang));
+    document.querySelector('.lang').setAttribute('aria-label', pt() ? 'Idioma' : 'Language');
     $('open-menu').setAttribute('aria-label', pt() ? 'Abrir menu' : 'Open menu');
     $('open-menu').title = `Menu (${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl+'}K)`;
     menu.setAttribute('aria-label', 'Menu');
@@ -209,14 +277,14 @@
       if (name) el[name] = text; else el.setAttribute('aria-label', text);
     });
     document.querySelectorAll('.copy').forEach((b) => { b.textContent = pt() ? 'Copiar' : 'Copy'; });
-    nameBoxes(); nameShops(); readRuler(); nameTheme(); tellTime();
+    nameParts(); nameBoxes(); nameShops(); readRuler(); nameFilm(); nameTheme(); tellTime();
   }
   function chooseLang(lang) {
     store.set('lang', lang);
     setLang(lang);
     count('idioma_trocado', lang);
   }
-  $('lang').addEventListener('change', () => chooseLang($('lang').value));
+  document.querySelector('.lang').addEventListener('click', ({ target }) => { if (target.dataset.lang) chooseLang(target.dataset.lang); });
   document.querySelectorAll('.copy').forEach((button) => button.addEventListener('click', async () => {
     const code = button.previousElementSibling;
     count('rodar_clicado', 'terminal');
@@ -242,7 +310,7 @@
   const form = $('form');
   if (!SHEET) {
     document.querySelectorAll('.counting').forEach((el) => { el.hidden = true; });
-    if (form) { form.hidden = true; $('linkedin').className = 'btn'; }
+    if (form) { $('write').remove(); $('contact').classList.add('alone'); }
   }
   if (form && SHEET) {
     const fields = ['nome', 'email', 'mensagem'].map((name) => form.elements[name]);

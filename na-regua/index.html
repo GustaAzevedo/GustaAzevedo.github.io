@@ -8,98 +8,104 @@
 <meta property="og:title" content="Na Régua, by Gustavo Azevedo">
 <meta property="og:description" content="Barbershop booking with Java, Spring Boot, PostgreSQL and Angular. Free to run on your own computer.">
 <link rel="canonical" href="https://gustaazevedo.github.io/na-regua/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23111113'/><path d='M11 6.2A3.4 3.4 0 1 0 11.4 9H8.4' fill='none' stroke='white' stroke-width='1.5'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23131316'/><path d='M0 8h16' stroke='%23ff5a47' stroke-width='2'/><rect x='5' y='4' width='6' height='8' rx='1.5' fill='white'/></svg>">
+<link rel="preload" href="/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script>{const r=document.documentElement,q=new URLSearchParams(location.search).get('lang');r.classList.add('js');try{if(q)localStorage.setItem('lang',q.startsWith('pt')?'pt-BR':'en');r.lang=localStorage.getItem('lang')||'en';const t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch{}}</script>
 </head>
 <body data-page="na-regua">
 <a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="pt-BR">Ir para o conteúdo</span></a>
 
-<header>
-  <a href="/" id="top">Gustavo Azevedo</a>
+<header class="top">
+  <a class="name" href="/">Gustavo Azevedo</a>
   <nav aria-label="Main" data-pt="Principal">
-    <a href="/#work" class="hide"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
-    <a href="/#experience" class="hide"><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></a>
-    <a href="/#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
-    <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
-    <span class="tools" id="tools"></span>
+    <a href="/#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="/#experience"><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></a>
+    <a href="/#contact"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
   </nav>
+  <div class="tools" id="tools"></div>
 </header>
 
 <main id="main">
 <section class="opening nr">
-  <div class="stack">
-    <h1 lang="en">No two customers at the same time.</h1>
-    <h1 lang="pt-BR">Nunca dois clientes no mesmo horário.</h1>
-    <p class="lead" lang="en">Na Régua books barbershop appointments. The customer needs no account, and the owner runs the day from one agenda. The screens are in Portuguese.</p>
-    <p class="lead" lang="pt-BR">O Na Régua agenda horários em barbearias. O cliente não precisa de conta, e o dono cuida do dia em uma só agenda.</p>
+  <div class="say">
+    <h1 lang="en">Never two customers at the same time.</h1><h1 lang="pt-BR">Nunca dois clientes no mesmo horário.</h1>
+    <p class="lead" lang="en">Na Régua books barbershop appointments. The customer needs no account, and the owner runs the week from one agenda.</p><p class="lead" lang="pt-BR">O Na Régua agenda horários em barbearias. O cliente não precisa de conta, e o dono cuida da semana em uma só agenda.</p>
     <div class="actions">
       <a class="btn" href="#run" data-event="rodar_clicado" data-where="botao"><span lang="en">Run it on your computer</span><span lang="pt-BR">Rodar no meu computador</span></a>
-      <a class="btn inverse" href="https://github.com/GustaAzevedo/na-regua"><span lang="en">Read the code</span><span lang="pt-BR">Ver o código</span></a>
+      <a class="btn soft" href="https://github.com/GustaAzevedo/na-regua"><span lang="en">Read the code</span><span lang="pt-BR">Ver o código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
+  <div class="film"><video muted loop playsinline controls preload="none" width="1440" height="900" poster="agenda-film.webp" data-pt="O dono arrasta um agendamento. O horário ocupado fica vermelho e é recusado, o livre pede confirmação" aria-label="The owner drags a booking. A taken time turns red and is refused, a free one asks for confirmation"><source src="agenda-film.mp4" type="video/mp4"></video><button type="button" class="btn play"></button></div>
 </section>
 
-<section aria-label="Na Régua">
-  <div class="shots">
-    <figure class="phone"><img src="book.jpg" width="780" height="1688" loading="lazy" data-pt="Agendamento no celular: serviço, dia e horários livres, com o dia desenhado como uma régua" alt="Booking on the phone: service, day and free times, with the day drawn as a ruler"></figure>
-    <figure><img src="agenda.jpg" width="1440" height="1010" loading="lazy" data-pt="Agenda do dono com clientes de exemplo ao longo de uma régua vertical e um cliente em destaque" alt="Owner agenda with sample customers along a vertical ruler and the next customer highlighted"></figure>
-  </div>
-  <div class="points">
-    <div class="item"><h2 lang="en">The database has the last word</h2>
-    <h2 lang="pt-BR">O banco dá a palavra final</h2>
-    <p lang="en">PostgreSQL refuses any overlap. In the tests, 12 customers race for the same time and only one gets it.</p>
-    <p lang="pt-BR">O PostgreSQL recusa qualquer sobreposição. Nos testes, 12 clientes disputam o mesmo horário e só um consegue.</p></div>
-    <div class="item"><h2 lang="en">Borders the build protects</h2>
-    <h2 lang="pt-BR">Fronteiras que o build protege</h2>
-    <p lang="en">Accounts, shops and bookings are separate domains. The build fails when one reaches into another.</p>
-    <p lang="pt-BR">Contas, barbearias e agendamentos são domínios separados. O build falha quando um invade o outro.</p></div>
-    <div class="item"><h2 lang="en">A rewrite, not a patch</h2>
-    <h2 lang="pt-BR">Reescrito, não remendado</h2>
-    <p lang="en">The 2022 version listed every user to anyone. Now every route starts private.</p>
-    <p lang="pt-BR">A versão de 2022 mostrava todos os usuários a qualquer pessoa. Agora toda rota nasce privada.</p></div>
-  </div>
+<section class="split">
+  <h2 lang="en">One message at the wrong time.</h2><h2 lang="pt-BR">Uma mensagem na hora errada.</h2>
+  <div class="say"><p class="lead" lang="en">A small barbershop usually books by message. The customer waits, and the owner stops cutting hair to answer.</p><p class="lead" lang="pt-BR">Uma barbearia pequena costuma marcar por mensagem. O cliente espera, e o dono para o corte para responder.</p><p class="lead" lang="en">One slip puts two people in the same chair. It started as a college project in 2022, and this version solves the same problem with none of the original code.</p><p class="lead" lang="pt-BR">Um descuido coloca duas pessoas na mesma cadeira. Começou como projeto de faculdade em 2022, e esta versão resolve o mesmo problema sem nada do código original.</p></div>
+</section>
+
+<section class="view">
+  <figure><img class="phone" src="book.webp" width="780" height="1688" loading="lazy" decoding="async" data-pt="Agendamento no celular: serviço, dia e horários livres" alt="Booking on the phone: service, day and free times"><figcaption><span lang="en">The customer sees only the times that fit the service.</span><span lang="pt-BR">O cliente só vê os horários em que o serviço cabe.</span></figcaption></figure>
+  <figure><img src="new.webp" width="2880" height="1800" loading="lazy" decoding="async" data-pt="Painel lateral para criar um agendamento sobre a agenda da semana" alt="Side panel to create a booking over the weekly agenda"><figcaption><span lang="en">The owner clicks on a free time and fills in the rest.</span><span lang="pt-BR">O dono clica em um horário livre e completa o resto.</span></figcaption></figure>
+</section>
+
+<section class="split" style="padding-top:0">
+  <h2 lang="en">Decisions, and what each one costs.</h2><h2 lang="pt-BR">Decisões, e o que cada uma custa.</h2>
+    <ul class="choice">
+      <li><h3 lang="en">The database has the last word</h3><h3 lang="pt-BR">O banco dá a palavra final</h3><div><p lang="en">Checking first and saving later fails when two requests arrive together. PostgreSQL refuses the overlap itself.</p><p lang="pt-BR">Conferir antes e salvar depois falha quando dois pedidos chegam juntos. O próprio PostgreSQL recusa a sobreposição.</p></div><div><small lang="en">What it costs</small><small lang="pt-BR">O que custa</small><p class="quiet" lang="en">Booking only works with PostgreSQL.</p><p class="quiet" lang="pt-BR">O agendamento só funciona com PostgreSQL.</p></div></li>
+      <li><h3 lang="en">One application, three separate domains</h3><h3 lang="pt-BR">Uma aplicação, três domínios separados</h3><div><p lang="en">Accounts, shops and bookings don’t reach into each other, or the build fails. One click still starts everything.</p><p lang="pt-BR">Contas, barbearias e agendamentos não invadem um ao outro, ou o build falha. Um clique ainda inicia tudo.</p></div><div><small lang="en">What it costs</small><small lang="pt-BR">O que custa</small><p class="quiet" lang="en">They start and stop together.</p><p class="quiet" lang="pt-BR">Eles ligam e desligam juntos.</p></div></li>
+      <li><h3 lang="en">Dragging always asks</h3><h3 lang="pt-BR">Arrastar sempre pergunta</h3><div><p lang="en">A drop opens the change for confirmation, and the same change works by keyboard and touch.</p><p lang="pt-BR">Ao soltar, a mudança pede confirmação. O mesmo ajuste funciona pelo teclado e pelo toque.</p></div><div><small lang="en">What it costs</small><small lang="pt-BR">O que custa</small><p class="quiet" lang="en">One more click for the owner.</p><p class="quiet" lang="pt-BR">Um clique a mais para o dono.</p></div></li>
+    </ul>
+</section>
+
+<section class="proof">
+  <h2 lang="en">Tests that attack it.</h2><h2 lang="pt-BR">Testes que atacam o sistema.</h2>
+  <ul>
+    <li><b class="num"><span lang="en">12 to 1</span><span lang="pt-BR">12 para 1</span></b><p lang="en">Twelve customers race for the same time, on a real database. One gets it.</p><p lang="pt-BR">Doze clientes disputam o mesmo horário, em um banco real. Um consegue.</p></li>
+    <li><b class="num">8</b><p lang="en">Injection attempts on search, sign-in and sign-up. All of them are treated as plain text.</p><p lang="pt-BR">Tentativas de injeção na busca, no login e no cadastro. Todas são tratadas como texto comum.</p></li>
+    <li><b class="num"><span lang="en">Every route</span><span lang="pt-BR">Toda rota</span></b><p lang="en">The test reads the routes from the running system and tries each one without signing in.</p><p lang="pt-BR">O teste lê as rotas do sistema no ar e tenta cada uma sem login.</p></li>
+  </ul>
+  <p class="quiet" style="margin-top:32px;max-width:70ch"><span lang="en">For now there is one barber per shop, with no payments, reminders or holidays.</span><span lang="pt-BR">Por enquanto há um barbeiro por barbearia, sem pagamentos, lembretes ou feriados.</span></p>
 </section>
 
 <section class="run" id="run">
-  <h2 lang="en">Run it on your computer.</h2>
-    <h2 lang="pt-BR">Rode no seu computador.</h2>
+  <h2 lang="en">Run it on your computer.</h2><h2 lang="pt-BR">Rode no seu computador.</h2>
   <ol class="steps">
-    <li class="item"><h3><span lang="en">1. Install Docker Desktop</span><span lang="pt-BR">1. Instale o Docker Desktop</span></h3>
-      <p lang="en">It runs the system in its own space, apart from your other programs. <a href="https://www.docker.com/products/docker-desktop/">Get Docker Desktop</a></p>
-    <p lang="pt-BR">Ele roda o sistema em um espaço próprio, separado dos outros programas. <a href="https://www.docker.com/products/docker-desktop/">Baixar o Docker Desktop</a></p></li>
-    <li class="item"><h3><span lang="en">2. Download the project</span><span lang="pt-BR">2. Baixe o projeto</span></h3>
-      <p lang="en">Get the <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">ZIP file</a> and extract it to a folder.</p>
-    <p lang="pt-BR">Pegue o <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">arquivo ZIP</a> e extraia em uma pasta.</p></li>
-    <li class="item"><h3><span lang="en">3. Open start.bat</span><span lang="pt-BR">3. Abra o start.bat</span></h3>
-      <p lang="en">The system opens in your browser with a sample shop. On Mac or Linux, run start.sh.</p>
-    <p lang="pt-BR">O sistema abre no navegador com uma barbearia de exemplo. No Mac ou Linux, rode o start.sh.</p></li>
+    <li><h3><span lang="en">Install Docker Desktop</span><span lang="pt-BR">Instale o Docker Desktop</span></h3>
+      <p lang="en">It runs the system in its own space, apart from your other programs. <a href="https://www.docker.com/products/docker-desktop/">Get Docker Desktop</a></p><p lang="pt-BR">Ele roda o sistema em um espaço próprio, separado dos outros programas. <a href="https://www.docker.com/products/docker-desktop/">Baixar o Docker Desktop</a></p></li>
+    <li><h3><span lang="en">Download the project</span><span lang="pt-BR">Baixe o projeto</span></h3>
+      <p lang="en">Get the <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">ZIP file</a> and extract it to a folder.</p><p lang="pt-BR">Pegue o <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">arquivo ZIP</a> e extraia em uma pasta.</p></li>
+    <li><h3><span lang="en">Open start.bat</span><span lang="pt-BR">Abra o start.bat</span></h3>
+      <p lang="en">The system opens in your browser with a sample shop. On Mac or Linux, run start.sh.</p><p lang="pt-BR">O sistema abre no navegador com uma barbearia de exemplo. No Mac ou Linux, rode o start.sh.</p></li>
   </ol>
   <details>
     <summary><span lang="en">Prefer the terminal?</span><span lang="pt-BR">Prefere o terminal?</span></summary>
-    <div class="cmd"><code tabindex="0">git clone https://github.com/GustaAzevedo/na-regua.git</code><button type="button" class="btn copy second" aria-live="polite"></button></div>
-    <div class="cmd"><code tabindex="0">cd na-regua</code><button type="button" class="btn copy second" aria-live="polite"></button></div>
-    <div class="cmd"><code tabindex="0">sh start.sh</code><button type="button" class="btn copy second" aria-live="polite"></button></div>
-    <p class="quiet" lang="en">In the Windows terminal, the last command is .\start.bat.</p>
-    <p class="quiet" lang="pt-BR">No terminal do Windows, o último comando é .\start.bat.</p>
+    <div class="lines">
+      <div class="cmd"><code tabindex="0">git clone https://github.com/GustaAzevedo/na-regua.git</code><button type="button" class="btn soft copy" aria-live="polite"></button></div>
+      <div class="cmd"><code tabindex="0">cd na-regua</code><button type="button" class="btn soft copy" aria-live="polite"></button></div>
+      <div class="cmd"><code tabindex="0">sh start.sh</code><button type="button" class="btn soft copy" aria-live="polite"></button></div>
+      <p class="small quiet" lang="en">In the Windows terminal, the last command is .\start.bat.</p><p class="small quiet" lang="pt-BR">No terminal do Windows, o último comando é .\start.bat.</p>
+    </div>
   </details>
 </section>
 
 <section class="next">
-  <h2 lang="en">Next: MLConf</h2>
-    <h2 lang="pt-BR">A seguir: MLConf</h2>
-  <a class="btn" href="/mlconf/"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
+  <a class="ml" href="/mlconf/"><h2 lang="en">MLConf</h2><h2 lang="pt-BR">MLConf</h2><span><span lang="en">Next project</span><span lang="pt-BR">Próximo projeto</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a href="/#work"><h2 lang="en">All the work</h2><h2 lang="pt-BR">Todos os projetos</h2><span><span lang="en">Back to the start</span><span lang="pt-BR">Voltar ao início</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</section>
+
+<section class="contact alone">
+  <h2 lang="en">Have something in mind?</h2><h2 lang="pt-BR">Tem algo em mente?</h2>
+  <div class="say">
+    <p class="lead quiet" lang="en">Tell me about it in a few lines.</p><p class="lead quiet" lang="pt-BR">Conte em poucas linhas.</p>
+    <a class="btn" href="/#contact"><span lang="en">Start a conversation</span><span lang="pt-BR">Iniciar uma conversa</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
 </section>
 </main>
 
-<footer id="contact"><div class="stack">
-  <h2 lang="en">Have something in mind?</h2><h2 lang="pt-BR">Tem algo em mente?</h2>
-  <div class="actions"><a class="btn" href="/#contact"><span lang="en">Start a conversation</span><span lang="pt-BR">Iniciar uma conversa</span></a></div>
-  <p class="small"><span lang="en">This site uses no cookies.</span><span lang="pt-BR">Este site não usa cookies.</span> <span class="counting"><span lang="en">It counts clicks per day without identifying anyone.</span><span lang="pt-BR">Ele soma os cliques por dia, sem identificar ninguém.</span></span></p>
-</div></footer>
+<footer class="foot small">
+  <p><span lang="en">This site uses no cookies.</span><span lang="pt-BR">Este site não usa cookies.</span> <span class="counting"><span lang="en">It counts clicks per day without identifying anyone.</span><span lang="pt-BR">Ele soma os cliques por dia, sem identificar ninguém.</span></span></p>
+</footer>
 
 <script src="/site.js"></script>
 </body>
