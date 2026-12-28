@@ -1,7 +1,7 @@
 /* What makes the notes feel alive: strings that answer to the touch, guesses, and three small challenges. */
 {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const M = calm ? null : window.Motion;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'less';
+  const M = () => (calm() ? null : window.Motion);
   const both = ([en, pt]) => `<span lang="en">${en}</span><span lang="pt-BR">${pt}</span>`;
 
   /* Strings. The pointer pulls them and lets go; they rest when nothing happens. */
@@ -33,10 +33,10 @@
       frame = requestAnimationFrame(step);
     };
     const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
-    const pluck = (force = 36, x = 0.5) => { if (calm) return; at = Math.min(0.94, Math.max(0.06, x)); held = false; pull = force; speed = 0; wake(); };
+    const pluck = (force = 36, x = 0.5) => { if (calm()) return; at = Math.min(0.94, Math.max(0.06, x)); held = false; pull = force; speed = 0; wake(); };
     draw();
     new ResizeObserver(draw).observe(box);
-    if (!calm && !('upright' in box.dataset)) {
+    if (!calm() && !('upright' in box.dataset)) {
       let before = null;
       const reach = Number(box.dataset.reach ?? 44);
       area.addEventListener('pointermove', (event) => {
@@ -58,7 +58,7 @@
     }
     return { box, pluck };
   });
-  if (!calm) setTimeout(() => strings.forEach(({ pluck }, i) => setTimeout(() => pluck(i ? 14 : 28, 0.3), i * 120)), 350);
+  if (!calm()) setTimeout(() => strings.forEach(({ pluck }, i) => setTimeout(() => pluck(i ? 14 : 28, 0.3), i * 120)), 350);
 
   /* Challenges. What was finished stays in this browser only. */
   const KEYS = ['deciding', 'proof', 'inclusion'];
@@ -86,7 +86,7 @@
     show();
     const stripes = figure.querySelector('.win');
     stripes.hidden = false;
-    if (M) [...stripes.querySelectorAll('i')].forEach((stripe, i) => M.animate(stripe, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.7, delay: i * 0.12, ease: [0.2, 0.8, 0.2, 1] }));
+    if (M()) [...stripes.querySelectorAll('i')].forEach((stripe, i) => M().animate(stripe, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.7, delay: i * 0.12, ease: [0.2, 0.8, 0.2, 1] }));
     strings.forEach(({ box, pluck }) => { const { top, bottom } = box.getBoundingClientRect(); if (bottom > 0 && top < innerHeight) pluck(36, 0.5); });
   };
 
@@ -100,7 +100,7 @@
     const result = guess.querySelector('.result');
     const grids = [...guess.querySelectorAll('.dots')];
     grids.forEach((grid) => { grid.innerHTML = '<i></i>'.repeat(100); });
-    const fill = (grid, amount, slow) => [...grid.children].forEach((dot, i) => { dot.style.transitionDelay = slow && !calm ? `${i * 12}ms` : '0ms'; dot.toggleAttribute('data-on', i < amount); });
+    const fill = (grid, amount, slow) => [...grid.children].forEach((dot, i) => { dot.style.transitionDelay = slow && !calm() ? `${i * 12}ms` : '0ms'; dot.toggleAttribute('data-on', i < amount); });
     let open = false;
     const move = () => { number.textContent = range.value; if (!open) fill(grids[0], Number(range.value)); };
     range.addEventListener('input', move);
@@ -143,10 +143,10 @@
     };
     const draw = () => { good.setAttribute('d', wave(false)); bad.setAttribute('d', wave(true)); };
     const run = (now) => { time += Math.min((now - last) / 1000, 0.05); last = now; draw(); frame = now < stop ? requestAnimationFrame(run) : 0; };
-    const wake = () => { draw(); if (calm) return; stop = performance.now() + 3500; if (!frame) { last = performance.now(); frame = requestAnimationFrame(run); } };
+    const wake = () => { draw(); if (calm()) return; stop = performance.now() + 3500; if (!frame) { last = performance.now(); frame = requestAnimationFrame(run); } };
     range.addEventListener('input', () => { wake(); amp.style.setProperty('--push', range.value); });
     draw();
-    M?.inView(amp, () => { wake(); }, { amount: 0.4 });
+    M()?.inView(amp, () => { wake(); }, { amount: 0.4 });
   }
 
   /* Twelve customers ask at once for a 45-minute haircut. The starts differ, but they all cross. One wins. */
@@ -176,7 +176,7 @@
       go.setAttribute('aria-disabled', 'true');
       const times = people.map(() => 620 + Math.random() * 520);
       const winner = times.indexOf(Math.min(...times));
-      if (!calm) {
+      if (!calm()) {
         const end = chair.getBoundingClientRect();
         const gate = race.querySelector('.gate').getBoundingClientRect();
         await Promise.all(people.map((one, i) => {
@@ -240,7 +240,7 @@
       }
       draw(which, bars);
       tiles.forEach((tile) => tile.classList.toggle('played', tile.contains(bars)));
-      if (!calm) [...bars.children].forEach((bar, i) => bar.animate([{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.25 }, { opacity: 1, scale: 1 }], { duration: 320, delay: NOTES[which][i][1] * 1000, fill: 'backwards' }));
+      if (!calm()) [...bars.children].forEach((bar, i) => bar.animate([{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.25 }, { opacity: 1, scale: 1 }], { duration: 320, delay: NOTES[which][i][1] * 1000, fill: 'backwards' }));
     };
     const draw = (which, bars) => { bars.innerHTML = NOTES[which].map(([pitch]) => `<i style="--y:${{ 1320: 1, 880: 0.75, 660: 0.6, 196: 0.35, 147: 0 }[pitch]};--w:${which > 1 ? 2.4 : 1}"></i>`).join(''); };
     tiles.forEach((tile, i) => draw(i, tile.querySelector('.bars')));

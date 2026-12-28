@@ -4,18 +4,18 @@
 
 /* The names, sizes and shadows are the same ones Na Régua and MLConf use. */
 :root {
-  --page: light-dark(#fafaf8, #0f0f11);
-  --surface: light-dark(#fff, #19191c);
-  --sunken: light-dark(#eeeeea, #26262b);
-  --text: light-dark(#131316, #f3f3f1);
-  --quiet: light-dark(#5b5b63, #abacb4);
-  --line: light-dark(#e2e2dd, #313137);
+  --page: light-dark(#fff, #0d0d0e);
+  --surface: light-dark(#fff, #1a1a1c);
+  --sunken: light-dark(#f4f4f3, #26262a);
+  --text: light-dark(#0d0d0e, #f4f4f3);
+  --quiet: light-dark(#5a5a5f, #b4b4b8);
+  --line: light-dark(#dededc, #333337);
   --field-line: light-dark(#85858c, #7c7c86);
   --accent: light-dark(#131316, #f3f3f1);
   --accent-hover: light-dark(#34343a, #d6d6d2);
   --on-accent: light-dark(#fff, #131316);
   --danger: light-dark(#c01028, #ff8f9b);
-  --wire: light-dark(#e0301e, #ff5a47);
+  --wire: light-dark(#c8102e, #ff4d55); --red: #c8102e; --black: #0d0d0e;
   --focus: light-dark(#131316, #f3f3f1);
 
   --text-sm: .875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.5rem;
@@ -164,7 +164,7 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .stage.nr .say:nth-child(2) { align-self: end }
 .pair { position: relative; grid-column: 1 / -1; height: clamp(320px, 32vw, 440px); margin: 40px 0 0; padding-right: 268px }
 .pair .phone { position: absolute; right: 0; top: 0; width: 244px; border-radius: 28px }
-.ruler { position: relative; z-index: 1; grid-column: 1 / -1; margin: 0 -56px; padding: 16px 56px 0; background: #fff; box-shadow: 0 -16px 40px -16px rgb(18 38 63 / .24) }
+.ruler { position: relative; z-index: 1; grid-column: 1 / -1; margin: 0 -56px; padding: 16px 56px 0; background: #eaf3fc; box-shadow: 0 -16px 40px -16px rgb(18 38 63 / .24) }
 .ruler .words { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-bottom: 12px }
 .ruler .words p:last-child { font-weight: 600 }
 .ruler.busy .words p:last-child { color: #b3261a }
@@ -189,7 +189,7 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .badge { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: var(--radius-full); background: rgb(243 245 239 / .14); font-size: var(--text-sm); font-weight: 600 }
 .badge .icon { width: 16px; height: 16px }
 .street { align-self: end }
-.shops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 16px; border-bottom: 4px solid #f3f5ef }
+.shops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 16px; border-bottom: 4px solid #0b2928 }
 .shops button { padding: 0; border: 0; background: none }
 .shops svg { display: block; width: 100%; height: auto }
 .shutter { transform: scaleY(0); transform-origin: 0 90px; transition: transform var(--slow) var(--ease) }
@@ -223,7 +223,6 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .contact .say { gap: 24px }
 .contact .card { grid-column: 2; grid-row: 1 / 3 }
 .contact .reach { grid-column: 1; grid-row: 2 }
-.contact:not(.alone) .unwritten, .alone .written { display: none }
 .reach { display: grid; gap: 12px; justify-self: stretch; margin-top: 8px }
 .reach a { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 20px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1); text-decoration: none; transition: box-shadow var(--base), translate var(--base) var(--ease) }
 .reach a:hover { box-shadow: var(--shadow-2); translate: 0 -2px }
@@ -396,13 +395,11 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
   .lang button { min-height: 36px }
 }
 @media (pointer: coarse) { .lang { padding: 0 } .lang button { min-width: 44px; min-height: 44px } }
-@media (max-width: 389px) { .tools .theme { display: none } .top { gap: 8px } }
+@media (max-width: 479px) { .tools .theme { display: none } .top { gap: 8px } }
 
 /* Without JavaScript, what depends on it leaves the page. */
 html:not(.js) :is(.tools, .copy, .under, .scan, .street, .ruler, #write, .counting, .film .btn) { display: none }
 html:not(.js) .top nav { display: flex }
-html:not(.js) .written { display: none }
-html:not(.js) .contact .unwritten { display: block }
 
 /* Motion: short, once, and only when the visitor accepts it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -419,3 +416,45 @@ html:not(.js) .contact .unwritten { display: block }
 }
 @media (forced-colors: active) { .wire { background: Highlight } .old, .new, .belt { border: 1px solid } .ruler { forced-color-adjust: none } }
 @media (max-width: 359px) { .new b { padding-inline: 8px } }
+
+/* Header on narrow screens keeps one button for reading and one for the menu. */
+.top nav a[aria-current] { color: var(--text); background: var(--sunken) }
+.aa { font-size: var(--text-md); font-weight: 600; letter-spacing: -.02em }
+
+/* Reading panel: the visitor's choices, kept in this browser only. */
+.reading { position: fixed; inset: 68px var(--gutter) auto auto; width: min(360px, calc(100vw - 32px)); max-height: calc(100svh - 84px); overflow: auto; margin: 0; padding: 24px; border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow-3) }
+.reading h2 { font-size: var(--text-xl); line-height: 1.33; letter-spacing: -.015em }
+.reading fieldset { margin: 16px 0 0; padding: 0; border: 0 }
+.reading legend { padding: 0 0 8px; font-size: var(--text-sm); font-weight: 600; line-height: 1.43 }
+.reading .set { display: flex; gap: 4px; padding: 4px; border-radius: var(--radius); background: var(--sunken) }
+.reading label { position: relative; flex: 1; display: grid; place-content: center; min-height: 44px; padding: 4px 8px; border-radius: var(--radius-sm); font-weight: 500; line-height: 1.25; text-align: center; cursor: pointer }
+.reading label:has(:checked) { background: var(--surface); box-shadow: var(--shadow-1), inset 0 0 0 2px var(--text) }
+.reading label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px }
+.reading input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.reading p { margin-top: 16px }
+html[data-text=large] { font-size: 112.5% }
+html[data-text=larger] { font-size: 131.25% }
+html[data-space=roomy] :is(p, li, dd, h3, summary) { line-height: 1.8; letter-spacing: .03em; word-spacing: .12em }
+html[data-contrast=more] { --quiet: var(--text); --line: var(--text); --field-line: var(--text); --ring: 0 0 0 2px var(--text) }
+html[data-motion=less] { scroll-behavior: auto }
+html[data-motion=less] *, html[data-motion=less] *::before, html[data-motion=less] *::after { transition: none !important; animation: none !important }
+html[data-motion=less]::view-transition-group(*), html[data-motion=less]::view-transition-old(*), html[data-motion=less]::view-transition-new(*) { animation: none !important }
+
+/* Footer */
+.foot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px 40px; padding: 0 var(--gutter) 40px; background: var(--page); color: var(--text) }
+.foot .stripe3 { grid-column: 1 / -1; display: grid; margin: 0 calc(var(--gutter) * -1) 24px }
+.stripe3 i { height: 12px }
+.stripe3 i:nth-child(1) { background: var(--red) }
+.stripe3 i:nth-child(2) { background: #fff }
+.stripe3 i:nth-child(3) { background: light-dark(#0d0d0e, #55555b) }
+.foot-name { font-size: var(--text-xl); font-weight: 600; letter-spacing: -.015em }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 24px }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: var(--text-sm); font-weight: 500; text-decoration: none }
+.foot nav a:hover { text-decoration: underline }
+.foot > .small { grid-column: 1 / -1 }
+@media (max-width: 767px) { .foot { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 389px) { .top .name { width: min-content; white-space: normal; line-height: 1.1 } }
+@media (forced-colors: active) {
+  .chips label, .reading label, .lang button { border: 1px solid ButtonText }
+  .chips label:has(:checked), .reading label:has(:checked), .lang [aria-pressed=true] { forced-color-adjust: none; background: Highlight; color: HighlightText }
+}

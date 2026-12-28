@@ -1,0 +1,218 @@
+/* Home, About and Accessibility. */
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 64px }
+.head h2 { max-width: 14em }
+.head > p { max-width: 34em; font-size: var(--text-lg) }
+
+/* Opening: a watch that comes apart as the page moves. Every size inside it is in em, so one number scales it all. */
+.scene-watch { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--gap); padding-block: 0 }
+.scene-watch .intro { grid-area: 1 / 1; display: grid; align-content: center; gap: 24px; min-height: min(calc(100svh - 64px), 860px); padding-block: 40px }
+.scene-watch h1 { font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem) }
+.scene-watch .lead { max-width: 24em; color: var(--quiet); text-wrap: balance }
+.glance { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line) }
+.glance dt { color: var(--quiet); font-size: var(--text-sm); line-height: 1.43 }
+.glance dd { font-weight: 600 }
+.scene-watch .inside { grid-area: 2 / 1; display: grid; align-content: center; gap: 16px; min-height: 100svh; padding-block: 64px }
+.bench { position: sticky; top: 64px; grid-area: 1 / 2 / 3 / 3; align-self: start; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - 64px); min-height: 0; max-height: 1000px; margin-right: calc(var(--gutter) * -1); touch-action: pan-y }
+.watch { position: relative; display: grid; place-items: center; overflow: visible; perspective: 90em; font-size: min(1.62vw, 2.35svh, 1.6rem); --open: 0; --turn: 0; --lean: 0; cursor: grab; user-select: none }
+.watch:active { cursor: grabbing }
+.solid { position: relative; width: 24em; height: 24em; transform-style: preserve-3d; transform: translateY(calc(var(--open) * -1.7em)) rotateX(calc(14deg + 46deg * var(--open) + var(--lean) * 1deg)) rotateY(calc(-16deg * (1 - var(--open)))) rotateZ(calc(-34deg * var(--open) + var(--turn) * 1deg)) }
+.layer { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--rest) * 1em + var(--far) * var(--open) * 1em)) }
+.layer[data-name=glass] { --rest: 1.5; --far: 9.4 }
+.layer.hands { --rest: .7; --far: 6.1 }
+.layer[data-name=dial] { --rest: .3; --far: 4.6 }
+.layer[data-name=gears] { --rest: -.3; --far: -.2 }
+.layer[data-name=spring] { --rest: -.5; --far: -4.9 }
+.layer[data-name=back] { --rest: -1.1; --far: -9.6 }
+.was, .now { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 760ms cubic-bezier(.3, .8, .2, 1), visibility 0s 760ms }
+.now { transform: translate3d(0, 34em, 0); visibility: hidden }
+.layer[data-new] .was { transform: translate3d(34em, 0, 0); visibility: hidden }
+.layer[data-new] .now { transform: none; visibility: visible; transition-delay: 90ms, 0s }
+.slab { position: absolute; inset: 0; transform: translateZ(calc(var(--k, 0) * -1em)); pointer-events: none }
+.slab:first-child { pointer-events: auto }
+.slab svg, .wheel svg { display: block; width: 100%; height: 100%; overflow: visible }
+/* The old parts are worn grey metal; the new ones are the three colors of the site. Light comes from the top left. */
+.was { --deep: #77777d; --mark: #5a5a5f; --groove: #9a9a9f; --case: url(#w-case-was); --wall: url(#w-wall-was); --face: url(#w-face-was) }
+.now { --deep: #0d0d0e; --mark: #0d0d0e; --groove: light-dark(#4a4a52, #7c7c86); --case: url(#w-case-now); --wall: url(#w-wall-now); --face: url(#w-face-now) }
+.light { position: absolute }
+.floor { position: absolute; left: 50%; top: 50%; width: 27em; height: 3.6em; margin: 14em 0 0 -13.5em; border-radius: 50%; background: radial-gradient(closest-side, light-dark(rgb(13 13 14 / .3), rgb(0 0 0 / .9)), transparent) }
+.pane { fill: rgb(255 255 255 / .06); stroke: var(--wall); stroke-width: 5 }
+.was .pane { fill: rgb(180 180 184 / .22) }
+.rim { fill: none; stroke: var(--deep); stroke-width: 5 }
+.now .rim { stroke: light-dark(#1a1a1c, #6a6a72) }
+.shine { fill: url(#w-shine); opacity: .8 }
+.crack { fill: none; stroke: #77777d; stroke-width: 1.2; stroke-linejoin: round }
+.now .crack { display: none }
+.was .shine { opacity: .35 }
+.face { fill: var(--face); stroke: var(--deep); stroke-width: 1.5 }
+.edge { fill: var(--deep) }
+.was .edge { fill: #85858c }
+.thin { stroke: var(--mark); stroke-width: 1.4 }
+.bold { stroke: var(--mark); stroke-width: 3 }
+.baton { fill: #0d0d0e }
+.watch text { fill: var(--mark); font: 600 24px "Host Grotesk", sans-serif; letter-spacing: -.04em }
+.watch .tiny { font-size: 9px; font-weight: 500; letter-spacing: 0 }
+.plate { fill: light-dark(#dededc, #2e2e33); stroke: light-dark(#85858c, #7c7c86); stroke-width: 1.5 }
+.was .plate { fill: #dededf; stroke: #85858c }
+.wheel { position: absolute; inset: 0; transform-style: preserve-3d; transform: translate3d(calc(var(--x) * 1em), calc(var(--y) * 1em), .3em) }
+.wheel .spin { position: absolute; inset: 0; transform-style: preserve-3d; rotate: var(--phase); animation: wheel var(--time) linear infinite }
+.wheel path { fill: url(#w-wheel-white); stroke: var(--deep); stroke-width: 1 }
+.wheel.a path { fill: url(#w-wheel-red) }
+.wheel.c path { fill: url(#w-wheel-dark) }
+.was .wheel path { fill: url(#w-wheel-was); stroke: #85858c }
+.was .wheel.c path { fill: url(#w-wheel-dim) }
+.wheel .side path { fill: var(--deep); stroke: none }
+.was .wheel .side path { fill: #77777d }
+.now .wheel.a path { stroke: #fff; stroke-width: 2 }
+.now .wheel.a .side path { fill: #b4b4b8; stroke: none }
+@keyframes wheel { from { transform: rotateZ(0) } to { transform: rotateZ(var(--turn)) } }
+.wheel .spin { will-change: transform }
+.barrel { fill: url(#w-barrel-now); stroke: light-dark(#0d0d0e, #7c7c86); stroke-width: 1.5 }
+.was .barrel { fill: #c9c9cd; stroke: #85858c }
+.coil { fill: none; stroke: #ff4d55; stroke-width: 4.4; stroke-linecap: round }
+.was .coil { stroke: #77777d }
+.pin { fill: #f4f4f3 }
+.base, .lug { fill: var(--case); stroke: light-dark(#0d0d0e, #7c7c86); stroke-width: 1 }
+.was .lug { stroke: #909096 }
+.lug-side { fill: var(--deep) }
+.now .lug-side { fill: light-dark(#0d0d0e, #2a2a2f) }
+.was .base { stroke: #85858c }
+.groove { fill: none; stroke: var(--groove); stroke-width: 2 }
+.wall .side, .wall .lip { fill: none; stroke: var(--wall); stroke-width: 9 }
+.screw { fill: var(--groove) }
+.slot { stroke: var(--deep); stroke-width: 1.6 }
+.crown { position: absolute; left: 100%; top: 50%; width: 1.8em; height: 3em; margin: -1.5em 0 0 -.1em; transform-style: preserve-3d }
+.crown i { position: absolute; inset: 0; background: linear-gradient(rgb(255 255 255 / .35), transparent 40%, rgb(0 0 0 / .35)), repeating-linear-gradient(var(--groove) 0 .2em, var(--deep) .2em .4em); transform: translateZ(.4em) }
+.crown i:nth-child(2) { transform: translateZ(.7em) }
+.crown i:nth-child(3) { transform: translateZ(1em) }
+.crown i:nth-child(4) { transform: translateZ(1.3em) }
+.hands { pointer-events: none }
+.hands path { fill: none; stroke: #0d0d0e; stroke-width: 7; stroke-linecap: round }
+.hands .minute path { stroke-width: 5 }
+.hands .second path { stroke: #c8102e; stroke-width: 2.4 }
+.hands .second .halo { stroke: #fff; stroke-width: 5.4 }
+.hands circle { fill: #c8102e; stroke: #fff; stroke-width: 2 }
+.hands .slab { transform: translateZ(calc(var(--k, 0) * -1em)) rotateZ(calc(var(--deg, 0) * 1deg)) }
+.hands .second { transition: transform 180ms cubic-bezier(.3, 2.2, .5, 1) }
+.hands :is(.hour, .minute) svg { filter: drop-shadow(0 0 .3em rgb(13 13 14 / .35)) }
+.watch .layer em { position: absolute; left: 8.5%; top: 22%; width: 0; height: 0 }
+.bench .tags { position: absolute; inset: 0; pointer-events: none }
+.bench .tags b { position: absolute; left: 0; top: 0; display: grid; place-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--page); color: var(--text); box-shadow: inset 0 0 0 2px var(--text); font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity var(--base), background-color var(--base), color var(--base) }
+.bench .tags b[data-show] { opacity: 1 }
+.bench .tags b[data-new], .bench .tags b[data-hot] { background: var(--text); color: var(--page) }
+.layer[data-hot] .was, .layer[data-hot] .now { transition-duration: 240ms }
+.layer[data-hot]:not([data-new]) .was { transform: translateX(1.6em) }
+.handle { display: grid; grid-template-columns: auto minmax(80px, 280px) 44px; align-items: center; justify-content: center; gap: 16px; padding: 0 var(--gutter) 16px }
+.handle label { font-size: var(--text-sm); font-weight: 500; line-height: 1.43 }
+.handle input { width: 100%; height: 44px; margin: 0; accent-color: var(--text); cursor: grab }
+
+.inside > p { max-width: 34em; font-size: var(--text-lg) }
+.swaps { display: grid; margin-top: 16px; border-top: 1px solid var(--line) }
+.swap { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 4px 16px; width: 100%; min-height: 76px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; transition: padding var(--base) var(--ease) }
+.swap:hover:not(:disabled) { padding-left: 8px }
+.swap b { display: grid; place-content: center; width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--text); font-weight: 600 }
+.swap[aria-pressed=true] b { background: var(--text); color: var(--page) }
+.swap > span:nth-child(2) { display: grid }
+.swap strong { font-size: var(--text-lg) }
+.swap .state { display: grid; place-content: center; min-width: 88px; min-height: 36px; padding: 0 16px; border-radius: var(--radius-full); font-size: var(--text-sm); font-weight: 600; transition: background-color var(--fast), color var(--fast) }
+.swap[aria-pressed=false] .state { box-shadow: inset 0 0 0 1px var(--field-line) }
+.swap[aria-pressed=false]:hover .state { background: var(--text); color: var(--page) }
+.ticking { min-height: 56px; font-weight: 600 }
+
+/* Work */
+.work { padding-top: var(--section) }
+.work .head { margin-bottom: 16px }
+.work .say h3 { font-size: var(--text-title); line-height: 1.08; letter-spacing: -.03em }
+
+/* Evidence */
+.evidence { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px var(--gap); background: var(--black); color: #f4f4f3; color-scheme: dark; --text: #f4f4f3; --focus: #fff; --quiet: #b4b4b8; --line: #333337; --page: #0d0d0e; box-shadow: 0 -4px 0 light-dark(transparent, #333337), 0 4px 0 light-dark(transparent, #333337) }
+.evidence .head { display: grid; align-content: start; justify-content: start; gap: 24px }
+.proofs { border-top: 1px solid var(--line) }
+.proofs li { border-bottom: 1px solid var(--line) }
+.proofs details { border-radius: 0; background: none; box-shadow: none }
+.proofs summary { display: grid; grid-template-columns: 32px 1fr auto 24px; gap: 4px 16px; min-height: 84px; padding: 12px 0 }
+.proofs summary::after { justify-self: center }
+.proofs strong { font-size: var(--text-lg); line-height: 1.33 }
+.proofs summary > .quiet { font-size: var(--text-sm) }
+.ok { display: grid; place-content: center; width: 32px; height: 32px; border-radius: 50%; background: #f4f4f3; color: #0d0d0e }
+.ok svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.ok path { stroke-dasharray: 24; stroke-dashoffset: 0 }
+.half .ok { background: repeating-linear-gradient(135deg, #ff4d55 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 2px #ff4d55 }
+.code { display: grid; justify-items: start; gap: 12px; padding: 0 0 24px 48px }
+.code pre { width: 100%; margin: 0; padding: 20px; border-radius: var(--radius); background: #1a1a1c; overflow-x: auto; font: 500 var(--text-sm)/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace }
+.code a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600 }
+
+/* Latest notes */
+.latest { padding-inline: 0; padding-bottom: 0 }
+.latest .head { padding: 0 var(--gutter); margin-bottom: 40px }
+.latest .stripes a { min-height: 440px }
+.stripes h3 { font-size: var(--text-xl); line-height: 1.2; letter-spacing: -.02em }
+.stripes h3 ~ p { margin-top: 16px; text-wrap: balance }
+
+/* Career, in four lines */
+.road ol { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin-top: 56px; padding-top: 40px }
+.road ol::before { content: ""; position: absolute; left: calc(var(--gutter) * -1); right: calc(var(--gutter) * -1); top: 8px; height: 4px; background: var(--wire) }
+.road li { position: relative; display: grid; align-content: start; gap: 4px }
+.road li::before { content: ""; position: absolute; left: 0; top: -40px; width: 20px; height: 20px; border: 4px solid var(--wire); border-radius: 50%; background: var(--page) }
+.road li:first-child::before { background: var(--wire) }
+.road .did { margin-top: 8px; color: var(--quiet); text-wrap: pretty }
+.road strong { font-size: var(--text-lg); line-height: 1.33 }
+
+/* Contact */
+.contact h2 { max-width: 9em }
+#hints { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px }
+#hints button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: var(--sunken); font-size: var(--text-sm); font-weight: 500; transition: background-color var(--fast), color var(--fast) }
+#hints button::before { content: "+"; font-weight: 600 }
+#hints button:hover { box-shadow: inset 0 0 0 2px var(--text) }
+#hints [data-done] { background: var(--text); color: var(--page) }
+#hints [data-done]::before { content: "✓" }
+#ready { min-height: 20px }
+.copied { min-height: 24px; font-weight: 600 }
+.sheet.short + .about { padding-top: 24px }
+
+/* About and Accessibility */
+.closing { display: grid; justify-items: start; gap: 24px; border-top: 1px solid var(--line) }
+.checked { display: grid; grid-template-columns: 1fr 1fr; gap: 48px var(--gap); padding-top: 24px }
+.checked ul { margin-top: 24px; border-top: 1px solid var(--line) }
+.checked li { position: relative; padding: 20px 0 20px 40px; border-bottom: 1px solid var(--line); font-size: var(--text-lg) }
+.checked li::before { content: ""; position: absolute; left: 0; top: 24px; width: 20px; height: 20px; border-radius: 50%; background: var(--text) }
+.checked .yes li::after { content: ""; position: absolute; left: 7px; top: 28px; width: 6px; height: 10px; border: solid var(--page); border-width: 0 2px 2px 0; rotate: 45deg }
+.checked .no li::before { background: repeating-linear-gradient(135deg, var(--wire) 0 4px, transparent 4px 8px); box-shadow: inset 0 0 0 2px var(--wire) }
+.sheet.short { display: grid; gap: 24px; padding-block: 80px 48px }
+.sheet.short h1 { font-size: var(--text-display) }
+
+@media (max-width: 1023px) {
+  .scene-watch { display: block }
+  .scene-watch .intro { min-height: 0; padding-block: 40px 8px }
+  .scene-watch .inside { min-height: 0; padding-block: 16px 24px }
+  .bench { position: relative; top: 0; height: 440px; min-height: 0; margin-inline: calc(var(--gutter) * -1); background: var(--page) }
+  .watch { font-size: min(3vw, 14px) }
+  .evidence, .checked { grid-template-columns: minmax(0, 1fr) }
+  .road ol { grid-template-columns: minmax(0, 1fr); margin-top: 32px; padding: 0 0 0 40px }
+  .road ol::before { left: 8px; right: auto; top: 8px; bottom: 8px; width: 4px; height: auto }
+  .road li::before { left: -40px; top: 4px }
+}
+/* A tall phone keeps the watch in sight while the parts are chosen. */
+@media (max-width: 1023px) and (min-height: 700px) { .bench { position: sticky; top: 60px; z-index: 2; height: 36svh; border-bottom: 1px solid var(--line) } .watch { font-size: min(2.3vw, .95svh) } .swap { scroll-margin-top: calc(36svh - 8px) } .bench .tags b { width: 24px; height: 24px; font-size: var(--text-sm) } }
+@media (max-width: 767px) {
+  .work .head { padding: 0 var(--gutter) }
+  .handle { grid-template-columns: auto minmax(64px, 1fr) 44px; padding-bottom: 4px }
+  .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+  .proofs summary { grid-template-columns: 32px 1fr 16px }
+  .proofs summary > .quiet { grid-column: 2; grid-row: 2 }
+  .proofs summary::after { grid-column: 3; grid-row: 1 }
+  .code { padding-left: 0 }
+  .chips { grid-template-columns: minmax(0, 1fr) }
+}
+/* Large text on a small screen: nothing stays pinned over the content. */
+@media (max-width: 1023px) { html[data-text=larger] .bench { position: relative; top: 0 } }
+html:not(.js) :is(.handle, .ticking, .hints) { display: none }
+html:not(.js) .swap .state { display: none }
+@media (forced-colors: active) { .watch { forced-color-adjust: none } .ok, .swap b, .bench .tags b { border: 1px solid } .stripe3, .road ol::before { forced-color-adjust: none } }
+.watch:is(.paused, .away) .spin { animation-play-state: paused }
+.scene-watch { overflow-x: clip }
+/* Brushed metal, seen under one light. */
+.layer[data-name=gears] .slab:first-child .plate { fill: none }
+.layer[data-name=gears] .slab:first-child::before { content: ""; position: absolute; inset: 2.9em; border-radius: 50%; background: conic-gradient(from 20deg, #c4c4c9, #f4f4f5 12%, #b4b4ba 26%, #e6e6e8 40%, #a8a8ae 55%, #ececee 68%, #b8b8be 84%, #c4c4c9) }
+.wheel .slab:first-child::before { content: none !important }
+@media (min-width: 768px) and (max-width: 1199px) { .work .say h3 { font-size: 2.5rem } }
+@media (max-width: 389px) { .scene-watch h1 { font-size: min(2.5rem, 10vw) } }

@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23131316'/><path d='M0 8h16' stroke='%23ff5a47' stroke-width='2'/><rect x='5' y='4' width='6' height='8' rx='1.5' fill='white'/></svg>">
 <link rel="preload" href="/fonts/host-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
-<script>{const r=document.documentElement,q=new URLSearchParams(location.search).get('lang');r.classList.add('js');try{if(q)localStorage.setItem('lang',q.startsWith('pt')?'pt-BR':'en');r.lang=localStorage.getItem('lang')||'en';const t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch{}}</script>
+<script>{const r=document.documentElement,q=new URLSearchParams(location.search).get('lang');r.classList.add('js');try{if(q)localStorage.setItem('lang',q.startsWith('pt')?'pt-BR':'en');r.lang=localStorage.getItem('lang')||'en';const t=localStorage.getItem('theme');if(t)r.dataset.theme=t;for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem('reading')||'{}')))r.dataset[k]=v}catch{}}</script>
 </head>
 <body data-page="na-regua">
 <a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="pt-BR">Ir para o conteúdo</span></a>
@@ -26,9 +26,9 @@
 <header class="top">
   <a class="name" href="/">Gustavo Azevedo</a>
   <nav aria-label="Main" data-pt="Principal">
-    <a href="/#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="/#work" aria-current="page"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
     <a href="/notes/"><span lang="en">Notes</span><span lang="pt-BR">Notas</span></a>
-    <a href="/#experience"><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></a>
+    <a href="/about/"><span lang="en">About</span><span lang="pt-BR">Sobre</span></a>
     <a href="/#contact"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
   </nav>
   <div class="tools" id="tools"></div>
@@ -113,8 +113,11 @@
 </section>
 </main>
 
-<footer class="foot small">
-  <p><span lang="en">This site uses no cookies.</span><span lang="pt-BR">Este site não usa cookies.</span> <span class="counting"><span lang="en">It counts clicks per day without identifying anyone.</span><span lang="pt-BR">Ele soma os cliques por dia, sem identificar ninguém.</span></span></p>
+<footer class="foot">
+  <div class="stripe3" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="foot-name">Gustavo Azevedo</p>
+  <nav aria-label="Footer" data-pt="Rodapé"><a href="/notes/"><span lang="en">Notes</span><span lang="pt-BR">Notas</span></a><a href="/about/"><span lang="en">About</span><span lang="pt-BR">Sobre</span></a><a href="/accessibility/"><span lang="en">Accessibility</span><span lang="pt-BR">Acessibilidade</span></a><a href="/notes/feed.xml" data-feed>RSS</a><a href="https://github.com/GustaAzevedo">GitHub</a><a href="https://www.linkedin.com/in/gustavo-az-azevedo/">LinkedIn</a></nav>
+  <p class="small quiet"><span lang="en">This site uses no cookies.</span><span lang="pt-BR">Este site não usa cookies.</span> <span class="counting"><span lang="en">It counts clicks per day without identifying anyone.</span><span lang="pt-BR">Ele soma os cliques por dia, sem identificar ninguém.</span></span></p>
 </footer>
 
 <script src="/site.js"></script>

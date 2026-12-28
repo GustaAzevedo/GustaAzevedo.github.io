@@ -4,16 +4,16 @@
   const now = (pair) => pair[pt() ? 1 : 0];
   const press = (all, one) => all.forEach((b) => b.setAttribute('aria-pressed', b === one));
   // Without the library, or for who asked for less motion, everything works and nothing moves.
-  const M = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : window.Motion;
+  const M = () => (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'less' ? null : window.Motion);
   const EASE = [0.2, 0.8, 0.2, 1];
-  const enter = (el) => M?.animate(el, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 0.32, ease: EASE });
+  const enter = (el) => M()?.animate(el, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, { duration: 0.32, ease: EASE });
 
   /* The line of the page fills with the reading, and the headings light up as it passes. */
   const article = document.querySelector('.article');
   if (article) {
     const fill = article.querySelector('.rail i');
     const heads = [...article.querySelectorAll('.h')];
-    if (M) M.scroll((progress) => {
+    if (M()) M()?.scroll((progress) => {
       fill.style.transform = `scaleY(${progress})`;
       const reach = article.getBoundingClientRect().top + progress * article.offsetHeight;
       heads.forEach((h) => h.classList.toggle('past', h.getBoundingClientRect().top < reach));
@@ -56,7 +56,7 @@
       const detail = line.querySelector('.stop');
       detail.innerHTML = (here ? `<div class="sr"><dt>${both(['Stop', 'Parada'])}</dt><dd>${both(STOPS[at].name)}</dd></div>` : '') + shown.map((text, i) => `<div${i === 3 ? ' class="out"' : ''}><dt>${both(labels[i])}</dt><dd>${both(text)}</dd></div>`).join('');
       const to = place(at);
-      if (moved && M && from !== at) M.animate(train, { transform: [place(from), to] }, { duration: 0.24 + 0.08 * Math.abs(at - from), ease: EASE });
+      if (moved && M && from !== at) M()?.animate(train, { transform: [place(from), to] }, { duration: 0.24 + 0.08 * Math.abs(at - from), ease: EASE });
       train.style.transform = to;
       if (moved) enter(detail);
       from = at;
@@ -164,7 +164,7 @@
       const good = rows.filter(([, how]) => how).length;
       const bar = table.querySelector('.meter i');
       const width = `${(good / rows.length) * 100}%`;
-      if (fresh >= 0) M?.animate(bar, { width: [bar.style.width, width] }, { duration: 0.32, ease: EASE });
+      if (fresh >= 0) M()?.animate(bar, { width: [bar.style.width, width] }, { duration: 0.32, ease: EASE });
       bar.style.width = width;
       table.querySelector('.count').innerHTML = both([`${good} of ${rows.length} can be proven`, `${good} de ${rows.length} podem ser provados`]);
     };
@@ -281,7 +281,7 @@
       cover.hidden = !off;
       hide.setAttribute('aria-pressed', off);
       heard.querySelector('.told').innerHTML = off ? cover.innerHTML : '';
-      if (off) M?.animate(cover, { opacity: [0, 1] }, { duration: 0.32 });
+      if (off) M()?.animate(cover, { opacity: [0, 1] }, { duration: 0.32 });
     });
     speak.hidden = !('speechSynthesis' in window);
     speak.addEventListener('click', () => {
@@ -293,7 +293,7 @@
   }
 
   /* What is below the screen comes in once, when it is reached. */
-  if (M) for (const el of document.querySelectorAll('.figure, .stripes a > div')) {
-    if (el.getBoundingClientRect().top > innerHeight) M.inView(el, () => { M.animate(el, { transform: ['translateY(32px)', 'none'] }, { duration: 0.48, ease: EASE }); }, { amount: 0.1 });
+  if (M()) for (const el of document.querySelectorAll('.figure, .stripes a > div')) {
+    if (el.getBoundingClientRect().top > innerHeight) M()?.inView(el, () => { M()?.animate(el, { transform: ['translateY(32px)', 'none'] }, { duration: 0.48, ease: EASE }); }, { amount: 0.1 });
   }
 }

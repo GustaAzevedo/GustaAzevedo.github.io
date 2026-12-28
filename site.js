@@ -18,39 +18,7 @@
   const icon = (d) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const PAUSE = icon('<path d="M9 5v14M15 5v14"/>');
   const PLAY = icon('<path d="M7 4l13 8-13 8z"/>');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Opening: the parts are replaced one by one, and the line through them never stops. */
-  const machine = $('machine');
-  const parts = [...document.querySelectorAll('.part')];
-  let paused = false;
-  parts.forEach((part) => { part.disabled = false; });
-  const swap = (part) => { part.setAttribute('aria-pressed', part.getAttribute('aria-pressed') !== 'true'); nameParts(); };
-  function nameParts() {
-    for (const part of parts) {
-      const name = part.querySelector(`[lang="${root.lang}"]`).textContent;
-      const isNew = part.getAttribute('aria-pressed') === 'true';
-      part.setAttribute('aria-label', pt() ? `${name}: ${isNew ? 'peça nova' : 'peça antiga, trocar'}` : `${name}: ${isNew ? 'new part' : 'old part, replace it'}`);
-    }
-    if (!machine) return;
-    $('still').innerHTML = paused ? PLAY : PAUSE;
-    $('still').setAttribute('aria-label', paused ? (pt() ? 'Continuar a animação' : 'Play the animation') : (pt() ? 'Pausar a animação' : 'Pause the animation'));
-    $('still').hidden = calm;
-  }
-  if (machine) {
-    parts.forEach((part) => part.addEventListener('click', () => { clearInterval(show); swap(part); count('peca_trocada'); }));
-    // The page itself replaces the first old ones, and then leaves the rest to the visitor.
-    let turns = calm ? 0 : 2;
-    const show = setInterval(() => {
-      const next = parts.find((part) => part.getAttribute('aria-pressed') === 'false');
-      if (turns-- <= 0 || !next) return clearInterval(show);
-      if (paused) turns++; else swap(next);
-    }, 2600);
-    $('still').addEventListener('click', () => {
-      paused = machine.classList.toggle('paused');
-      nameParts();
-    });
-  }
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'less';
 
   /* Boxes: scanning one changes what the MLConf screen shows. */
   const boxes = [...document.querySelectorAll('.box')];
@@ -135,7 +103,7 @@
       if (project) count('projeto_visto', { ml: 'mlconf', nr: 'na-regua', st: 'lojas' }[project]);
       seen.unobserve(target);
     }), { threshold: .08 });
-    for (const el of document.querySelectorAll('.stage, .jobs > li, .proof li, .view figure')) {
+    for (const el of document.querySelectorAll('.stage, .jobs > li, .proof li, .view figure, .proofs li, .road li, .row')) {
       if (el.getBoundingClientRect().top > innerHeight) el.classList.add('soon');
       seen.observe(el);
     }
@@ -148,7 +116,8 @@
     if (film) filmButton.innerHTML = film.paused ? `${PLAY}${pt() ? 'Assistir' : 'Play'}` : `${PAUSE}${pt() ? 'Pausar' : 'Pause'}`;
   }
   if (film) {
-    let chosen = calm;
+    let chosen = calm();
+    addEventListener('reading', () => { if (calm()) { chosen = true; film.pause(); } });
     film.controls = false;
     if (matchMedia('(max-width: 767px)').matches) film.poster = film.dataset.phone;
     film.addEventListener('play', nameFilm);
@@ -163,7 +132,7 @@
   const SUN = icon('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>');
   const MOON = icon('<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/>');
   $('tools').innerHTML = `<div class="lang" role="group"><button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="pt-BR" lang="pt-BR" aria-label="PT, Português">PT</button></div>
-    <button type="button" class="tool theme" id="theme"></button><button type="button" class="tool" id="open-menu" aria-haspopup="dialog">${icon('<path d="M4 8h16M4 16h16"/>')}</button>`;
+    <button type="button" class="tool aa" id="open-reading" popovertarget="reading">Aa</button><button type="button" class="tool theme" id="theme"></button><button type="button" class="tool" id="open-menu" aria-haspopup="dialog">${icon('<path d="M4 8h16M4 16h16"/>')}</button>`;
   const system = matchMedia('(prefers-color-scheme: dark)');
   const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
   const themeName = () => (dark() ? (pt() ? 'Usar tema claro' : 'Use light theme') : (pt() ? 'Usar tema escuro' : 'Use dark theme'));
@@ -181,6 +150,33 @@
   system.addEventListener('change', nameTheme);
   $('theme').addEventListener('click', swapTheme);
 
+  /* Reading panel: size, contrast, spacing and motion. The choices stay in this browser. */
+  const CHOICES = [
+    ['text', ['Text size', 'Tamanho do texto'], [['', 'Normal', 'Normal'], ['large', 'Large', 'Grande'], ['larger', 'Larger', 'Maior']]],
+    ['space', ['Spacing', 'Espaço'], [['', 'Normal', 'Normal'], ['roomy', 'More open', 'Mais aberto']]],
+    ['contrast', ['Contrast', 'Contraste'], [['', 'Normal', 'Normal'], ['more', 'More', 'Mais']]],
+    ['motion', ['Motion', 'Movimento'], [['', 'As on my device', 'Como no aparelho'], ['less', 'Less', 'Menos']]]
+  ];
+  const both = (en, br) => `<span lang="en">${en}</span><span lang="pt-BR">${br}</span>`;
+  const reading = document.createElement('div');
+  reading.className = 'reading';
+  reading.id = 'reading';
+  reading.popover = 'auto';
+  reading.setAttribute('role', 'dialog');
+  reading.innerHTML = `<h2>${both('Reading', 'Leitura')}</h2>${CHOICES.map(([key, [en, br], options]) => `<fieldset><legend>${both(en, br)}</legend><div class="set">${options.map(([value, one, um]) => `<label><input type="radio" name="read-${key}" value="${value}" ${(root.dataset[key] ?? '') === value ? 'checked' : ''}>${both(one, um)}</label>`).join('')}</div></fieldset>`).join('')}<p class="small quiet">${both('Your choices stay in this browser.', 'Suas escolhas ficam neste navegador.')} <a href="/accessibility/">${both('What was checked here', 'O que foi conferido aqui')}</a></p>`;
+  $('tools').after(reading);
+  reading.addEventListener('change', ({ target }) => {
+    const key = target.name.slice(5);
+    if (target.value) root.dataset[key] = target.value; else delete root.dataset[key];
+    store.set('reading', JSON.stringify(Object.fromEntries(CHOICES.map(([one]) => [one, root.dataset[one]]).filter(([, value]) => value))));
+    dispatchEvent(new Event('reading'));
+  });
+  function nameReading() {
+    reading.setAttribute('aria-label', pt() ? 'Leitura' : 'Reading');
+    $('open-reading').setAttribute('aria-label', pt() ? 'Aa, ajustes de leitura' : 'Aa, reading settings');
+    $('open-reading').title = pt() ? 'Ajustes de leitura' : 'Reading settings';
+  }
+
   const menu = document.createElement('dialog');
   menu.className = 'menu';
   menu.innerHTML = `<div class="find"><input type="text" enterkeyhint="go" autocomplete="off"><button type="button" class="tool close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div><ul></ul><p class="found sr" role="status"></p><p class="none quiet" role="status"></p>`;
@@ -191,18 +187,24 @@
     ['Work', 'Projetos', '/#work'],
     ['MLConf', 'MLConf', '/mlconf/', 'Java, Angular'],
     ['Na Régua', 'Na Régua', '/na-regua/', 'Java, PostgreSQL'],
-    ['Notes', 'Notas', '/notes/', 'Discovery, spec, build'],
-    ['Experience', 'Experiência', '/#experience'],
+    ['Notes', 'Notas', '/notes/', pt() ? 'Ideia, especificação, construção' : 'Idea, spec, build'],
+    ['About and experience', 'Sobre e experiência', '/about/', 'Senior, Java'],
+    ['Accessibility', 'Acessibilidade', '/accessibility/'],
     ['Contact', 'Contato', '/#contact'],
     ['GitHub', 'GitHub', 'https://github.com/GustaAzevedo'],
     ['LinkedIn', 'LinkedIn', 'https://www.linkedin.com/in/gustavo-az-azevedo/'],
     [themeName(), themeName(), swapTheme],
     ['Mudar para português', 'Switch to English', swapLang]
   ];
+  let library = [];
+  let telling;
+  let asked = false;
   const swapLang = () => chooseLang(pt() ? 'en' : 'pt-BR');
   function fillMenu() {
     const wanted = plain(menu.querySelector('input').value.trim());
-    const found = places().filter((place) => plain(`${place[0]} ${place[1]} ${place[3] ?? ''}`).includes(wanted));
+    const written = library.filter((note) => wanted ? plain(`${note.title.en} ${note.title.pt} ${note.words.en} ${note.words.pt}`).includes(wanted) : true)
+      .map((note) => [note.title.en, note.title.pt, note.url, pt() ? `Nota, ${note.theme.pt}` : `Note, ${note.theme.en}`]);
+    const found = [...places().filter((place) => plain(`${place[0]} ${place[1]} ${place[3] ?? ''}`).includes(wanted)), ...written];
     menu.querySelector('ul').replaceChildren(...found.map(([en, br, go, hint]) => {
       const item = document.createElement(typeof go === 'string' ? 'a' : 'button');
       item.textContent = pt() ? br : en;
@@ -216,12 +218,15 @@
     }));
     menu.querySelector('.none').textContent = found.length ? '' : pt() ? 'Nada encontrado. Tente outra palavra.' : 'Nothing found. Try another word.';
     const first = found[0]?.[pt() ? 1 : 0];
-    menu.querySelector('.found').textContent = !wanted || !first ? '' : pt() ? `${found.length} ${found.length === 1 ? 'resultado' : 'resultados'}. Enter abre ${first}.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}. Enter opens ${first}.`;
+    // The list changes at once. It is only read aloud when the typing stops.
+    clearTimeout(telling);
+    telling = setTimeout(() => { menu.querySelector('.found').textContent = !wanted || !first ? '' : pt() ? `${found.length} ${found.length === 1 ? 'resultado' : 'resultados'}. Enter abre ${first}.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}. Enter opens ${first}.`; }, 600);
   }
   function openMenu() {
     menu.querySelector('input').value = '';
     fillMenu();
     menu.showModal();
+    if (!asked) { asked = true; fetch('/notes/index.json').then((answer) => answer.json()).then((all) => { library = all; if (menu.open) fillMenu(); }).catch(() => { asked = false; }); }
     count('menu_aberto');
   }
   $('open-menu').addEventListener('click', openMenu);
@@ -281,8 +286,9 @@
       for (const name of ['src', 'srcset', 'poster']) if (el.hasAttribute(name)) el.setAttribute(name, twin(el.getAttribute(name)));
     });
     if (film && film.currentSrc && twin(film.currentSrc) !== film.currentSrc) { const playing = !film.paused; film.load(); if (playing) film.play().catch(() => {}); }
+    document.querySelectorAll('[data-feed]').forEach((el) => { el.href = pt() ? '/notes/feed-pt.xml' : '/notes/feed.xml'; });
     document.querySelectorAll('.copy').forEach((b) => { b.textContent = pt() ? 'Copiar' : 'Copy'; });
-    nameParts(); nameBoxes(); nameShops(); readRuler(); nameFilm(); nameTheme(); tellTime();
+    nameBoxes(); nameReading(); nameHints(); nameShops(); readRuler(); nameFilm(); nameTheme(); tellTime();
   }
   function chooseLang(lang) {
     store.set('lang', lang);
@@ -302,53 +308,111 @@
     }
     setTimeout(() => { button.textContent = pt() ? 'Copiar' : 'Copy'; }, 1800);
   }));
-  setLang(root.lang === 'pt-BR' ? 'pt-BR' : 'en'); // the script in <head> already read the saved choice
-
-  /* Counting */
-  count('pagina_vista', document.body.dataset.page);
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('[data-event]');
-    if (link) count(link.dataset.event, link.dataset.where);
-  });
-
-  /* Contact form */
+  /* Contact. With an address connected, the message is sent from here. Without one, it is copied and LinkedIn opens. */
   const form = $('form');
-  if (!SHEET) {
-    document.querySelectorAll('.counting').forEach((el) => { el.hidden = true; });
+  const HINTS = {
+    opportunity: [['Team', 'Time'], ['Technologies', 'Tecnologias'], ['Place and hours', 'Local e horário'], ['How we would work', 'Como seria o trabalho']],
+    improve: [['What it does', 'O que ele faz'], ['What gets in the way', 'O que incomoda'], ['Who uses it', 'Quem usa']],
+    create: [['For whom', 'Para quem'], ['The problem', 'O problema'], ['By when', 'Até quando']],
+    note: [['What helped', 'O que ajudou'], ['What was unclear', 'O que ficou confuso'], ['A subject I want', 'Um tema que quero ler']]
+  };
+  const SAY = { useful: ['What helped', 'O que ajudou'], unclear: ['What was unclear', 'O que ficou confuso'], disagree: ['I disagree with', 'Eu discordo de'], barrier: ['A barrier on the site', 'Uma barreira no site'] };
+  const topic = () => form.elements.tipo.value;
+  const field = () => form.elements.mensagem;
+  const filled = (label) => new RegExp(`(^|\\n)${label}:[ \\t]*\\S`).test(field().value);
+  /* Labels and lines that the page wrote do not count as a message. */
+  const own = () => {
+    const labels = [...Object.values(HINTS).flat(2), ...Object.values(SAY).flat()];
+    return field().value.split('\n').some((line) => {
+      const label = labels.find((one) => line.startsWith(`${one}:`));
+      return !/^(Note|Nota|Subject|Tema): /.test(line) && (label ? line.slice(label.length + 1) : line).trim();
+    });
+  };
+  const NOTE_LIMIT = 200; // an invitation note on LinkedIn, on a free account
+  function fits() {
+    const long = !SHEET && field().value.trim().length > NOTE_LIMIT;
+    const text = !long ? '' : pt() ? 'Está maior que a nota de um convite no LinkedIn, que costuma ir até 200 caracteres. Em uma mensagem, cabe.' : 'This is longer than an invitation note on LinkedIn, which usually takes up to 200 characters. It fits in a message.';
+    if ($('fits').textContent !== text) $('fits').textContent = text;
   }
-  if (form && !SHEET && !CAL) { $('write').remove(); $('contact').classList.add('alone'); }
-  else if (form) {
+  function nameHints() {
+    if (!form) return;
+    $('hints').innerHTML = HINTS[topic()].map((label, i) => `<button type="button" data-i="${i}">${label[pt() ? 1 : 0]}</button>`).join('');
+    markHints();
+  }
+  function markHints() {
+    const labels = HINTS[topic()];
+    let n = 0;
+    [...$('hints').children].forEach((button, i) => {
+      const ready = labels[i].some(filled);
+      if (ready) n += 1;
+      button.toggleAttribute('data-done', ready);
+      button.setAttribute('aria-label', `${button.textContent}${ready ? (pt() ? ', preenchido' : ', filled in') : ''}`);
+    });
+    const text = !n ? '' : n === labels.length ? (pt() ? 'Tenho tudo para responder bem.' : 'That is all I need to answer well.') : (pt() ? `${n} de ${labels.length}. Já ajuda bastante, e o resto é opcional.` : `${n} of ${labels.length}. That already helps, and the rest is optional.`);
+    if ($('ready').textContent !== text) $('ready').textContent = text;
+    fits();
+  }
+  if (form) {
+    document.querySelectorAll('[data-on]').forEach((el) => { el.hidden = (el.dataset.on === 'sheet') !== Boolean(SHEET); });
+    $('who').hidden = !SHEET;
     // Shows only what is connected: the calendar, the message or a choice between them.
     const draw = () => {
-      const topic = form.elements.tipo.value;
-      const call = CAL && (!SHEET || form.elements.via.value === 'call');
-      $('ways').hidden = !CAL || !SHEET;
+      const call = CAL && topic() !== 'note' && form.elements.via.value === 'call';
+      $('ways').hidden = !CAL || topic() === 'note';
       $('by-call').hidden = !call;
       $('by-email').hidden = !!call;
-      form.querySelectorAll('[data-topic]').forEach((el) => { el.hidden = el.dataset.topic !== topic; });
-      form.querySelectorAll('[data-minutes]').forEach((el) => { el.textContent = topic === 'opportunity' ? 15 : 30; });
-      if (CAL) $('book').href = `${CAL}/${topic === 'opportunity' ? 'intro' : 'project'}`;
+      form.querySelectorAll('[data-topic]').forEach((el) => { el.hidden = el.dataset.topic !== topic(); });
+      form.querySelectorAll('[data-minutes]').forEach((el) => { el.textContent = topic() === 'opportunity' ? 15 : 30; });
+      if (CAL) $('book').href = `${CAL}/${topic() === 'opportunity' ? 'intro' : 'project'}`;
+      $('copied').textContent = '';
+      nameHints();
     };
-    form.addEventListener('change', draw);
-    draw();
-    const fields = ['nome', 'email', 'mensagem'].map((name) => form.elements[name]);
-    const check = (field) => {
-      const wrong = !field.value.trim() || !field.checkValidity();
-      field.setAttribute('aria-invalid', wrong);
-      field.toggleAttribute('aria-describedby', wrong);
-      if (wrong) field.setAttribute('aria-describedby', `e-${field.name}`);
-      $(`e-${field.name}`).hidden = !wrong;
+    form.addEventListener('change', (event) => { if (event.target.type === 'radio') draw(); });
+    $('hints').addEventListener('click', ({ target }) => {
+      const button = target.closest('button');
+      if (!button) return;
+      const box = field();
+      const label = HINTS[topic()][button.dataset.i].find((one) => box.value.includes(`${one}:`)) ?? HINTS[topic()][button.dataset.i][pt() ? 1 : 0];
+      const there = box.value.indexOf(`${label}:`);
+      if (there < 0) box.value = `${box.value.trimEnd()}${box.value.trim() ? '\n' : ''}${label}: `;
+      const end = there < 0 ? box.value.length : (box.value.indexOf('\n', there) + 1 || box.value.length + 1) - 1;
+      box.focus();
+      box.setSelectionRange(end, end);
+      markHints();
+    });
+    field().addEventListener('input', () => { markHints(); $('copied').textContent = ''; });
+
+    const fields = (SHEET ? ['mensagem', 'nome', 'email'] : ['mensagem']).map((name) => form.elements[name]);
+    const check = (one) => {
+      const wrong = !(one === field() ? own() : one.value.trim()) || !one.checkValidity();
+      one.setAttribute('aria-invalid', wrong);
+      if (wrong) one.setAttribute('aria-describedby', `e-${one.name}`); else one.removeAttribute('aria-describedby');
+      $(`e-${one.name}`).hidden = !wrong;
       return !wrong;
     };
-    fields.forEach((field) => field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') check(field); }));
+    fields.forEach((one) => one.addEventListener('input', () => { if (one.getAttribute('aria-invalid') === 'true') check(one); }));
     $('by-email').addEventListener('input', () => count('form_iniciado'), { once: true });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if ($('by-email').hidden) return;
-      if ($('send').getAttribute('aria-disabled')) return;
+      if ($('by-email').hidden || $('send').getAttribute('aria-disabled')) return;
       $('failed').hidden = true;
-      const wrong = fields.filter((field) => !check(field));
+      const wrong = fields.filter((one) => !check(one));
       if (wrong.length) return wrong[0].focus();
+      if (!SHEET) {
+        count('contato_clicado', 'linkedin');
+        // The copy starts before the new tab takes the focus away.
+        const copy = navigator.clipboard ? navigator.clipboard.writeText(field().value.trim()) : Promise.reject();
+        const tab = window.open('https://www.linkedin.com/in/gustavo-az-azevedo/', '_blank');
+        if (tab) tab.opener = null;
+        try {
+          await copy;
+          $('copied').textContent = tab ? (pt() ? 'Copiado. Cole no LinkedIn, na aba que abriu.' : 'Copied. Paste it on LinkedIn, in the tab that opened.') : (pt() ? 'Copiado. Abra meu LinkedIn pelo link desta página e cole.' : 'Copied. Open my LinkedIn from the link on this page and paste it.');
+        } catch {
+          field().select();
+          $('copied').textContent = pt() ? 'Seu navegador não deixou copiar. O texto está selecionado: copie e cole no LinkedIn.' : 'Your browser did not allow the copy. The text is selected: copy it and paste it on LinkedIn.';
+        }
+        return;
+      }
       $('send').setAttribute('aria-disabled', 'true');
       $('send').setAttribute('aria-busy', 'true');
       try {
@@ -371,6 +435,31 @@
         $('send').removeAttribute('aria-busy');
       }
     });
-    $('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; form.elements.nome.focus(); });
+    $('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; form.elements.mensagem.focus(); });
+
+    /* A note or a coming subject can bring the visitor here with the first line written. Only known values are used. */
+    const from = new URLSearchParams(location.search);
+    if (from.get('topic') === 'note') {
+      form.elements.tipo.value = 'note';
+      const say = Object.hasOwn(SAY, from.get('say')) && SAY[from.get('say')];
+      const lines = [];
+      if (/^[a-z-]{1,40}$/.test(from.get('note') ?? '')) lines.push(`${pt() ? 'Nota' : 'Note'}: ${location.origin}/notes/${from.get('note')}/`);
+      if (from.get('title')) lines.push(`${pt() ? 'Tema' : 'Subject'}: ${from.get('title').slice(0, 120)}`);
+      if (say) lines.push(`${say[pt() ? 1 : 0]}: `);
+      field().value = lines.join('\n');
+    }
+    draw();
   }
+
+  setLang(root.lang === 'pt-BR' ? 'pt-BR' : 'en'); // the script in <head> already read the saved choice
+
+  /* Counting */
+  count('pagina_vista', document.body.dataset.page);
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-event]');
+    if (link) count(link.dataset.event, link.dataset.where);
+  });
+
+  /* Contact. With an address connected, the message is sent from here. Without one, it is copied and LinkedIn opens. */
+  if (!SHEET) document.querySelectorAll('.counting').forEach((el) => { el.hidden = true; });
 }

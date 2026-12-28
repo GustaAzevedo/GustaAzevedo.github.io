@@ -1,0 +1,82 @@
+/* The library: search, themes, readers and tags over a list grouped by month. */
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; color: var(--quiet); font-size: var(--text-sm); line-height: 1.43 }
+.tagset { display: flex; flex-wrap: wrap; gap: 8px }
+.tag, .filters fieldset button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-full); background: var(--sunken); color: var(--text); font-size: var(--text-sm); font-weight: 500; line-height: 1.25; text-decoration: none; transition: background-color var(--fast), color var(--fast), box-shadow var(--fast) }
+.tag:hover, .filters fieldset button:hover { box-shadow: inset 0 0 0 2px var(--text) }
+.library [aria-pressed=true] { background: var(--text); color: var(--page) }
+.filters small { font-size: inherit; font-variant-numeric: tabular-nums; opacity: .72 }
+
+.sheet.short { min-height: 0; padding-block: 64px 40px; display: grid; gap: 24px }
+.sheet.short .lead { margin-top: 0 }
+.library { padding-top: 0 }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px var(--gap); padding: 24px 0; border-block: 1px solid var(--line) }
+.filters fieldset { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0 }
+.filters legend { padding: 0 0 8px; font-size: var(--text-sm); font-weight: 600; line-height: 1.43 }
+.filters .field { max-width: 480px }
+.themes [data-field]::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px var(--page), 0 0 0 3px var(--quiet) }
+[data-field=red]::before { background: var(--red) }
+[data-field=white]::before { background: #fff }
+[data-field=black]::before { background: #0d0d0e }
+.more { grid-column: 1 / -1; border-radius: 0; background: none; box-shadow: none }
+.more summary { justify-content: flex-start; gap: 12px; min-height: 44px; padding: 0; width: fit-content }
+.more .on { display: grid; place-content: center; min-width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--text); color: var(--page); font-size: var(--text-sm) }
+.more > div { display: grid; gap: 24px; padding: 16px 0 8px }
+.found { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 76px; font-weight: 500 }
+.found .clear { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
+
+.month { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px var(--gap); padding: 0 0 48px }
+.month > h2 { position: sticky; top: 88px; align-self: start; padding-top: 24px; font-size: var(--text-xl); line-height: 1.33; letter-spacing: -.015em }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; padding: 24px 0; border-top: 1px solid var(--line) }
+.row > a:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px 40px; text-decoration: none; border-radius: var(--radius) }
+.thumb { display: block; border-radius: var(--radius); overflow: hidden }
+.thumb[data-field=red] { background: var(--red); box-shadow: 0 0 0 2px light-dark(transparent, #fff) }
+.thumb[data-field=white] { background: #fff; box-shadow: inset 0 0 0 1px light-dark(#dededc, transparent) }
+.thumb[data-field=black] { background: #0d0d0e; box-shadow: inset 0 0 0 1px light-dark(transparent, #55555b) }
+.thumb::before { content: none }
+.thumb svg { display: block; width: 100%; height: auto; transition: scale 640ms var(--ease) }
+.row a:hover .thumb svg { scale: 1.04 }
+.what { display: grid; gap: 12px }
+.what h3 { font-size: 2rem; line-height: 1.125; letter-spacing: -.02em }
+.row a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px }
+.what p { color: var(--quiet); font-size: var(--text-lg) }
+.dare { font-size: var(--text-sm); font-weight: 600; line-height: 1.43 }
+.row .tagset { justify-content: flex-end }
+.dot { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600 }
+.dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px var(--quiet) }
+.coming .row { grid-template-columns: minmax(0, 1fr) 96px auto; min-height: 92px; padding: 16px 0 }
+.coming .what h3 { font-size: var(--text-xl); line-height: 1.33; letter-spacing: -.015em }
+.coming .btn { min-height: 44px; padding: 0 16px; font-size: var(--text-sm) }
+.empty { display: grid; justify-items: start; gap: 16px; padding: 40px 0 }
+
+/* Older months are compact, so a long list stays easy to scan. */
+.month:not([hidden]) ~ .month:not(.coming) .row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; padding: 20px 0 }
+.month:not([hidden]) ~ .month:not(.coming) .row > a:first-child { grid-template-columns: 160px minmax(0, 1fr); gap: 24px }
+.month:not([hidden]) ~ .month:not(.coming) .what { gap: 4px }
+.month:not([hidden]) ~ .month:not(.coming) .what h3 { font-size: var(--text-xl); line-height: 1.33; letter-spacing: -.015em }
+.month:not([hidden]) ~ .month:not(.coming) .what p { font-size: 1rem }
+.month:not([hidden]) ~ .month:not(.coming) :is(.dare, .tagset) { display: none }
+
+/* The end of a note */
+.meta time, .meta span { font-variant-numeric: tabular-nums }
+.after { display: grid; grid-template-columns: 1fr 1fr; gap: 40px var(--gap); padding-block: 56px 0 }
+.after > div { padding-top: 24px; border-top: 1px solid var(--line) }
+.after h2 { font-size: var(--text-xl); line-height: 1.33; letter-spacing: -.015em }
+.after .quiet { margin-top: 4px }
+.answers, .after .tagset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+.answers .btn { min-height: 44px; padding: 0 16px; font-size: var(--text-sm) }
+
+@media (max-width: 1023px) {
+  .filters, .month, .after { grid-template-columns: minmax(0, 1fr) }
+  .month > h2 { position: static; padding-top: 0 }
+}
+@media (max-width: 767px) {
+  .row, .row > a:first-child, .coming .row { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .row > a:first-child { gap: 20px }
+  .month:not([hidden]) ~ .month:not(.coming) .row > a:first-child { grid-template-columns: 96px minmax(0, 1fr); gap: 16px }
+  .month:not([hidden]) ~ .month:not(.coming) .what p { display: none }
+  .row .tagset { justify-content: flex-start }
+  .coming .btn { justify-self: start }
+  .what h3 { font-size: var(--text-xl); line-height: 1.33 }
+}
+html:not(.js) :is(.filters, .found) { display: none }
+@media (forced-colors: active) { .library [aria-pressed=true] { forced-color-adjust: none; background: Highlight; color: HighlightText } .dot::before, .themes [data-field]::before { forced-color-adjust: none } }
