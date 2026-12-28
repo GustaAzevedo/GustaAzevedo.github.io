@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>{const r=document.documentElement,q=new URLSearchParams(location.search).get('lang');r.classList.add('js');try{if(q)localStorage.setItem('lang',q.startsWith('pt')?'pt-BR':'en');r.lang=localStorage.getItem('lang')||'en';const t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch{}}</script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main"><span lang="en">Skip to the content</span><span lang="pt-BR">Ir para o conteúdo</span></a>
@@ -28,10 +28,11 @@
 <header>
   <a href="#top" id="top">Gustavo Azevedo</a>
   <nav aria-label="Main" data-pt="Principal">
-    <a href="#work"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="#work" class="hide"><span lang="en">Work</span><span lang="pt-BR">Projetos</span></a>
+    <a href="#experience" class="hide"><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></a>
     <a href="#how" class="hide"><span lang="en">How I work</span><span lang="pt-BR">Como trabalho</span></a>
-    <a href="#contact"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
-    <button type="button" id="lang">Português</button>
+    <a href="#contact" class="hide"><span lang="en">Contact</span><span lang="pt-BR">Contato</span></a>
+    <span class="tools" id="tools"></span>
   </nav>
 </header>
 
@@ -45,6 +46,7 @@
     <a class="btn" href="#work"><span lang="en">See the work</span><span lang="pt-BR">Ver projetos</span></a>
     <a class="btn second" href="#contact"><span lang="en">Start a conversation</span><span lang="pt-BR">Iniciar uma conversa</span></a>
   </div>
+  <p class="facts"><span lang="en">6 years in enterprise software</span><span lang="pt-BR">6 anos em software corporativo</span><span lang="en">MBA in Software Engineering</span><span lang="pt-BR">MBA em Engenharia de Software</span><span lang="en">Brazil, UTC-3</span><span lang="pt-BR">Brasil, UTC-3</span></p>
 </section>
 
 <section class="panel ml" id="work">
@@ -57,6 +59,7 @@
     <a class="btn inverse" href="/mlconf/" data-event="projeto_aberto" data-where="mlconf"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
   </div>
   <div class="art">
+    <p class="tap"><span lang="en">Click a box to scan it</span><span lang="pt-BR">Toque em uma caixa para bipar</span></p>
   <div class="boxes" id="boxes">
     <button type="button" class="box" data-id="1001" aria-pressed="true"></button>
     <button type="button" class="box" data-id="1099" aria-pressed="true" data-extra style="--k:1.14"></button>
@@ -76,7 +79,10 @@
     <p class="tech">Java, Spring Security, PostgreSQL, Angular</p>
     <a class="btn inverse" href="/na-regua/" data-event="projeto_aberto" data-where="na-regua"><span lang="en">See the project</span><span lang="pt-BR">Ver o projeto</span></a>
   </div>
-  <div class="art" id="ruler" aria-hidden="true"></div>
+  <div class="art">
+    <p class="tap"><span lang="en">Drag the red block onto a time that is taken</span><span lang="pt-BR">Arraste o bloco vermelho até um horário ocupado</span></p>
+    <div class="ruler" id="ruler"></div>
+  </div>
 </section>
 
 <section class="panel st">
@@ -87,7 +93,33 @@
     <p class="lead" lang="pt-BR">O build falha se algum acesso a dados esquecer a qual loja pertence. O código é privado.</p>
     <p class="tech">TypeScript, React, Node.js, Terraform</p>
   </div>
-  <div class="art shops" id="shops" aria-hidden="true"></div>
+  <div class="art">
+    <p class="tap"><span lang="en">Close one store. The others stay open.</span><span lang="pt-BR">Feche uma loja. As outras continuam abertas.</span></p>
+    <div class="shops" id="shops"></div>
+  </div>
+</section>
+
+<section class="work" id="experience">
+  <h2><span lang="en">Experience</span><span lang="pt-BR">Experiência</span></h2>
+  <div class="jobs">
+    <details name="job" open>
+      <summary><span class="when"><span lang="en">2026 – Present</span><span lang="pt-BR">2026 – hoje</span></span><span class="role"><strong><span lang="en">Senior Software Engineer</span><span lang="pt-BR">Engenheiro de software sênior</span></strong><span class="quiet">Sólides</span></span></summary>
+      <div class="did"><ul lang="en"><li>Move complex business domains in Java toward hexagonal architecture, with rules that are easier to test.</li><li>Build full stack features and event-driven integrations designed to recover from failure.</li><li>Apply AI agents, RAG and MCP to development and support, with human review.</li></ul><ul lang="pt-BR"><li>Levo domínios de negócio complexos em Java para a arquitetura hexagonal, com regras mais fáceis de testar.</li><li>Desenvolvo funcionalidades full stack e integrações por eventos feitas para se recuperar de falhas.</li><li>Aplico agentes de IA, RAG e MCP no desenvolvimento e no suporte, com revisão humana.</li></ul><p class="quiet">Java, Spring Boot, PostgreSQL, RabbitMQ, Kubernetes, AWS</p></div>
+    </details>
+    <details name="job">
+      <summary><span class="when">2024 – 2026</span><span class="role"><strong><span lang="en">Full Stack Software Engineer</span><span lang="pt-BR">Engenheiro de software full stack</span></strong><span class="quiet">Senac São Paulo</span></span></summary>
+      <div class="did"><ul lang="en"><li>Built a digital document management system that reduced physical storage and made retrieval faster.</li><li>Designed a data synchronization service with retries, error tracking and automatic tickets.</li><li>Modernized login and access control in legacy Java applications.</li></ul><ul lang="pt-BR"><li>Desenvolvi um sistema de gestão de documentos digitais que reduziu o arquivo físico e agilizou as buscas.</li><li>Projetei um serviço de sincronização de dados com novas tentativas, registro de erros e chamados automáticos.</li><li>Modernizei o login e o controle de acesso de aplicações Java legadas.</li></ul><p class="quiet">Java, Spring Boot, Angular, TypeScript, Oracle, MongoDB</p></div>
+    </details>
+    <details name="job">
+      <summary><span class="when">2021 – 2024</span><span class="role"><strong><span lang="en">Software Engineer, from intern to junior</span><span lang="pt-BR">Engenheiro de software, de estagiário a júnior</span></strong><span class="quiet">Senac São Paulo</span></span></summary>
+      <div class="did"><ul lang="en"><li>Created a reusable Angular template that cut front-end setup time by 15%.</li><li>Migrated a legacy approval system to OpenShift 4, with less manual release work.</li></ul><ul lang="pt-BR"><li>Criei um modelo reutilizável em Angular que reduziu em 15% o tempo de preparação do front-end.</li><li>Migrei um sistema legado de aprovação para o OpenShift 4, com menos trabalho manual nas entregas.</li></ul><p class="quiet">Java, Spring MVC, Angular, OpenShift</p></div>
+    </details>
+    <details name="job">
+      <summary><span class="when">2020 – 2021</span><span class="role"><strong><span lang="en">Software Engineer</span><span lang="pt-BR">Engenheiro de software</span></strong><span class="quiet">MIW Soluções</span></span></summary>
+      <div class="did"><ul lang="en"><li>Developed the web platform of a promotional campaign, which handled peak load without downtime.</li></ul><ul lang="pt-BR"><li>Desenvolvi a plataforma web de uma campanha promocional, que suportou os picos de acesso sem sair do ar.</li></ul><p class="quiet">Angular, Java, REST APIs</p></div>
+    </details>
+    <p class="study"><span lang="en">MBA in Software Engineering, FIAP</span><span lang="pt-BR">MBA em Engenharia de Software, FIAP</span><br><span lang="en">Technology degree in Internet Systems, Centro Universitário Senac</span><span lang="pt-BR">Tecnologia em Sistemas para Internet, Centro Universitário Senac</span><br><span lang="en">Languages: Portuguese (native), English (advanced)</span><span lang="pt-BR">Idiomas: português (nativo), inglês (avançado)</span></p>
+  </div>
 </section>
 
 <section class="work" id="how">
@@ -111,14 +143,15 @@
   <div class="stack">
     <h2 lang="en">Tell me what you have in mind.</h2><h2 lang="pt-BR">Conte o que você tem em mente.</h2>
     <p class="lead quiet" lang="en">A project, a quote, an opportunity or a question. A few lines are enough.</p><p class="lead quiet" lang="pt-BR">Um projeto, um orçamento, uma oportunidade ou uma dúvida. Poucas linhas bastam.</p>
+    <p class="quiet" id="clock"></p>
   </div>
   <form id="form" novalidate>
     <fieldset>
       <legend><span lang="en">What is it about?</span><span lang="pt-BR">Sobre o que é?</span></legend>
       <div class="options">
-        <label class="option"><input type="radio" name="tipo" value="project" checked><span><span lang="en">Project</span><span lang="pt-BR">Projeto</span></span></label>
+        <label class="option"><input type="radio" name="tipo" value="opportunity" checked><span><span lang="en">Opportunity</span><span lang="pt-BR">Oportunidade</span></span></label>
+        <label class="option"><input type="radio" name="tipo" value="project"><span><span lang="en">Project</span><span lang="pt-BR">Projeto</span></span></label>
         <label class="option"><input type="radio" name="tipo" value="quote"><span><span lang="en">Quote</span><span lang="pt-BR">Orçamento</span></span></label>
-        <label class="option"><input type="radio" name="tipo" value="opportunity"><span><span lang="en">Opportunity</span><span lang="pt-BR">Oportunidade</span></span></label>
         <label class="option"><input type="radio" name="tipo" value="other"><span><span lang="en">Something else</span><span lang="pt-BR">Outro assunto</span></span></label>
       </div>
     </fieldset>
@@ -139,8 +172,8 @@
     <h3 tabindex="-1"><span lang="en">Message received.</span><span lang="pt-BR">Mensagem recebida.</span> <span id="thanks"></span></h3>
     <button type="button" class="btn inverse" id="again"><span lang="en">Send another</span><span lang="pt-BR">Enviar outra</span></button>
   </div>
-  <p class="links"><a href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a><a href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a></p>
-  <p class="small" lang="en">This site uses no cookies. It counts clicks per day without identifying anyone.</p><p class="small" lang="pt-BR">Este site não usa cookies. Ele soma os cliques por dia, sem identificar ninguém.</p>
+  <p class="links"><a id="linkedin" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin">LinkedIn</a><a href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape">GitHub</a></p>
+  <p class="small"><span lang="en">This site uses no cookies.</span><span lang="pt-BR">Este site não usa cookies.</span> <span class="counting"><span lang="en">It counts clicks per day without identifying anyone.</span><span lang="pt-BR">Ele soma os cliques por dia, sem identificar ninguém.</span></span></p>
 </footer>
 
 <script src="/site.js"></script>
