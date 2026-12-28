@@ -1,6 +1,8 @@
 {
   // Address of the Google Apps Script that writes to my spreadsheet. Empty: no form and no counting.
   const SHEET = '';
+  // My Cal.com page, like https://cal.com/name. It needs two events: /intro (15 minutes) and /project (30). Empty: no booking.
+  const CAL = '';
 
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
@@ -312,9 +314,22 @@
   const form = $('form');
   if (!SHEET) {
     document.querySelectorAll('.counting').forEach((el) => { el.hidden = true; });
-    if (form) { $('write').remove(); $('contact').classList.add('alone'); }
   }
-  if (form && SHEET) {
+  if (form && !SHEET && !CAL) { $('write').remove(); $('contact').classList.add('alone'); }
+  else if (form) {
+    // Shows only what is connected: the calendar, the message or a choice between them.
+    const draw = () => {
+      const topic = form.elements.tipo.value;
+      const call = CAL && (!SHEET || form.elements.via.value === 'call');
+      $('ways').hidden = !CAL || !SHEET;
+      $('by-call').hidden = !call;
+      $('by-email').hidden = !!call;
+      form.querySelectorAll('[data-topic]').forEach((el) => { el.hidden = el.dataset.topic !== topic; });
+      form.querySelectorAll('[data-minutes]').forEach((el) => { el.textContent = topic === 'opportunity' ? 15 : 30; });
+      if (CAL) $('book').href = `${CAL}/${topic === 'opportunity' ? 'intro' : 'project'}`;
+    };
+    form.addEventListener('change', draw);
+    draw();
     const fields = ['nome', 'email', 'mensagem'].map((name) => form.elements[name]);
     const check = (field) => {
       const wrong = !field.value.trim() || !field.checkValidity();
@@ -325,9 +340,10 @@
       return !wrong;
     };
     fields.forEach((field) => field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') check(field); }));
-    form.addEventListener('input', () => count('form_iniciado'), { once: true });
+    $('by-email').addEventListener('input', () => count('form_iniciado'), { once: true });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if ($('by-email').hidden) return;
       if ($('send').getAttribute('aria-disabled')) return;
       $('failed').hidden = true;
       const wrong = fields.filter((field) => !check(field));
@@ -342,6 +358,8 @@
         $('thanks').innerHTML = '<span lang="en">Thank you, </span><span lang="pt-BR">Agradeço o contato, </span>';
         $('thanks').append(`${name}.`);
         form.reset();
+        form.elements.via.value = 'email';
+        draw();
         form.hidden = true;
         $('done').hidden = false;
         $('done').querySelector('h3').focus();

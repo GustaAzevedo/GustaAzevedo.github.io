@@ -149,25 +149,40 @@
 <section id="contact" class="contact">
   <div class="say">
     <h2 lang="en">Tell me what you have in mind.</h2><h2 lang="pt-BR">Conte o que você tem em mente.</h2>
-    <div class="written"><p class="lead quiet" lang="en">Tell me what gets in the way today and what should change. You don’t need technical terms.</p><p class="lead quiet" lang="pt-BR">Conte o que atrapalha hoje e o que precisa mudar. Não precisa usar termos técnicos.</p></div>
+    <div class="written"><p class="lead quiet" lang="en">I read and answer every message myself. You don’t need technical terms.</p><p class="lead quiet" lang="pt-BR">Quem lê e responde sou eu. Não precisa usar termos técnicos.</p></div>
     <div class="unwritten"><p class="lead quiet" lang="en">Write to me on LinkedIn, in a few lines. If we are not connected yet, send an invitation with a note.</p><p class="lead quiet" lang="pt-BR">Escreva para mim no LinkedIn, em poucas linhas. Se ainda não somos conexão, envie um convite com uma nota.</p></div>
     <p class="quiet num" id="clock"></p>
   </div>
   <div class="card" id="write">
     <form id="form" novalidate>
+      <fieldset class="chips three"><legend><span lang="en">What brings you here?</span><span lang="pt-BR">O que traz você aqui?</span></legend>
+        <label><input type="radio" name="tipo" value="opportunity" checked><span><span lang="en">I have an opportunity</span><span lang="pt-BR">Tenho uma oportunidade</span></span></label>
+        <label><input type="radio" name="tipo" value="improve"><span><span lang="en">I want to improve a system</span><span lang="pt-BR">Quero melhorar um sistema</span></span></label>
+        <label><input type="radio" name="tipo" value="create"><span><span lang="en">I want to build something new</span><span lang="pt-BR">Quero criar algo novo</span></span></label>
+      </fieldset>
+      <fieldset class="chips" id="ways"><legend><span lang="en">How do you prefer to talk?</span><span lang="pt-BR">Como prefere conversar?</span></legend>
+        <label><input type="radio" name="via" value="call" checked><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span><span lang="en">By video</span><span lang="pt-BR">Por vídeo</span></span></label>
+        <label><input type="radio" name="via" value="email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span><span lang="en">By email</span><span lang="pt-BR">Por e-mail</span></span></label>
+      </fieldset>
+      <div class="path" id="by-call">
+        <p><span lang="en">A <span class="num" data-minutes>15</span>-minute call with me. You pick the time on the next page, in your own time zone, and the invitation arrives by email.</span><span lang="pt-BR">Uma conversa de <span class="num" data-minutes>15</span> minutos comigo. Você escolhe o horário na próxima página, no seu fuso, e o convite chega por e-mail.</span></p>
+        <a class="btn" id="book" target="_blank" rel="noopener" data-event="contato_clicado" data-where="agenda"><span><span lang="en">Choose a time</span><span lang="pt-BR">Escolher um horário</span></span><span class="sr"><span lang="en">(opens in a new tab)</span><span lang="pt-BR">(abre em outra aba)</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <p class="small quiet"><span lang="en">Cal.com handles the booking. I get what you fill in there and use it only for this conversation.</span><span lang="pt-BR">O Cal.com cuida da reserva. Eu recebo o que você preencher lá e só uso nesta conversa.</span></p>
+      </div>
+      <div class="path" id="by-email">
       <div class="two">
         <div class="field"><label for="f-nome"><span lang="en">Your name</span><span lang="pt-BR">Seu nome</span></label><input id="f-nome" name="nome" autocomplete="name" maxlength="100" required>
           <p class="error" id="e-nome" hidden><span lang="en">Enter your name.</span><span lang="pt-BR">Digite seu nome.</span></p></div>
         <div class="field"><label for="f-email"><span lang="en">Your email</span><span lang="pt-BR">Seu e-mail</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
           <p class="error" id="e-email" hidden><span lang="en">Check the email. It should look like name@example.com.</span><span lang="pt-BR">Confira o e-mail. O formato é nome@exemplo.com.</span></p></div>
       </div>
-      <div class="field"><label for="f-mensagem"><span lang="en">Your message</span><span lang="pt-BR">Sua mensagem</span></label><textarea id="f-mensagem" name="mensagem" rows="5" maxlength="4000" required></textarea>
+      <div class="field"><label for="f-mensagem"><span data-topic="opportunity"><span lang="en">Tell me about the team and the challenge</span><span lang="pt-BR">Conte sobre o time e o desafio</span></span><span data-topic="improve" hidden><span lang="en">What gets in the way today?</span><span lang="pt-BR">O que atrapalha hoje?</span></span><span data-topic="create" hidden><span lang="en">What do you want to build, and for whom?</span><span lang="pt-BR">O que você quer criar, e para quem?</span></span></label><textarea id="f-mensagem" name="mensagem" rows="5" maxlength="4000" required></textarea>
         <p class="error" id="e-mensagem" hidden><span lang="en">Write a line or two about it.</span><span lang="pt-BR">Escreva uma ou duas linhas sobre o assunto.</span></p></div>
       <input class="trap" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="tipo" value="other">
       <p class="error" id="failed" role="alert" hidden><span lang="en">Your message was not sent, and your text is still here. Try again, or write to me on LinkedIn.</span><span lang="pt-BR">Sua mensagem não foi enviada, e seu texto continua aqui. Tente de novo ou escreva pelo LinkedIn.</span></p>
       <div><button class="btn" id="send"><span lang="en">Send message</span><span lang="pt-BR">Enviar mensagem</span></button></div>
       <p class="small quiet" lang="en">What you send is saved in my private spreadsheet and used only for this conversation. To have it deleted, ask me on LinkedIn.</p><p class="small quiet" lang="pt-BR">O que você enviar fica em uma planilha privada minha e só serve para esta conversa. Para apagar, peça pelo LinkedIn.</p>
+      </div>
     </form>
     <div class="done" id="done" hidden>
       <h3 tabindex="-1"><span lang="en">Message received.</span><span lang="pt-BR">Mensagem recebida.</span> <span id="thanks"></span></h3>
