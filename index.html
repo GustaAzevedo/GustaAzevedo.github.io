@@ -34,7 +34,7 @@
 
 <main id="main">
 <section class="hero">
-  <h1 lang="en">I modernize complex Java systems.</h1><h1 lang="pt-BR">Modernizo sistemas Java complexos.</h1>
+  <h1 lang="en">I modernize complex&nbsp;Java systems.</h1><h1 lang="pt-BR">Modernizo sistemas Java complexos.</h1>
   <div class="row">
     <p class="lead" lang="en">Senior full stack engineer, working with Java, Spring Boot and Angular. AI helps me move faster, and tests help me change things safely.</p><p class="lead" lang="pt-BR">Engenheiro full stack sênior, com Java, Spring Boot e Angular. A IA me ajuda a ir mais rápido, e os testes, a mudar com segurança.</p>
     <div class="actions">
@@ -44,16 +44,16 @@
   </div>
   <div class="machine" id="machine">
     <div class="parts">
-      <button type="button" class="part" aria-pressed="true"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><b><span lang="en">Orders</span><span lang="pt-BR">Pedidos</span></b></span></button>
-      <button type="button" class="part" aria-pressed="true"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><b><span lang="en">Schedule</span><span lang="pt-BR">Agenda</span></b></span></button>
-      <button type="button" class="part" aria-pressed="false"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-6h14l2 6M4 10v11h16V10M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-6h6v6"/></svg><b><span lang="en">Store</span><span lang="pt-BR">Loja</span></b></span></button>
-      <button type="button" class="part" aria-pressed="false"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/></svg><b><span lang="en">Sign-in</span><span lang="pt-BR">Acesso</span></b></span></button>
-      <button type="button" class="part" aria-pressed="false"><span class="old"></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><b><span lang="en">Reports</span><span lang="pt-BR">Relatórios</span></b></span></button>
+      <button type="button" class="part" disabled aria-pressed="true"><span class="old"><b><span lang="en">Orders</span><span lang="pt-BR">Pedidos</span></b></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><b><span lang="en">Orders</span><span lang="pt-BR">Pedidos</span></b></span></button>
+      <button type="button" class="part" disabled aria-pressed="true"><span class="old"><b><span lang="en">Schedule</span><span lang="pt-BR">Agenda</span></b></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><b><span lang="en">Schedule</span><span lang="pt-BR">Agenda</span></b></span></button>
+      <button type="button" class="part" disabled aria-pressed="false"><span class="old"><b><span lang="en">Store</span><span lang="pt-BR">Loja</span></b></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-6h14l2 6M4 10v11h16V10M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 21v-6h6v6"/></svg><b><span lang="en">Store</span><span lang="pt-BR">Loja</span></b></span></button>
+      <button type="button" class="part" disabled aria-pressed="false"><span class="old"><b><span lang="en">Sign-in</span><span lang="pt-BR">Acesso</span></b></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/></svg><b><span lang="en">Sign-in</span><span lang="pt-BR">Acesso</span></b></span></button>
+      <button type="button" class="part" disabled aria-pressed="false"><span class="old"><b><span lang="en">Reports</span><span lang="pt-BR">Relatórios</span></b></span><span class="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><b><span lang="en">Reports</span><span lang="pt-BR">Relatórios</span></b></span></button>
     </div>
     <div class="wire" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="under">
-      <p><span lang="en">Click a part to replace it. The line never stops.</span><span lang="pt-BR">Clique em uma peça para trocá-la. A linha nunca para.</span></p>
-      <div class="count"><p class="quiet num" id="served"></p><button type="button" class="tool" id="still"></button></div>
+      <p><span lang="en">Click a part to replace it. The line keeps running.</span><span lang="pt-BR">Clique em uma peça para trocá-la. A linha continua.</span></p>
+      <button type="button" class="tool" id="still"></button>
     </div>
   </div>
 </section>
@@ -72,13 +72,14 @@
       <img class="screen" src="/mlconf/extra.webp" width="2880" height="1800" loading="lazy" decoding="async" data-pt="MLConf em vermelho, mostrando que o pacote 77120999 não está na lista" alt="MLConf in red, showing that package 77120999 is not on the list" data-state="extra" data-off>
     </div>
     <div class="scan">
-      <p class="hint"><span lang="en">Click a box to scan it</span><span lang="pt-BR">Clique em uma caixa para ler o código</span></p>
+      <p class="hint"><span lang="en">Click a box to scan it. One comes twice.</span><span lang="pt-BR">Clique em uma caixa para ler. Uma vem repetida.</span></p>
       <div class="boxes" id="boxes">
         <button type="button" class="box" data-id="40918978" data-shows="match" aria-pressed="true"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="152" text-anchor="middle" font-size="22" font-weight="600" fill="#1c1a16">40918978</text><path class="laser" d="M20 104h180v5H20z"/></svg></button>
         <button type="button" class="box" data-id="40918978" data-shows="repeat" aria-pressed="false"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="152" text-anchor="middle" font-size="22" font-weight="600" fill="#1c1a16">40918978</text><path class="laser" d="M20 104h180v5H20z"/></svg></button>
         <button type="button" class="box" data-id="77120999" data-shows="extra" aria-pressed="false"><svg viewBox="0 0 220 180" aria-hidden="true"><use href="#carton"/><text x="110" y="152" text-anchor="middle" font-size="22" font-weight="600" fill="#1c1a16">77120999</text><path class="laser" d="M20 104h180v5H20z"/></svg></button>
       </div>
     </div>
+    <p class="sr" id="scanned" role="status"></p>
     <div class="belt"></div>
   </article>
 
@@ -114,7 +115,7 @@
 
 <section class="about" id="experience">
   <div class="how">
-    <h2 lang="en">Six years keeping important systems running.</h2><h2 lang="pt-BR">Seis anos mantendo sistemas importantes no ar.</h2>
+    <h2 lang="en">Building and maintaining software since 2020.</h2><h2 lang="pt-BR">Criando e mantendo sistemas desde 2020.</h2>
     <ul>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><strong lang="en">I start with your rules.</strong><strong lang="pt-BR">Começo pelas suas regras.</strong><p class="quiet" lang="en">What the business needs comes before any technology.</p><p class="quiet" lang="pt-BR">O que o negócio precisa vem antes de qualquer tecnologia.</p></li>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h5v-5h5v-5h5V5"/></svg><strong lang="en">I change one part at a time.</strong><strong lang="pt-BR">Mudo uma parte por vez.</strong><p class="quiet" lang="en">Tests record how things work today, and people keep working.</p><p class="quiet" lang="pt-BR">Os testes registram como tudo funciona hoje, e ninguém para de trabalhar.</p></li>
@@ -148,12 +149,9 @@
 <section id="contact" class="contact">
   <div class="say">
     <h2 lang="en">Tell me what you have in mind.</h2><h2 lang="pt-BR">Conte o que você tem em mente.</h2>
-    <p class="lead quiet" lang="en">A project, a question or an idea. A few lines are enough.</p><p class="lead quiet" lang="pt-BR">Um projeto, uma dúvida ou uma ideia. Poucas linhas bastam.</p>
+    <div class="written"><p class="lead quiet" lang="en">Tell me what gets in the way today and what should change. You don’t need technical terms.</p><p class="lead quiet" lang="pt-BR">Conte o que atrapalha hoje e o que precisa mudar. Não precisa usar termos técnicos.</p></div>
+    <div class="unwritten"><p class="lead quiet" lang="en">Send me a message on LinkedIn. A project, a question or an idea, in a few lines.</p><p class="lead quiet" lang="pt-BR">Mande uma mensagem pelo LinkedIn. Um projeto, uma dúvida ou uma ideia, em poucas linhas.</p></div>
     <p class="quiet num" id="clock"></p>
-  </div>
-  <div class="reach">
-    <a id="linkedin" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><strong>LinkedIn</strong><span class="quiet small"><span lang="en">Send me a message</span><span lang="pt-BR">Mande uma mensagem</span></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-    <a href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span><strong>GitHub</strong><span class="quiet small"><span lang="en">Read the code</span><span lang="pt-BR">Veja o código</span></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
   <div class="card" id="write">
     <form id="form" novalidate>
@@ -173,8 +171,13 @@
     </form>
     <div class="done" id="done" hidden>
       <h3 tabindex="-1"><span lang="en">Message received.</span><span lang="pt-BR">Mensagem recebida.</span> <span id="thanks"></span></h3>
+      <p lang="en">I will reply to the email you gave me.</p><p lang="pt-BR">Vou responder no e-mail que você informou.</p>
       <button type="button" class="btn soft" id="again"><span lang="en">Send another</span><span lang="pt-BR">Enviar outra</span></button>
     </div>
+  </div>
+  <div class="reach">
+    <a id="linkedin" href="https://www.linkedin.com/in/gustavo-az-azevedo/" data-event="contato_clicado" data-where="linkedin"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><strong>LinkedIn</strong><span class="quiet small"><span lang="en">Send me a message</span><span lang="pt-BR">Mande uma mensagem</span></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    <a href="https://github.com/GustaAzevedo" data-event="contato_clicado" data-where="github_rodape"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg><span><strong>GitHub</strong><span class="quiet small"><span lang="en">Read the code</span><span lang="pt-BR">Veja o código</span></span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
 </section>
 </main>

@@ -60,6 +60,7 @@ img, video { display: block; width: 100%; height: auto }
 .small { font-size: var(--text-sm); line-height: 1.43 }
 .num { font-variant-numeric: tabular-nums }
 .lead { max-width: 34em; font-size: var(--text-xl); line-height: 1.33; letter-spacing: -.01em }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .skip { position: absolute; left: -999px }
 .skip:focus { left: 16px; top: 16px; z-index: 9; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--text); color: var(--page) }
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; padding: 0; border: 0 }
@@ -72,13 +73,13 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .btn:active { scale: .98 }
 .btn.soft { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1) }
 .btn.soft:hover { background: var(--sunken) }
-.btn:disabled { opacity: .55; cursor: default }
+.btn:is(:disabled, [aria-disabled=true]) { opacity: .55; cursor: default }
 .btn .icon { transition: translate var(--base) var(--ease) }
 .btn:hover .icon { translate: 4px 0 }
 .actions { display: flex; flex-wrap: wrap; gap: 12px }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px var(--gutter); background: color-mix(in srgb, var(--page) 84%, transparent); backdrop-filter: blur(16px) saturate(1.4) }
+.top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 64px; padding: 8px var(--gutter); background: color-mix(in srgb, var(--page) 84%, transparent); backdrop-filter: blur(16px) saturate(1.4) }
 .name { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap }
 .top nav { display: flex; gap: 4px; margin: 0 auto }
 .top nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius-full); color: var(--quiet); font-size: var(--text-sm); font-weight: 500; text-decoration: none; transition: background-color var(--fast), color var(--fast) }
@@ -96,15 +97,18 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .hero .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 64px }
 .hero .lead { max-width: 25em; color: var(--quiet) }
 .machine { position: relative; margin: round(clamp(16px, 2.8vw, 40px), 4px) calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) }
-.parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; height: clamp(148px, 15.3vw, 220px) }
-.part { position: relative; padding: 0; border: 0; background: none; font-size: var(--text-sm); font-weight: 600 }
+.parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; height: clamp(9.25rem, 15.3vw, 13.75rem) }
+.part { position: relative; padding: 0; color: inherit; border: 0; background: none; font-size: var(--text-sm); font-weight: 600 }
 .part > span { position: absolute; inset: 0; transition: translate 640ms var(--ease), opacity 480ms, scale 640ms var(--ease) }
 /* The old parts touch each other. Nothing comes out without shaking the rest. */
-.part > .old { inset: 0 -10px; border-radius: 4px; background: repeating-linear-gradient(light-dark(#8b8b93, #45454c) 0 2px, transparent 2px 16px) center 16px / calc(100% - 48px) 40px no-repeat, light-dark(#a9a9b0, #37373d); box-shadow: inset 0 0 0 2px light-dark(#8b8b93, #1d1d21) }
+.part > .old { inset: 0 -10px; border-radius: 4px; background: repeating-linear-gradient(light-dark(#b9b9b3, #55555e) 0 2px, transparent 2px 16px) center 24px / calc(100% - 48px) 40px no-repeat, light-dark(#deded9, #2f2f35); box-shadow: inset 0 0 0 2px light-dark(#83837e, #7c7c86); color: var(--quiet) }
 .part:first-child > .old { left: 0 }
 .part:last-child > .old { right: 0 }
 .new { display: grid; border-radius: var(--radius-lg); background: var(--tone); color: var(--ink); box-shadow: var(--shadow-2); overflow: hidden }
-.new b { align-self: end; padding: 16px 20px; font-weight: 600; text-align: left }
+.part b { font-weight: 600; font-size: var(--text-xl); line-height: 1.33; letter-spacing: -.015em; text-align: left; overflow-wrap: anywhere }
+.new b { align-self: end; padding: 16px 20px }
+.old b { position: absolute; left: 30px; bottom: 16px }
+.part:first-child .old b { left: 20px }
 .new svg { position: absolute; left: 20px; top: 20px; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
 .part[aria-pressed=false] .new { translate: 0 32px; opacity: 0; scale: .92 }
 .part[aria-pressed=true] .old { translate: 0 -56px; opacity: 0 }
@@ -124,10 +128,9 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; min-height: 44px; margin-top: 16px }
 .under p { font-weight: 500 }
 .under .tool { margin-right: -12px }
-.count { display: flex; align-items: center; gap: 4px }
 
 /* Projects: each one keeps its own colors in both themes. */
-.work { display: grid; gap: 24px }
+.work { display: grid; gap: 24px; padding-top: 64px }
 .stage { position: relative; display: grid; border-radius: var(--radius-lg); color-scheme: light; overflow: hidden; isolation: isolate; --text: var(--ink); --focus: var(--ink); --accent: var(--ink); --on-accent: #fff; --accent-hover: color-mix(in srgb, var(--ink) 84%, #fff) }
 .ml { --ink: #1c1a16; --tone: #ffcf33 }
 .nr { --ink: #12263f; --tone: #cfe3f7 }
@@ -169,8 +172,8 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
   repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px calc(var(--quarter) * 4)) 0 0 / 100% 28px no-repeat,
   repeating-linear-gradient(90deg, #7f93aa 0 1px, transparent 1px var(--quarter)) 0 0 / 100% 12px no-repeat }
 .day b { position: absolute; top: 12px; margin-left: 8px; font-size: var(--text-sm); font-weight: 600 }
-.day i { position: absolute; bottom: 0; height: 48px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: #b7cfe8; font-style: normal }
-.day .pick { display: grid; place-content: center; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--ink); color: #fff; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; overflow: hidden }
+.day i { position: absolute; bottom: 0; height: 48px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: #b7cfe8; box-shadow: inset 0 0 0 2px #7f93aa; font-style: normal }
+.day .pick { display: grid; place-content: center; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--ink); box-shadow: none; color: #fff; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; overflow: hidden }
 .busy .day .pick { background: #c8321f }
 .day input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; appearance: none; background: none; opacity: 0; cursor: grab; touch-action: pan-y }
 .day input:active { cursor: grabbing }
@@ -217,12 +220,16 @@ svg.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentCol
 .contact { grid-template-rows: auto 1fr }
 .contact .say { gap: 24px }
 .contact .card { grid-column: 2; grid-row: 1 / 3 }
+.contact .reach { grid-column: 1; grid-row: 2 }
+.contact:not(.alone) .unwritten, .alone .written { display: none }
 .reach { display: grid; gap: 12px; justify-self: stretch; margin-top: 8px }
 .reach a { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 12px 20px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1); text-decoration: none; transition: box-shadow var(--base), translate var(--base) var(--ease) }
 .reach a:hover { box-shadow: var(--shadow-2); translate: 0 -2px }
 .reach span { display: grid }
 .reach .icon:last-child { margin-left: auto; color: var(--quiet) }
-.alone { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center }
+.contact.alone { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; align-items: center }
+.contact.alone .reach { grid-column: 2; grid-row: 1; margin: 0 }
+.contact.alone .say:first-child { grid-row: 1 }
 .card { padding: round(clamp(20px, 2.8vw, 40px), 4px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-2) }
 form { display: grid; gap: 20px }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; align-items: start }
@@ -230,7 +237,7 @@ form { display: grid; gap: 20px }
 .field label { font-size: var(--text-sm); font-weight: 600; line-height: 1.43 }
 .field :is(input, textarea) { width: 100%; min-height: var(--control-lg); padding: 12px 16px; border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--surface); transition: border-color var(--fast), box-shadow var(--fast) }
 .field :is(input, textarea):hover { border-color: var(--text) }
-.field :is(input, textarea):focus { outline: 0; border-color: var(--text); box-shadow: 0 0 0 3px light-dark(rgb(19 19 22 / .16), rgb(243 243 241 / .24)) }
+.field :is(input, textarea):focus { outline: 2px solid transparent; border-color: var(--text); box-shadow: 0 0 0 3px light-dark(rgb(19 19 22 / .16), rgb(243 243 241 / .24)) }
 .field textarea { display: block; min-height: 156px; resize: vertical }
 .field [aria-invalid=true] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger) }
 .error { color: var(--danger); font-size: var(--text-sm); font-weight: 500; line-height: 1.43 }
@@ -258,7 +265,12 @@ form { display: grid; gap: 20px }
 .view.wide { grid-template-columns: 1fr 1fr; align-items: start }
 .view img { border-radius: var(--radius); box-shadow: var(--shadow-2) }
 .view .phone { border-radius: 28px }
-.view figcaption { margin-top: 16px; color: var(--quiet); font-size: var(--text-sm); line-height: 1.43 }
+@media (min-width: 768px) {
+  .view { grid-template-rows: auto auto; row-gap: 16px }
+  .view figure { display: grid; grid-row: span 2; grid-template-rows: subgrid }
+  .view img { align-self: end }
+}
+.view figcaption { color: var(--quiet); font-size: var(--text-sm); line-height: 1.43 }
 .proof { background: var(--sunken) }
 .proof ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px }
 .proof li { display: grid; align-content: start; gap: 8px; padding: 32px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1) }
@@ -269,6 +281,7 @@ form { display: grid; gap: 20px }
 .steps li::before { content: counter(step); display: grid; place-content: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600 }
 .steps p { color: var(--quiet) }
 .steps a { color: var(--text) }
+.tip { max-width: 70ch; padding: 20px 24px; border-radius: var(--radius-lg); background: var(--sunken) }
 details { border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-1) }
 summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 24px; font-weight: 600; cursor: pointer; list-style: none }
 summary::-webkit-details-marker { display: none }
@@ -300,6 +313,7 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
 
 @media (max-width: 1199px) {
   .lead { font-size: var(--text-lg); line-height: 1.45 }
+  .part b { font-size: var(--text-lg) }
   .stage.ml { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 0 32px; padding: 40px 40px 0 }
   .stage.nr { padding: 40px 40px 0 }
   .stage.st { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 40px; padding: 40px 40px 0 }
@@ -308,20 +322,30 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
 @media (max-width: 1023px) {
   .top nav { display: none }
   .tools { margin-left: auto }
-  .stage.ml, .stage.nr, .stage.st, .about, .contact, .alone, .split { grid-template-columns: minmax(0, 1fr) }
+  .stage.ml, .stage.nr, .stage.st, .about, .contact, .contact.alone, .split { grid-template-columns: minmax(0, 1fr) }
   .stage.ml .screens { grid-column: 1; grid-row: auto; margin-top: 32px }
   .scan { order: 1; max-width: 480px }
   .belt { order: 2 }
   .stage.nr { gap: 16px 0 }
   .st .say { padding-bottom: 32px }
   .contact .card { grid-column: 1; grid-row: 2 }
+  .contact .reach, .contact.alone .reach { grid-column: 1; grid-row: 3 }
   .how { position: static }
   .how ul { grid-template-columns: repeat(3, 1fr); gap: 24px }
   .how li { grid-template-columns: 1fr; gap: 8px }
   .how .icon { grid-row: auto }
 }
+@media (min-width: 768px) and (max-width: 1199px) { h2, .proof b { font-size: 2.5rem } }
 @media (max-width: 767px) {
-  .parts { gap: 12px; margin: 0 -8px }
+  .part b { font-size: var(--text-md) }
+  .old b { left: 18px; bottom: 12px }
+  .part:first-child .old b { left: 12px }
+  .part:nth-child(3) > .old { right: 0 }
+  .film { width: min(280px, 100%); margin-inline: auto !important }
+  .film video { aspect-ratio: 390 / 844; object-fit: cover }
+  /* Only the part that matters: a whole computer screen would be too small to read. */
+  .view figure:last-child img { aspect-ratio: 3 / 4; object-fit: cover; object-position: var(--look, 100%) 50% }
+  .parts { gap: 12px }
   .part > .old { inset: 0 -6px }
   .part:nth-child(n + 4) { display: none }
   .parts { grid-template-columns: repeat(3, 1fr) }
@@ -332,7 +356,7 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
   .stage { border-radius: 0 }
   .stage.ml, .stage.nr, .stage.st { padding: 40px 20px 0 }
   /* On a phone, only the answer matters. */
-  .screens img { aspect-ratio: 1; object-fit: cover; object-position: 46% 100%; border-radius: var(--radius) var(--radius) 0 0 }
+  .screens img { aspect-ratio: 9 / 10; object-fit: cover; object-position: 39% 100%; border-radius: var(--radius) var(--radius) 0 0 }
   .belt, .ruler, .day { margin-inline: -20px }
   .ruler { padding-inline: 20px }
   .pair { height: 440px; margin-top: 24px; padding: 0 }
@@ -346,9 +370,9 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
   .jobs > li::before { left: -32px }
   .two, .choice li, .steps, .proof ul, .next, .view, .view.wide { grid-template-columns: minmax(0, 1fr) }
   .view .phone { max-width: 280px; margin: 0 auto }
+  .view figcaption { margin-top: 16px }
   .view figcaption { text-align: left }
   form .btn { width: 100% }
-  .film { margin-inline: calc(var(--gutter) * -1 + 8px) }
   .film video { border-radius: var(--radius) }
   .lang button { min-height: 36px }
 }
@@ -356,7 +380,10 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
 @media (max-width: 389px) { .tools .theme { display: none } .top { gap: 8px } }
 
 /* Without JavaScript, what depends on it leaves the page. */
-html:not(.js) :is(.tools, .copy, .hint, .under, #ruler, form, .shops ~ p, .film .btn) { display: none }
+html:not(.js) :is(.tools, .copy, .under, .scan, .street, .ruler, #write, .counting, .film .btn) { display: none }
+html:not(.js) .top nav { display: flex }
+html:not(.js) .written { display: none }
+html:not(.js) .contact .unwritten { display: block }
 
 /* Motion: short, once, and only when the visitor accepts it. */
 @media (prefers-reduced-motion: no-preference) {
@@ -371,4 +398,4 @@ html:not(.js) :is(.tools, .copy, .hint, .under, #ruler, form, .shops ~ p, .film 
   *, *::before, *::after { transition: none !important; animation: none !important }
   .wire i { display: none }
 }
-@media (forced-colors: active) { .wire { background: Highlight } .old, .new, .belt { border: 1px solid } }
+@media (forced-colors: active) { .wire { background: Highlight } .old, .new, .belt { border: 1px solid } .ruler { forced-color-adjust: none } }

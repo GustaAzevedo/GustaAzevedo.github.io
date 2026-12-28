@@ -21,9 +21,8 @@
   /* Opening: the parts are replaced one by one, and the line through them never stops. */
   const machine = $('machine');
   const parts = [...document.querySelectorAll('.part')];
-  const born = Date.now();
-  let resting = 0; // time spent paused doesn't count
-  let since = 0;
+  let paused = false;
+  parts.forEach((part) => { part.disabled = false; });
   const swap = (part) => { part.setAttribute('aria-pressed', part.getAttribute('aria-pressed') !== 'true'); nameParts(); };
   function nameParts() {
     for (const part of parts) {
@@ -32,17 +31,9 @@
       part.setAttribute('aria-label', pt() ? `${name}: ${isNew ? 'peça nova' : 'peça antiga, trocar'}` : `${name}: ${isNew ? 'new part' : 'old part, replace it'}`);
     }
     if (!machine) return;
-    const paused = machine.classList.contains('paused');
     $('still').innerHTML = paused ? PLAY : PAUSE;
     $('still').setAttribute('aria-label', paused ? (pt() ? 'Continuar a animação' : 'Play the animation') : (pt() ? 'Pausar a animação' : 'Pause the animation'));
     $('still').hidden = calm;
-    tellServed();
-  }
-  /** A real count: three signals cross the drawing every six seconds. */
-  function tellServed() {
-    if (!machine || calm) return;
-    const crossed = Math.floor(((since || Date.now()) - born - resting) / 2000);
-    $('served').textContent = pt() ? `${crossed.toLocaleString('pt-BR')} ${crossed === 1 ? 'passou' : 'passaram'}, 0 pararam` : `${crossed.toLocaleString('en')} went through, 0 stopped`;
   }
   if (machine) {
     parts.forEach((part) => part.addEventListener('click', () => { clearInterval(show); swap(part); count('peca_trocada'); }));
@@ -51,28 +42,28 @@
     const show = setInterval(() => {
       const next = parts.find((part) => part.getAttribute('aria-pressed') === 'false');
       if (turns-- <= 0 || !next) return clearInterval(show);
-      if (since) turns++; else swap(next);
+      if (paused) turns++; else swap(next);
     }, 2600);
     $('still').addEventListener('click', () => {
-      if (machine.classList.toggle('paused')) since = Date.now(); else { resting += Date.now() - since; since = 0; }
+      paused = machine.classList.toggle('paused');
       nameParts();
     });
-    setInterval(tellServed, 1000);
   }
 
   /* Boxes: scanning one changes what the MLConf screen shows. */
   const boxes = [...document.querySelectorAll('.box')];
   const RESULTS = { match: ['on the list', 'na lista'], repeat: ['already scanned', 'já lido'], extra: ['not on the list', 'fora da lista'] };
   function nameBoxes() {
-    for (const box of boxes) {
+    for (const [i, box] of boxes.entries()) {
       const result = box.getAttribute('aria-pressed') === 'true' ? `, ${RESULTS[box.dataset.shows][pt() ? 1 : 0]}` : '';
-      box.setAttribute('aria-label', `${pt() ? 'Ler a caixa' : 'Scan box'} ${box.dataset.id}${result}`);
+      box.setAttribute('aria-label', `${pt() ? 'Ler a caixa' : 'Scan box'} ${i + 1}, ${box.dataset.id}${result}`);
     }
   }
   for (const box of boxes) box.addEventListener('click', () => {
     boxes.forEach((one) => one.setAttribute('aria-pressed', one === box));
     document.querySelectorAll('#screens img').forEach((screen) => screen.toggleAttribute('data-off', screen.dataset.state !== box.dataset.shows));
     nameBoxes();
+    $('scanned').textContent = `${box.dataset.id}: ${RESULTS[box.dataset.shows][pt() ? 1 : 0]}`;
     count('caixa_bipada');
   });
 
@@ -118,7 +109,7 @@
     const start = Number(range.value);
     const busy = TAKEN.some(([from, length]) => start < from + length && from < start + CUT);
     const time = `${hourOf(start)} ${pt() ? 'às' : 'to'} ${hourOf(start + CUT)}`;
-    const text = busy ? (pt() ? `${time} está ocupado. O banco recusa.` : `${time} is taken. The database refuses it.`) : (pt() ? `${time} está livre` : `${time} is free`);
+    const text = busy ? (pt() ? `${time} está ocupado. No sistema real, o banco recusa.` : `${time} is taken. In the real system, the database refuses it.`) : (pt() ? `${time} está livre` : `${time} is free`);
     const pick = ruler.querySelector('.pick');
     ruler.classList.toggle('busy', busy);
     pick.style.left = `${(start / quarters()) * 100}%`;
@@ -157,6 +148,7 @@
   if (film) {
     let chosen = calm;
     film.controls = false;
+    if (matchMedia('(max-width: 767px)').matches) film.poster = film.dataset.phone;
     film.addEventListener('play', nameFilm);
     film.addEventListener('pause', nameFilm);
     filmButton.addEventListener('click', () => { chosen = true; if (film.paused) film.play(); else film.pause(); });
@@ -168,7 +160,7 @@
   /* Language, theme and menu. English is the default; the choice is remembered in this browser only. */
   const SUN = icon('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>');
   const MOON = icon('<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/>');
-  $('tools').innerHTML = `<div class="lang" role="group"><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="pt-BR" lang="pt-BR" aria-label="Português">PT</button></div>
+  $('tools').innerHTML = `<div class="lang" role="group"><button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="pt-BR" lang="pt-BR" aria-label="PT, Português">PT</button></div>
     <button type="button" class="tool theme" id="theme"></button><button type="button" class="tool" id="open-menu" aria-haspopup="dialog">${icon('<path d="M4 8h16M4 16h16"/>')}</button>`;
   const system = matchMedia('(prefers-color-scheme: dark)');
   const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
@@ -326,11 +318,11 @@
     form.addEventListener('input', () => count('form_iniciado'), { once: true });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if ($('send').disabled) return;
+      if ($('send').getAttribute('aria-disabled')) return;
       $('failed').hidden = true;
       const wrong = fields.filter((field) => !check(field));
       if (wrong.length) return wrong[0].focus();
-      $('send').disabled = true;
+      $('send').setAttribute('aria-disabled', 'true');
       $('send').setAttribute('aria-busy', 'true');
       try {
         // Sent as plain text: Apps Script doesn't answer the extra request that browsers make before sending JSON.
@@ -346,7 +338,7 @@
       } catch {
         $('failed').hidden = false;
       } finally {
-        $('send').disabled = false;
+        $('send').removeAttribute('aria-disabled');
         $('send').removeAttribute('aria-busy');
       }
     });

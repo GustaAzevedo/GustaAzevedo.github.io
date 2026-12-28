@@ -36,7 +36,7 @@
       <a class="btn soft" href="https://github.com/GustaAzevedo/na-regua"><span lang="en">Read the code</span><span lang="pt-BR">Ver o código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </div>
   </div>
-  <div class="film"><video muted loop playsinline controls preload="none" width="1440" height="900" poster="agenda-film.webp" data-pt="O dono arrasta um agendamento. O horário ocupado fica vermelho e é recusado, o livre pede confirmação" aria-label="The owner drags a booking. A taken time turns red and is refused, a free one asks for confirmation"><source src="agenda-film.mp4" type="video/mp4"></video><button type="button" class="btn play"></button></div>
+  <div class="film"><video muted loop playsinline controls preload="none" width="1440" height="900" poster="agenda-film.webp" data-phone="agenda-phone.webp" data-pt="O dono arrasta um agendamento. O horário ocupado fica vermelho e é recusado, o livre pede confirmação" aria-label="The owner drags a booking. A taken time turns red and is refused, a free one asks for confirmation"><source src="agenda-phone.mp4" type="video/mp4" media="(max-width: 767px)"><source src="agenda-film.mp4" type="video/mp4"></video><button type="button" class="btn play"></button></div>
 </section>
 
 <section class="split">
@@ -62,8 +62,8 @@
   <h2 lang="en">Tests that attack it.</h2><h2 lang="pt-BR">Testes que atacam o sistema.</h2>
   <ul>
     <li><b class="num"><span lang="en">12 to 1</span><span lang="pt-BR">12 para 1</span></b><p lang="en">Twelve customers race for the same time, on a real database. One gets it.</p><p lang="pt-BR">Doze clientes disputam o mesmo horário, em um banco real. Um consegue.</p></li>
-    <li><b class="num">8</b><p lang="en">Injection attempts on search, sign-in and sign-up. All of them are treated as plain text.</p><p lang="pt-BR">Tentativas de injeção na busca, no login e no cadastro. Todas são tratadas como texto comum.</p></li>
-    <li><b class="num"><span lang="en">Every route</span><span lang="pt-BR">Toda rota</span></b><p lang="en">The test reads the routes from the running system and tries each one without signing in.</p><p lang="pt-BR">O teste lê as rotas do sistema no ar e tenta cada uma sem login.</p></li>
+    <li><b><span lang="en">Hostile text</span><span lang="pt-BR">Texto hostil</span></b><p lang="en">Attacks typed into search, sign-in and sign-up. None of them runs as a command.</p><p lang="pt-BR">Ataques digitados na busca, no login e no cadastro. Nenhum roda como comando.</p></li>
+    <li><b class="num"><span lang="en">Private routes</span><span lang="pt-BR">Rotas privadas</span></b><p lang="en">The test reads the routes from the running system and tries each private one without signing in.</p><p lang="pt-BR">O teste lê as rotas do sistema no ar e tenta cada rota privada sem login.</p></li>
   </ul>
   <p class="quiet" style="margin-top:32px;max-width:70ch"><span lang="en">For now there is one barber per shop, with no payments, reminders or holidays.</span><span lang="pt-BR">Por enquanto há um barbeiro por barbearia, sem pagamentos, lembretes ou feriados.</span></p>
 </section>
@@ -71,13 +71,14 @@
 <section class="run" id="run">
   <h2 lang="en">Run it on your computer.</h2><h2 lang="pt-BR">Rode no seu computador.</h2>
   <ol class="steps">
-    <li><h3><span lang="en">Install Docker Desktop</span><span lang="pt-BR">Instale o Docker Desktop</span></h3>
+    <li><h3><span lang="en">Install and open Docker Desktop</span><span lang="pt-BR">Instale e abra o Docker Desktop</span></h3>
       <p lang="en">It runs the system in its own space, apart from your other programs. <a href="https://www.docker.com/products/docker-desktop/">Get Docker Desktop</a></p><p lang="pt-BR">Ele roda o sistema em um espaço próprio, separado dos outros programas. <a href="https://www.docker.com/products/docker-desktop/">Baixar o Docker Desktop</a></p></li>
     <li><h3><span lang="en">Download the project</span><span lang="pt-BR">Baixe o projeto</span></h3>
       <p lang="en">Get the <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">ZIP file</a> and extract it to a folder.</p><p lang="pt-BR">Pegue o <a href="https://github.com/GustaAzevedo/na-regua/archive/refs/heads/main.zip" data-event="rodar_clicado" data-where="zip">arquivo ZIP</a> e extraia em uma pasta.</p></li>
     <li><h3><span lang="en">Open start.bat</span><span lang="pt-BR">Abra o start.bat</span></h3>
-      <p lang="en">The system opens in your browser with a sample shop. On Mac or Linux, run start.sh.</p><p lang="pt-BR">O sistema abre no navegador com uma barbearia de exemplo. No Mac ou Linux, rode o start.sh.</p></li>
+      <p lang="en">The first start takes a few minutes, and then the sample shop opens in your browser. On Mac or Linux, run start.sh.</p><p lang="pt-BR">A primeira vez leva alguns minutos, e depois a barbearia de exemplo abre no navegador. No Mac ou Linux, rode o start.sh.</p></li>
   </ol>
+  <p class="tip" lang="en"><strong>To see the owner’s agenda,</strong> go to localhost:8090/sign-in and use demo@naregua.local. The password is NAREGUA_DEMO_PASSWORD, in the .env file.</p><p class="tip" lang="pt-BR"><strong>Para ver a agenda do dono,</strong> entre em localhost:8090/sign-in com demo@naregua.local. A senha é NAREGUA_DEMO_PASSWORD, no arquivo .env.</p>
   <details>
     <summary><span lang="en">Prefer the terminal?</span><span lang="pt-BR">Prefere o terminal?</span></summary>
     <div class="lines">
