@@ -398,7 +398,7 @@ summary::after { content: ""; width: 8px; height: 8px; border: solid currentColo
 @media (max-width: 479px) { .tools .theme { display: none } .top { gap: 8px } }
 
 /* Without JavaScript, what depends on it leaves the page. */
-html:not(.js) :is(.tools, .copy, .under, .scan, .street, .ruler, #write, .counting, .film .btn) { display: none }
+html:not(.js) :is(.tools, .copy, .under, .scan, .street, .ruler, #write, .film .btn) { display: none }
 html:not(.js) .top nav { display: flex }
 
 /* Motion: short, once, and only when the visitor accepts it. */

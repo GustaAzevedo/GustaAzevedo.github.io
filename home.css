@@ -139,6 +139,7 @@ html[data-theme=dark] .now > img { filter: brightness(var(--lift, 1)) }
 .sheet.short + .about { padding-top: 24px }
 
 /* About and Accessibility */
+.closing .small { max-width: 65ch }
 .closing { display: grid; justify-items: start; gap: 24px; border-top: 1px solid var(--line) }
 .checked { display: grid; grid-template-columns: 1fr 1fr; gap: 48px var(--gap); padding-top: 24px }
 .checked ul { margin-top: 24px; border-top: 1px solid var(--line) }

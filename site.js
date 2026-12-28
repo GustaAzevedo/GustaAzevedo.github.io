@@ -1,5 +1,5 @@
 {
-  // Address of the Google Apps Script that writes to my spreadsheet. Empty: no form and no counting.
+  // Address of the Google Apps Script that writes to my spreadsheet. Empty: the message is copied and LinkedIn opens.
   const SHEET = '';
   // My Cal.com page, like https://cal.com/name. It needs two events: /intro (15 minutes) and /project (30). Empty: no booking.
   const CAL = '';
@@ -10,10 +10,8 @@
   const store = {
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } }
   };
-  // Only the name of the action leaves the page. Nothing is stored in the browser and nothing identifies the visitor.
-  const count = (acao, detalhe = '') => {
-    if (SHEET && !navigator.globalPrivacyControl) navigator.sendBeacon?.(SHEET, JSON.stringify({ acao, detalhe }));
-  };
+  // stats.js does the counting. It is only on the page when a counter is connected.
+  const count = (action, detail) => globalThis.stats?.count(action, detail);
 
   const icon = (d) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const PAUSE = icon('<path d="M9 5v14M15 5v14"/>');
@@ -419,6 +417,7 @@
         // Sent as plain text: Apps Script doesn't answer the extra request that browsers make before sending JSON.
         const answer = await fetch(SHEET, { method: 'POST', body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), idioma: root.lang }), signal: AbortSignal.timeout(20000) });
         if ((await answer.json()).code !== 'OK') throw new Error('not saved');
+        count('mensagem_enviada');
         const name = form.elements.nome.value.trim().split(/\s+/)[0];
         $('thanks').innerHTML = '<span lang="en">Thank you, </span><span lang="pt-BR">Agradeço o contato, </span>';
         $('thanks').append(`${name}.`);
@@ -452,14 +451,4 @@
   }
 
   setLang(root.lang === 'pt-BR' ? 'pt-BR' : 'en'); // the script in <head> already read the saved choice
-
-  /* Counting */
-  count('pagina_vista', document.body.dataset.page);
-  document.addEventListener('click', (event) => {
-    const link = event.target.closest('[data-event]');
-    if (link) count(link.dataset.event, link.dataset.where);
-  });
-
-  /* Contact. With an address connected, the message is sent from here. Without one, it is copied and LinkedIn opens. */
-  if (!SHEET) document.querySelectorAll('.counting').forEach((el) => { el.hidden = true; });
 }
